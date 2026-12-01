@@ -15,7 +15,6 @@
       --card: #ffffff;
       --primary: #0f766e;
       --primary-dark: #115e59;
-      --primary-soft: #ccfbf1;
       --accent: #f59e0b;
       --danger: #ef4444;
       --text: #0f172a;
@@ -45,7 +44,7 @@
       padding: 14px;
     }
 
-    /* Top Bar ala M-Banking */
+    /* Top Bar */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -90,7 +89,7 @@
       background: #f59e0b;
     }
 
-    /* Kartu ATM / Saldo Utama ala Mobile Banking */
+    /* Kartu Utama ala Mobile Banking: Sisa Saldo di Atas, Jumlah Tabungan di Bawahnya */
     .bank-card {
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
       color: #ffffff;
@@ -98,81 +97,71 @@
       padding: 20px;
       box-shadow: 0 12px 26px rgba(15, 118, 110, 0.25);
       margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
     }
 
-    .bank-card::after {
-      content: '';
-      position: absolute;
-      right: -30px;
-      top: -30px;
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      pointer-events: none;
-    }
-
-    .bank-card-top {
+    .saldo-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
-      opacity: 0.92;
-      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.94;
+      margin-bottom: 4px;
     }
 
     .btn-eye {
       background: rgba(255, 255, 255, 0.18);
       border: none;
       color: #fff;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 8px;
       font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .main-balance {
-      font-size: 1.95rem;
+    .saldo-nominal {
+      font-size: 2.05rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       margin-bottom: 14px;
     }
 
-    .bank-card-bottom {
-      background: rgba(0, 0, 0, 0.18);
-      border-radius: 13px;
-      padding: 10px 12px;
+    .tabungan-box {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .vault-mini span {
+    .tabungan-info span {
       display: block;
-      font-size: 0.66rem;
-      opacity: 0.88;
+      font-size: 0.72rem;
+      opacity: 0.9;
+      font-weight: 600;
     }
 
-    .vault-mini strong {
-      font-size: 0.98rem;
+    .tabungan-info strong {
+      display: block;
+      font-size: 1.15rem;
       font-weight: 800;
+      margin-top: 2px;
     }
 
     .btn-new-week {
       background: #ffffff;
       color: var(--primary-dark);
       border: none;
-      padding: 7px 11px;
-      border-radius: 9px;
+      padding: 8px 12px;
+      border-radius: 10px;
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Quick Action Row (Shortcut ala M-Banking) */
+    /* Quick Actions */
     .quick-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -207,7 +196,7 @@
       font-size: 0.95rem;
     }
 
-    /* Panel Views */
+    /* Panels */
     .panel-section {
       display: none;
       animation: fadeIn 0.18s ease;
@@ -222,7 +211,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Card */
     .card {
       background: var(--card);
       border-radius: var(--radius);
@@ -295,7 +283,7 @@
       border: 1px solid var(--border);
     }
 
-    /* Pos Anggaran Items */
+    /* Pos Items */
     .pos-list {
       display: flex;
       flex-direction: column;
@@ -327,7 +315,7 @@
     .pos-sub {
       font-size: 0.69rem;
       color: var(--muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .pos-remain {
@@ -336,7 +324,7 @@
 
     .pos-remain strong {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 800;
     }
 
@@ -365,7 +353,7 @@
       flex-shrink: 0;
     }
 
-    /* Edit Daily Rules Panel */
+    /* Edit Daily Caps */
     .edit-limits-box {
       display: none;
       background: #f8fafc;
@@ -406,7 +394,6 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
-    /* Kotak Info Saldo Tabungan di Panel Tabungan */
     .savings-highlight-box {
       background: linear-gradient(135deg, #0284c7, #0369a1);
       color: #ffffff;
@@ -437,17 +424,24 @@
       margin-bottom: 10px;
     }
 
+    .input-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .field {
       margin-bottom: 10px;
     }
 
-    .input-row .field {
+    .input-row .field, .input-row-3 .field {
       margin-bottom: 0;
     }
 
     .field label {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 4px;
@@ -455,10 +449,10 @@
 
     input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 10px 10px;
       border: 1.5px solid var(--border);
       border-radius: 11px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: #fff;
       color: var(--text);
     }
@@ -480,7 +474,7 @@
       width: 100%;
     }
 
-    /* Mutasi / Riwayat List */
+    /* Mutasi / Riwayat */
     .tx-list {
       display: flex;
       flex-direction: column;
@@ -533,7 +527,7 @@
       cursor: pointer;
     }
 
-    /* Monthly Chart Section */
+    /* Monthly Chart */
     .month-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -615,7 +609,7 @@
       margin-bottom: 4px;
     }
 
-    /* Bottom Navigation Bar (3 Panel Utama) */
+    /* Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -714,22 +708,23 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PANEL 1: BERANDA (SISA SALDO REAL & POS)   -->
+    <!-- PANEL 1: BERANDA                           -->
     <!-- ========================================== -->
     <div id="panel-home" class="panel-section active">
-      <!-- Kartu Saldo ala Mobile Banking -->
+      <!-- Kartu Utama: Sisa Saldo di Atas, Jumlah Tabungan di Bawahnya -->
       <div class="bank-card">
-        <div class="bank-card-top">
-          <span>Sisa Saldo Real (Bisa Dipakai)</span>
+        <div class="saldo-header">
+          <span>Sisa Saldo</span>
           <button class="btn-eye" onclick="toggleHideBalance()" id="eyeBtn">Sembunyikan</button>
         </div>
-        <div class="main-balance" id="realBalanceDisplay">Rp0</div>
-        <div class="bank-card-bottom">
-          <div class="vault-mini">
-            <span>Total Celengan Utama (Saldo Tabungan)</span>
+        <div class="saldo-nominal" id="realBalanceDisplay">Rp0</div>
+
+        <div class="tabungan-box">
+          <div class="tabungan-info">
+            <span>Jumlah Tabungan</span>
             <strong id="vaultBalanceDisplay">Rp0</strong>
           </div>
-          <button class="btn-new-week" onclick="resetWeekPeriod()">Periode Baru</button>
+          <button class="btn-new-week" onclick="resetWeekPeriod()">Minggu Baru</button>
         </div>
       </div>
 
@@ -749,25 +744,29 @@
         </button>
       </div>
 
-      <!-- Rincian Sisa Jatah per Pos -->
+      <!-- Sisa Jatah Minggu Ini (Dihitung Langsung dari Sisa Saldo di Atas) -->
       <div class="card">
         <div class="card-title">
-          <span>Rincian Sisa Uang per Pos</span>
-          <button class="btn-ghost" onclick="toggleEditLimits()">Atur Batas Harian</button>
+          <span>Sisa Jatah Minggu Ini</span>
+          <button class="btn-ghost" onclick="toggleEditLimits()">Atur Maks Harian</button>
         </div>
 
         <div class="edit-limits-box" id="editLimitsBox">
-          <div style="font-size:0.74rem; font-weight:700; margin-bottom:8px; color:var(--primary-dark);">
-            Target Maksimal Harian (Otomatis menyesuaikan sisa saldomu):
+          <div style="font-size:0.73rem; font-weight:700; margin-bottom:8px; color:var(--primary-dark);">
+            Target Maksimal Harian (Rasio pembagian dari Sisa Saldo):
           </div>
-          <div class="input-row" style="margin-bottom:8px;">
+          <div class="input-row-3">
             <div class="field">
-              <label>Maks Makan/Hari (Rp)</label>
+              <label>Makan/Hari</label>
               <input type="number" id="dailyCapMakan" value="20000" />
             </div>
             <div class="field">
-              <label>Maks Jajan/Hari (Rp)</label>
+              <label>Jajan/Hari</label>
               <input type="number" id="dailyCapKopi" value="10000" />
+            </div>
+            <div class="field">
+              <label>Lainnya/Hari</label>
+              <input type="number" id="dailyCapLainnya" value="10000" />
             </div>
           </div>
           <button class="btn-primary" onclick="saveDailyCaps()">Simpan Aturan Harian</button>
@@ -784,7 +783,7 @@
         <div class="pos-list" id="posList"></div>
       </div>
 
-      <!-- Mutasi Terakhir di Beranda -->
+      <!-- Mutasi Terakhir -->
       <div class="card">
         <div class="card-title">
           <span>Mutasi Terakhir</span>
@@ -795,7 +794,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PANEL 2: INPUT PEMASUKAN, PENGELUARAN & TABUNGAN -->
+    <!-- PANEL 2: TRANSAKSI (PENGELUARAN, PEMASUKAN, TABUNGAN) -->
     <!-- ========================================== -->
     <div id="panel-input" class="panel-section">
       <div class="card">
@@ -834,7 +833,7 @@
             <label>Sumber Pemasukan</label>
             <select id="incSource">
               <option value="Kiriman Orang Tua">Kiriman Orang Tua</option>
-              <option value="Sisa Saldo Awal">Sisa Saldo Dompet</option>
+              <option value="Sisa Saldo Dompet">Sisa Saldo Dompet</option>
               <option value="Pemasukan Lainnya">Pemasukan Lainnya</option>
             </select>
           </div>
@@ -842,14 +841,14 @@
             <label>Nominal Masuk (Rp)</label>
             <input type="number" id="incAmount" placeholder="Contoh: 75000" />
           </div>
-          <button class="btn-primary" onclick="addIncome()">+ Tambahkan ke Saldo</button>
+          <button class="btn-primary" onclick="addIncome()">+ Tambahkan ke Sisa Saldo</button>
         </div>
 
-        <!-- Form 3: Input & Info Saldo Tabungan -->
+        <!-- Form 3: Tabungan -->
         <div id="form-savings" style="display:none;">
           <div class="savings-highlight-box">
             <div>
-              <span>Saldo Tabunganmu Saat Ini</span>
+              <span>Jumlah Tabunganmu Saat Ini</span>
               <strong id="savingsPanelVault">Rp0</strong>
             </div>
             <div style="font-size:0.7rem; background:rgba(255,255,255,0.18); padding:5px 9px; border-radius:8px; font-weight:700;">
@@ -857,7 +856,7 @@
             </div>
           </div>
           <p style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">
-            Uang yang dimasukkan ke tabungan akan otomatis memotong <strong>Sisa Saldo Real</strong> agar tidak terpakai jajan.
+            Uang yang ditabung akan otomatis memotong <strong>Sisa Saldo</strong> agar tidak terpakai jajan.
           </p>
           <div class="field">
             <label>Nominal Ditabung (Rp)</label>
@@ -871,7 +870,7 @@
         </div>
       </div>
 
-      <!-- Riwayat Lengkap Transaksi -->
+      <!-- Riwayat Lengkap -->
       <div class="card">
         <div class="card-title">
           <span>Semua Riwayat Transaksi</span>
@@ -891,7 +890,6 @@
           <span style="font-size:0.68rem; color:var(--primary); font-weight:700;">1 Bulan</span>
         </div>
 
-        <!-- 3 Pilar Ringkasan Bulanan -->
         <div class="month-grid">
           <div class="m-stat">
             <span>Pendapatan</span>
@@ -907,7 +905,6 @@
           </div>
         </div>
 
-        <!-- Grafik Batang Perbandingan 1 Bulan -->
         <div class="bar-chart-box">
           <div class="v-bar-col">
             <div class="v-bar-val" id="barValInc">Rp0</div>
@@ -926,7 +923,6 @@
           </div>
         </div>
 
-        <!-- Rincian Pengeluaran 1 Bulan per Pos -->
         <div style="font-size:0.8rem; font-weight:800; margin-bottom:10px;">
           Rincian Pengeluaran 1 Bulan per Kategori
         </div>
@@ -956,7 +952,7 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v1';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v2';
 
     const POS_META = {
       makan: { label: 'Makan & Galon', color: '#0284c7' },
@@ -970,7 +966,8 @@
       vault: 0,
       dailyCaps: {
         makan: 20000,
-        kopi: 10000
+        kopi: 10000,
+        lainnya: 10000
       },
       records: []
     };
@@ -985,11 +982,11 @@
     }
 
     function loadData() {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      // Migrasi otomatis data dari versi v1 jika ada
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dompet_nisa_mbanking_v1');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          // Migrasi otomatis catatan lama berkategori 'kuliah' ke 'lainnya'
           const migratedRecords = (parsed.records || []).map(r => ({
             ...r,
             category: r.category === 'kuliah' ? 'lainnya' : r.category
@@ -997,13 +994,19 @@
           state = {
             ...state,
             ...parsed,
-            dailyCaps: { ...state.dailyCaps, ...(parsed.dailyCaps || {}) },
+            dailyCaps: {
+              makan: 20000,
+              kopi: 10000,
+              lainnya: 10000,
+              ...(parsed.dailyCaps || {})
+            },
             records: migratedRecords
           };
         } catch (e) {}
       }
       document.getElementById('dailyCapMakan').value = state.dailyCaps.makan;
       document.getElementById('dailyCapKopi').value = state.dailyCaps.kopi;
+      document.getElementById('dailyCapLainnya').value = state.dailyCaps.lainnya;
       document.getElementById('currentMonthLabel').textContent = getCurrentMonthLabel();
       document.getElementById('chartMonthTitle').textContent = 'Laporan Bulan ' + getCurrentMonthLabel();
       renderAll();
@@ -1064,10 +1067,11 @@
     function saveDailyCaps() {
       state.dailyCaps.makan = Number(document.getElementById('dailyCapMakan').value) || 0;
       state.dailyCaps.kopi = Number(document.getElementById('dailyCapKopi').value) || 0;
+      state.dailyCaps.lainnya = Number(document.getElementById('dailyCapLainnya').value) || 0;
       persist();
       renderAll();
       document.getElementById('editLimitsBox').classList.remove('open');
-      showToast('Aturan harian disimpan');
+      showToast('Aturan harian diperbarui');
     }
 
     function getTimeStr() {
@@ -1093,7 +1097,7 @@
       document.getElementById('incAmount').value = '';
       persist();
       renderAll();
-      showToast(`Saldo bertambah +${formatRp(amt)}`);
+      showToast(`Sisa Saldo bertambah +${formatRp(amt)}`);
       switchPanel('home');
     }
 
@@ -1118,13 +1122,13 @@
       document.getElementById('txNote').value = '';
       persist();
       renderAll();
-      showToast(`Saldo terpotong -${formatRp(amt)}`);
+      showToast(`Sisa Saldo terpotong -${formatRp(amt)}`);
       switchPanel('home');
     }
 
     function addSavings() {
       const amt = Number(document.getElementById('savAmount').value) || 0;
-      const note = document.getElementById('savNote').value.trim() || 'Tabungan Celengan Utama';
+      const note = document.getElementById('savNote').value.trim() || 'Tabungan';
       if (amt <= 0) return showToast('Masukkan nominal tabungan');
 
       state.vault += amt;
@@ -1166,7 +1170,7 @@
       const sav = activeRecords.filter(r => r.type === 'savings').reduce((s, r) => s + r.amount, 0);
       const realSaldo = inc - exp - sav;
 
-      if (!confirm('Mulai periode minggu baru? (Catatan bulan ini tetap tersimpan di Grafik 1 Bulan)')) return;
+      if (!confirm('Mulai periode minggu baru? (Sisa saldo saat ini akan dibawa ke minggu baru)')) return;
 
       state.records.forEach(r => { r.weekActive = false; });
 
@@ -1194,27 +1198,27 @@
       return Math.max(1, 8 - normalizedDay);
     }
 
-    function calculatePosAllocation(netAvailablePool, daysLeft) {
-      const pool = Math.max(0, netAvailablePool);
-      const idealMakan = state.dailyCaps.makan * daysLeft;
-      const idealKopi = state.dailyCaps.kopi * daysLeft;
-      const totalIdeal = idealMakan + idealKopi;
+    // Membagi SISA SALDO REAL ke 3 pos berdasarkan rasio target harian (20rb : 10rb : 10rb)
+    function allocateFromRemainingBalance(realBalance) {
+      const saldo = Math.max(0, realBalance);
+      const capMakan = state.dailyCaps.makan;
+      const capKopi = state.dailyCaps.kopi;
+      const capLainnya = state.dailyCaps.lainnya;
+      const totalCap = capMakan + capKopi + capLainnya;
 
-      if (pool >= totalIdeal) {
-        return {
-          makan: idealMakan,
-          kopi: idealKopi,
-          lainnya: pool - totalIdeal
-        };
-      } else if (totalIdeal > 0) {
-        const makanShare = Math.round(pool * (idealMakan / totalIdeal));
-        return {
-          makan: makanShare,
-          kopi: pool - makanShare,
-          lainnya: 0
-        };
+      if (saldo === 0 || totalCap === 0) {
+        return { makan: 0, kopi: 0, lainnya: 0 };
       }
-      return { makan: 0, kopi: 0, lainnya: 0 };
+
+      const jatahMakan = Math.round(saldo * (capMakan / totalCap));
+      const jatahKopi = Math.round(saldo * (capKopi / totalCap));
+      const jatahLainnya = saldo - jatahMakan - jatahKopi;
+
+      return {
+        makan: jatahMakan,
+        kopi: jatahKopi,
+        lainnya: jatahLainnya
+      };
     }
 
     function renderTxItem(r, allowDelete) {
@@ -1263,38 +1267,26 @@
 
       const weekExpense = spentByCat.makan + spentByCat.kopi + spentByCat.lainnya;
       const realBalance = weekIncome - weekSavings - weekExpense;
-      const netPoolBeforeExpense = Math.max(0, weekIncome - weekSavings);
 
-      // 1. Kartu Saldo Utama & Panel Tabungan
+      // 1. Kartu Utama: Sisa Saldo di Atas, Jumlah Tabungan di Bawahnya
       document.getElementById('realBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(realBalance);
       document.getElementById('vaultBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(state.vault);
       document.getElementById('savingsPanelVault').textContent = formatRp(state.vault);
 
-      // 2. Rincian Sisa Uang per Pos di Beranda
+      // 2. Sisa Jatah Minggu Ini (Langsung dibagi dari Sisa Saldo di atas)
       const daysLeft = getRemainingDaysInWeek();
-      const posLimits = calculatePosAllocation(netPoolBeforeExpense, daysLeft);
+      const sisaPos = allocateFromRemainingBalance(realBalance);
       const posListEl = document.getElementById('posList');
       posListEl.innerHTML = '';
 
+      const totalCap = state.dailyCaps.makan + state.dailyCaps.kopi + state.dailyCaps.lainnya;
+
       Object.keys(POS_META).forEach(key => {
         const meta = POS_META[key];
-        const limit = posLimits[key];
-        const spent = spentByCat[key];
-        const remain = limit - spent;
-
-        const pct = limit > 0 ? Math.max(0, Math.min(100, Math.round((remain / limit) * 100))) : 0;
-        const isOver = remain < 0;
-        const barColor = isOver ? '#dc2626' : meta.color;
-        const dailyAllow = remain > 0 ? Math.floor(remain / daysLeft) : 0;
-
-        let sub = '';
-        if (key === 'lainnya') {
-          sub = limit === 0 ? 'Cadangan kebutuhan tak terduga' : `Tersedia ${formatRp(Math.max(0, remain))}`;
-        } else if (isOver) {
-          sub = `<span style="color:#dc2626; font-weight:700;">Melebihi jatah ${formatRp(Math.abs(remain))}</span>`;
-        } else {
-          sub = `Batas aman: <strong>${formatRp(dailyAllow)}/hari</strong> (maks ${formatRp(state.dailyCaps[key])}/hr)`;
-        }
+        const jatahTersedia = sisaPos[key];
+        const sudahDipakai = spentByCat[key];
+        const sharePct = totalCap > 0 ? Math.round((state.dailyCaps[key] / totalCap) * 100) : 0;
+        const dailyAllow = jatahTersedia > 0 ? Math.floor(jatahTersedia / daysLeft) : 0;
 
         const div = document.createElement('div');
         div.className = 'pos-card';
@@ -1305,15 +1297,17 @@
                 <span class="dot" style="background:${meta.color}"></span>
                 <span>${meta.label}</span>
               </div>
-              <div class="pos-sub">${sub}</div>
+              <div class="pos-sub">
+                Maks ${formatRp(state.dailyCaps[key])}/hr • Aman: <strong>${formatRp(dailyAllow)}/hr</strong>
+              </div>
             </div>
             <div class="pos-remain">
-              <strong style="color:${isOver ? '#dc2626' : '#0f172a'}">Sisa ${formatRp(remain)}</strong>
-              <span>jatah ${formatRp(limit)}</span>
+              <strong style="color:#0f172a">Sisa ${formatRp(jatahTersedia)}</strong>
+              <span>terpakai ${formatRp(sudahDipakai)}</span>
             </div>
           </div>
           <div class="bar-track">
-            <div class="bar-fill" style="width:${isOver ? 100 : pct}%; background:${barColor}"></div>
+            <div class="bar-fill" style="width:${jatahTersedia > 0 ? sharePct : 0}%; background:${meta.color}"></div>
           </div>
         `;
         posListEl.appendChild(div);
