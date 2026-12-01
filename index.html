@@ -1,0 +1,1203 @@
+# <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Dompet Kos - Mobile Quick-Log</title>
+
+    <!-- Meta Tags untuk Add to Home Screen (iOS & Android Fullscreen App Experience) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dompet Kos">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#059669">
+
+    <!-- Inline SVG App Icon & Manifest via Data URI -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23059669'/%3E%3Crect x='22' y='32' width='56' height='40' rx='10' fill='%23ffffff'/%3E%3Ccircle cx='64' cy='52' r='6' fill='%23059669'/%3E%3Cpath d='M32 32v-4a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v4' stroke='%23a7f3d0' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23059669'/%3E%3Crect x='22' y='32' width='56' height='40' rx='10' fill='%23ffffff'/%3E%3Ccircle cx='64' cy='52' r='6' fill='%23059669'/%3E%3Cpath d='M32 32v-4a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v4' stroke='%23a7f3d0' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Dompet%20Kos%20-%20Mobile%20Quick-Log%22%2C%22short_name%22%3A%22Dompet%20Kos%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%23059669%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520100%2520100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2724%27%2520fill%3D%27%2523059669%27%2F%253E%253Crect%2520x%3D%2722%27%2520y%3D%2732%27%2520width%3D%2756%27%2520height%3D%2740%27%2520rx%3D%2710%27%2520fill%3D%27%2523ffffff%27%2F%253E%253Ccircle%2520cx%3D%2764%27%2520cy%3D%2752%27%2520r%3D%276%27%2520fill%3D%27%2523059669%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js untuk Diagram Pengeluaran & Tabungan -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Optimasi tampilan native mobile app */
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 5rem);
+        }
+
+        .progress-smooth {
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+        }
+
+        /* Hilangkan panah spinner bawaan input angka */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Efek tekan tombol ramah jempol */
+        .tap-btn {
+            transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .tap-btn:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Toast Notification (Floating di bagian atas layar HP) -->
+    <div id="toast-container" class="fixed top-4 inset-x-3 max-w-md mx-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Custom Modal Pengganti alert/confirm/prompt -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl transform transition-all">
+            <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-800 mb-1.5">Konfirmasi</h3>
+            <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+            <div id="modal-input-box" class="mb-4 hidden">
+                <label id="modal-input-label" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Nominal (Rp)</label>
+                <input type="number" id="modal-input" inputmode="numeric" class="w-full px-4 py-3.5 rounded-2xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-base font-bold text-slate-800" placeholder="0">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+                <button id="modal-cancel" class="tap-btn py-3.5 px-4 rounded-2xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">
+                    Batal
+                </button>
+                <button id="modal-confirm" class="tap-btn py-3.5 px-4 rounded-2xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm">
+                    Ya, Lanjut
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Shell Container (Lebar maksimal menyerupai layar HP yang nyaman di desktop juga) -->
+    <div class="max-w-lg mx-auto">
+
+        <!-- 1. TOP APP BAR & KARTU CELENGAN UTAMA -->
+        <header class="bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-700 text-white px-4 pt-5 pb-7 rounded-b-[2rem] shadow-lg relative overflow-hidden">
+            <!-- Dekorasi lingkaran halus -->
+            <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-10 w-36 h-36 rounded-full bg-teal-900/20 pointer-events-none"></div>
+
+            <!-- Baris Atas: Nama Aplikasi & Badge Minggu -->
+            <div class="relative z-10 flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shadow-inner">
+                        <!-- Ikon Dompet SVG Inline -->
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base font-extrabold tracking-tight leading-tight">Dompet Kos</h1>
+                        <p id="week-subtitle" class="text-[11px] text-emerald-100 font-medium">Minggu ke-1 • Quick-Log</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Cepat Header -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="openQuickExpenseModal()" class="tap-btn px-3 py-2 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 text-xs font-extrabold shadow-xs flex items-center gap-1" title="Tambah Pengeluaran Cepat">
+                        <span>+ Catat</span>
+                    </button>
+                    <button onclick="copyWhatsAppReport()" class="tap-btn px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-xs text-xs font-bold flex items-center gap-1.5" title="Salin Laporan WA">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span>Laporan WA</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Utama: Total Celengan & Sisa Uang Belanja -->
+            <div class="relative z-10 bg-black/15 backdrop-blur-md rounded-2xl p-4 border border-white/15">
+                <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-white/15">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+                            <span>🌱</span> Total Celengan Utama
+                        </span>
+                        <h2 id="total-vault-display" class="text-3xl font-extrabold tracking-tight mt-0.5">Rp0</h2>
+                    </div>
+                    <button onclick="promptEditTarget()" class="tap-btn px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white shrink-0">
+                        Target: <span id="vault-target-short">2jt</span> ✎
+                    </button>
+                </div>
+
+                <!-- Bar Progress Target Menuju 22 -->
+                <div class="mt-3 mb-3.5">
+                    <div class="flex justify-between text-[11px] font-semibold text-emerald-100 mb-1">
+                        <span>Progres Tabungan (<span id="target-pct-text">0%</span>)</span>
+                        <span id="vault-target-full">Target: Rp2.000.000</span>
+                    </div>
+                    <div class="w-full h-2 bg-emerald-950/50 rounded-full overflow-hidden">
+                        <div id="vault-progress-bar" class="h-full bg-amber-300 rounded-full progress-smooth" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Sisa Uang Belanja Minggu Ini -->
+                <div class="bg-white text-slate-800 rounded-xl p-3.5 flex items-center justify-between shadow-xs">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sisa Uang Belanja Minggu Ini</p>
+                        <p id="weekly-remaining-display" class="text-2xl font-extrabold text-slate-900 mt-0.5">Rp200.000</p>
+                        <p id="daily-safe-hint" class="text-[11px] text-slate-500 mt-0.5">Aman jajan: <strong class="text-emerald-700">Rp28.500/hari</strong></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[11px] font-semibold text-slate-500">Terpakai</div>
+                        <div id="weekly-spent-display" class="text-sm font-extrabold text-rose-600">Rp0</div>
+                        <div class="text-[10px] font-semibold text-emerald-600 mt-1">Dikunci: <span id="weekly-saved-display">Rp0</span></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN BODY CONTENT -->
+        <main class="px-4 -mt-3 space-y-4 relative z-20">
+
+            <!-- 2. PEMASUKAN MINGGU INI (EDIT CEPAT) -->
+            <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <span>📥</span> Pemasukan Minggu Ini
+                    </h3>
+                    <span class="text-xs font-extrabold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">
+                        Total: <span id="total-income-display">Rp200.000</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+                        <label for="parent-income-input" class="block text-[11px] font-bold text-slate-500 mb-1">Kiriman Ortu (Rp)</label>
+                        <input type="number" id="parent-income-input" inputmode="numeric" step="5000" value="200000"
+                            onchange="handleIncomeChange()"
+                            class="w-full bg-white px-2.5 py-2 rounded-lg border border-slate-300 focus:border-blue-500 outline-none text-sm font-extrabold text-slate-800">
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+                        <label for="extra-income-input" class="block text-[11px] font-bold text-slate-500 mb-1">Pemasukan Lainnya (Rp)</label>
+                        <input type="number" id="extra-income-input" inputmode="numeric" step="5000" value="0"
+                            onchange="handleIncomeChange()"
+                            class="w-full bg-white px-2.5 py-2 rounded-lg border border-slate-300 focus:border-blue-500 outline-none text-sm font-extrabold text-slate-800">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. FITUR PAY YOURSELF FIRST (SISIHKAN DI AWAL) -->
+            <section class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-xs">
+                <div class="flex items-center justify-between mb-2.5">
+                    <div>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                            <span>🔒</span> Pay Yourself First
+                        </h3>
+                        <p class="text-[11px] text-emerald-700">Pilih nominal lalu kunci langsung ke celengan:</p>
+                    </div>
+                </div>
+
+                <!-- Pilihan Chip Nominal Cepat (30rb, 40rb, 50rb) -->
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <button type="button" onclick="selectSavePreset(30000)" id="preset-save-30000"
+                        class="tap-btn py-2 px-2 rounded-xl text-xs font-extrabold border border-emerald-300 bg-white text-emerald-800 transition">
+                        Rp 30.000
+                    </button>
+                    <button type="button" onclick="selectSavePreset(40000)" id="preset-save-40000"
+                        class="tap-btn py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-emerald-600 bg-emerald-600 text-white shadow-xs transition">
+                        Rp 40.000 ★
+                    </button>
+                    <button type="button" onclick="selectSavePreset(50000)" id="preset-save-50000"
+                        class="tap-btn py-2 px-2 rounded-xl text-xs font-extrabold border border-emerald-300 bg-white text-emerald-800 transition">
+                        Rp 50.000
+                    </button>
+                </div>
+
+                <!-- Tombol Eksekusi Kunci Tabungan -->
+                <button type="button" onclick="lockSavingsNow()"
+                    class="tap-btn w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <span id="lock-save-btn-text">Kunci Tabungan (Rp 40.000)</span>
+                </button>
+            </section>
+
+            <!-- 4. DIAGRAM PENGELUARAN & TABUNGAN (PENGGANTI CATAT CEPAT) -->
+            <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                            <span>📈</span> Diagram Pengeluaran & Tabungan
+                        </h3>
+                        <p id="chart-subtitle" class="text-[11px] text-slate-400">Komposisi alokasi dana minggu ini</p>
+                    </div>
+
+                    <!-- Switcher Tab Diagram -->
+                    <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70 shrink-0">
+                        <button type="button" id="tab-chart-doughnut" onclick="switchChartTab('doughnut')"
+                            class="tap-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-slate-800 shadow-2xs transition">
+                            Komposisi
+                        </button>
+                        <button type="button" id="tab-chart-bar" onclick="switchChartTab('bar')"
+                            class="tap-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-700 transition">
+                            Batas vs Realisasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tampilan 1: Diagram Donat (Komposisi Alokasi Minggu Ini) -->
+                <div id="chart-view-doughnut" class="space-y-3">
+                    <div class="relative h-56 w-full flex items-center justify-center">
+                        <canvas id="doughnutChartCanvas"></canvas>
+                        <!-- Label Tengah Donat -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Rasio Tabungan</span>
+                            <span id="doughnut-center-pct" class="text-xl font-extrabold text-emerald-600">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Legenda Kustom Ringkas & Ramah Layar HP -->
+                    <div id="doughnut-legend-grid" class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                        <!-- Dirender dinamis lewat JS -->
+                    </div>
+                </div>
+
+                <!-- Tampilan 2: Diagram Batang (Anggaran vs Realisasi & Target Celengan) -->
+                <div id="chart-view-bar" class="hidden space-y-3">
+                    <div class="relative h-56 w-full">
+                        <canvas id="barChartCanvas"></canvas>
+                    </div>
+                    <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-3 flex items-center justify-between text-xs">
+                        <div>
+                            <span class="font-bold text-emerald-900">🎯 Progres Celengan Utama</span>
+                            <p class="text-[11px] text-emerald-700 mt-0.5">Terkumpul <strong id="bar-vault-current">Rp0</strong> dari <span id="bar-vault-target">Rp2.000.000</span></p>
+                        </div>
+                        <span id="bar-vault-pct" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-xs">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. FORM CATAT PENGELUARAN HARIAN -->
+            <section id="manual-expense-section" class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-1.5">
+                    <span>✍️</span> Catat Pengeluaran Hari Ini
+                </h3>
+                <form onsubmit="submitManualExpense(event)" class="space-y-2.5">
+                    <div class="grid grid-cols-12 gap-2">
+                        <div class="col-span-5">
+                            <input type="number" id="manual-amount" inputmode="numeric" required min="500" step="500" placeholder="Nominal (Rp)"
+                                class="w-full px-3 py-3 rounded-xl border border-slate-300 focus:border-blue-500 outline-none text-sm font-extrabold text-slate-800 bg-slate-50 focus:bg-white">
+                        </div>
+                        <div class="col-span-7">
+                            <input type="text" id="manual-note" required placeholder="Catatan (misal: Kopi, Warteg)"
+                                class="w-full px-3 py-3 rounded-xl border border-slate-300 focus:border-blue-500 outline-none text-sm font-medium text-slate-800 bg-slate-50 focus:bg-white">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-2">
+                        <div class="col-span-7">
+                            <select id="manual-category"
+                                class="w-full px-3 py-3 rounded-xl border border-slate-300 focus:border-blue-500 outline-none text-xs font-bold text-slate-700 bg-slate-50 focus:bg-white">
+                                <option value="makan">🍚 Makan & Minum</option>
+                                <option value="jajan">☕ Jajan Kopi & Camilan</option>
+                                <option value="kuliah">📚 Kuliah & Kos</option>
+                            </select>
+                        </div>
+                        <div class="col-span-5">
+                            <button type="submit" class="tap-btn w-full h-full py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-xs">
+                                + Catat
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 6. PROGRESS BAR 3 POS ANGGARAN MINGGUAN -->
+            <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                        <span>📊</span> Jatah Pos Mingguan
+                    </h3>
+                    <span class="text-[11px] font-medium text-slate-400">Ketuk limit untuk ubah</span>
+                </div>
+
+                <div id="budget-bars-container" class="space-y-3.5">
+                    <!-- Dirender lewat JavaScript -->
+                </div>
+            </section>
+
+            <!-- 7. RIWAYAT TRANSAKSI MINGGU INI -->
+            <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                        <span>🧾</span> Riwayat Minggu Ini (<span id="tx-count-badge">0</span>)
+                    </h3>
+                    <span class="text-[11px] text-slate-400">Terbaru di atas</span>
+                </div>
+
+                <div id="tx-list-container" class="space-y-2 max-h-80 overflow-y-auto">
+                    <!-- Daftar transaksi dirender lewat JavaScript -->
+                </div>
+            </section>
+
+            <!-- 8. AKSI AKHIR MINGGU & SALIN LAPORAN WA -->
+            <section class="pt-2 pb-4 space-y-2.5">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="copyWhatsAppReport()"
+                        class="tap-btn py-3.5 px-4 rounded-2xl bg-white border border-slate-300 text-slate-800 text-xs font-extrabold shadow-2xs flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span>Salin Laporan WA</span>
+                    </button>
+
+                    <button type="button" onclick="promptCloseWeek()"
+                        class="tap-btn py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Tutup Minggu</span>
+                    </button>
+                </div>
+
+                <!-- Rekap Minggu-Minggu Sebelumnya (Ringkas) -->
+                <div id="past-weeks-wrapper" class="hidden bg-white rounded-2xl p-4 border border-slate-200/80">
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Arsip Minggu Sebelumnya</h4>
+                    <div id="past-weeks-list" class="space-y-1.5"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // ==========================================
+        // INISIALISASI STATE & LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY = 'dompet_kos_mobile_quicklog_v1';
+        let activeChartTab = 'doughnut';
+        let doughnutChartInstance = null;
+        let barChartInstance = null;
+
+        const defaultData = {
+            weekNumber: 1,
+            weekStart: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+            totalVault: 0,           // Akumulasi celengan utama
+            vaultTarget: 2000000,    // Target tabungan menuju 22 tahun
+            parentIncome: 200000,    // Kiriman orang tua default Rp 200.000
+            extraIncome: 0,          // Pemasukan lainnya default Rp 0
+            selectedSavePreset: 40000, // Nominal pilihan Pay Yourself First
+            weeklySaved: 0,          // Uang yang sudah dikunci minggu ini
+            limits: {
+                makan: 115000,
+                jajan: 25000,
+                kuliah: 20000
+            },
+            transactions: [],        // Array transaksi minggu berjalan
+            pastWeeks: []            // Arsip minggu yang sudah ditutup
+        };
+
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultData));
+                const parsed = JSON.parse(raw);
+                return {
+                    ...JSON.parse(JSON.stringify(defaultData)),
+                    ...parsed,
+                    limits: { ...defaultData.limits, ...(parsed.limits || {}) }
+                };
+            } catch (err) {
+                console.error('Error load localStorage:', err);
+                return JSON.parse(JSON.stringify(defaultData));
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                showToast('Gagal menyimpan data ke memori HP.', 'error');
+            }
+            renderUI();
+        }
+
+        // ==========================================
+        // UTILITAS FORMAT & NOTIFIKASI TOAST
+        // ==========================================
+        function formatRp(amount) {
+            const neg = amount < 0;
+            const numStr = Math.abs(Math.round(amount)).toLocaleString('id-ID');
+            return (neg ? '-Rp ' : 'Rp ') + numStr;
+        }
+
+        function formatShortRp(amount) {
+            if (amount >= 1000000) {
+                const jt = amount / 1000000;
+                return (Number.isInteger(jt) ? jt : jt.toFixed(1).replace('.', ',')) + 'jt';
+            }
+            if (amount >= 1000) {
+                return Math.round(amount / 1000) + 'rb';
+            }
+            return amount;
+        }
+
+        function showToast(text, variant = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+
+            const palette = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                warning: 'bg-rose-600 text-white border-rose-500',
+                info: 'bg-slate-900 text-white border-slate-700',
+                error: 'bg-red-700 text-white border-red-500'
+            };
+
+            el.className = `${palette[variant] || palette.info} border px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-0 opacity-100 pointer-events-auto`;
+            el.innerHTML = `<span>${text}</span>`;
+
+            // Batasi maksimal 2 toast bersamaan di layar HP agar tidak menutupi layar
+            if (container.children.length >= 2) {
+                container.firstChild.remove();
+            }
+
+            container.appendChild(el);
+
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-12px)';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
+        }
+
+        // ==========================================
+        // SISTEM MODAL KUSTOM (PENGGANTI ALERT/CONFIRM)
+        // ==========================================
+        let activeModalHandler = null;
+
+        function openModal({ title, desc, withInput = false, inputLabel = '', inputValue = '', confirmLabel = 'Ya, Lanjut', confirmClass = 'bg-emerald-600 hover:bg-emerald-700', onConfirm }) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').innerHTML = desc;
+
+            const inputBox = document.getElementById('modal-input-box');
+            const inputField = document.getElementById('modal-input');
+
+            if (withInput) {
+                inputBox.classList.remove('hidden');
+                document.getElementById('modal-input-label').textContent = inputLabel;
+                inputField.value = inputValue;
+            } else {
+                inputBox.classList.add('hidden');
+            }
+
+            const btnConfirm = document.getElementById('modal-confirm');
+            btnConfirm.textContent = confirmLabel;
+            btnConfirm.className = `tap-btn py-3.5 px-4 rounded-2xl text-sm font-bold text-white shadow-sm ${confirmClass}`;
+
+            activeModalHandler = () => {
+                const val = withInput ? Number(inputField.value) : true;
+                onConfirm(val);
+                closeModal();
+            };
+
+            const backdrop = document.getElementById('modal-backdrop');
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+            if (withInput) setTimeout(() => inputField.focus(), 100);
+        }
+
+        function closeModal() {
+            const backdrop = document.getElementById('modal-backdrop');
+            backdrop.classList.add('hidden');
+            backdrop.classList.remove('flex');
+            activeModalHandler = null;
+        }
+
+        document.getElementById('modal-cancel').addEventListener('click', closeModal);
+        document.getElementById('modal-confirm').addEventListener('click', () => {
+            if (activeModalHandler) activeModalHandler();
+        });
+
+        // ==========================================
+        // LOGIKA KEUANGAN & TRANSAKSI
+        // ==========================================
+        function calculateSummary() {
+            const totalIncome = Number(state.parentIncome || 0) + Number(state.extraIncome || 0);
+            let totalSpent = 0;
+            const catSpent = { makan: 0, jajan: 0, kuliah: 0 };
+
+            state.transactions.forEach(item => {
+                if (item.type === 'expense') {
+                    totalSpent += item.amount;
+                    if (catSpent[item.category] !== undefined) {
+                        catSpent[item.category] += item.amount;
+                    }
+                }
+            });
+
+            const weeklySaved = Number(state.weeklySaved || 0);
+            const remainingBudget = totalIncome - weeklySaved - totalSpent;
+
+            return { totalIncome, totalSpent, weeklySaved, remainingBudget, catSpent };
+        }
+
+        // 2. Update Pemasukan
+        function handleIncomeChange() {
+            const parentVal = Math.max(0, Number(document.getElementById('parent-income-input').value) || 0);
+            const extraVal = Math.max(0, Number(document.getElementById('extra-income-input').value) || 0);
+            state.parentIncome = parentVal;
+            state.extraIncome = extraVal;
+            saveState();
+            showToast('Pemasukan minggu ini diperbarui!', 'info');
+        }
+
+        // 3. Pay Yourself First: Pilih Preset & Kunci Tabungan
+        function selectSavePreset(amount) {
+            state.selectedSavePreset = amount;
+            saveState();
+        }
+
+        function lockSavingsNow() {
+            const amount = Number(state.selectedSavePreset || 40000);
+            const summary = calculateSummary();
+
+            if (amount > summary.remainingBudget) {
+                showToast(`Sisa uang belanja tinggal ${formatRp(summary.remainingBudget)}, tidak cukup untuk dikunci.`, 'warning');
+                return;
+            }
+
+            state.weeklySaved += amount;
+            state.totalVault += amount;
+            state.transactions.unshift({
+                id: Date.now(),
+                type: 'saving',
+                name: 'Kunci Tabungan (Pay Yourself First)',
+                amount: amount,
+                category: 'tabungan',
+                time: getFormattedTime()
+            });
+
+            // Getaran haptic ringan jika didukung HP
+            if (navigator.vibrate) navigator.vibrate(40);
+        // 4. Scroll / Fokus Cepat ke Form Catat Pengeluaran dari Header
+        function openQuickExpenseModal() {
+            const section = document.getElementById('manual-expense-section');
+            const amountInput = document.getElementById('manual-amount');
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => amountInput && amountInput.focus(), 300);
+            }
+        }
+
+        // 5. Form Catat Manual
+        function submitManualExpense(e) {
+            e.preventDefault();
+            const amountEl = document.getElementById('manual-amount');
+            const noteEl = document.getElementById('manual-note');
+            const catEl = document.getElementById('manual-category');
+
+            const amount = Number(amountEl.value);
+            const note = noteEl.value.trim();
+            const category = catEl.value;
+
+            if (!amount || amount <= 0 || !note) {
+                showToast('Isi nominal dan catatan terlebih dahulu.', 'warning');
+                return;
+            }
+
+            recordExpense(note, amount, category);
+            amountEl.value = '';
+            noteEl.value = '';
+        }
+
+        function recordExpense(name, amount, category) {
+            state.transactions.unshift({
+                id: Date.now(),
+                type: 'expense',
+                name: name,
+                amount: amount,
+                category: category,
+                time: getFormattedTime()
+            });
+
+            if (navigator.vibrate) navigator.vibrate(25);
+
+            const summary = calculateSummary();
+            // Peringatan khusus jika pos Jajan Kopi & Camilan mendekati atau melewati batas Rp 25.000
+            if (category === 'jajan' && summary.catSpent.jajan >= state.limits.jajan * 0.8) {
+                if (summary.catSpent.jajan > state.limits.jajan) {
+                    showToast(`🚨 Awas! Jatah Jajan Kopi/Camilan jebol (${formatRp(summary.catSpent.jajan)}/${formatRp(state.limits.jajan)})!`, 'warning');
+                } else {
+                    showToast(`⚠️ Jatah Jajan tinggal ${formatRp(state.limits.jajan - summary.catSpent.jajan)} lagi!`, 'warning');
+                }
+            } else {
+                showToast(`✓ Tercatat: ${name} (${formatRp(amount)})`, 'info');
+            }
+
+            saveState();
+        }
+
+        // 7. Hapus Transaksi (Mengembalikan saldo jika salah pencet)
+        function deleteTransaction(id) {
+            const idx = state.transactions.findIndex(t => t.id === id);
+            if (idx === -1) return;
+
+            const targetTx = state.transactions[idx];
+            if (targetTx.type === 'saving') {
+                state.weeklySaved = Math.max(0, state.weeklySaved - targetTx.amount);
+                state.totalVault = Math.max(0, state.totalVault - targetTx.amount);
+            }
+
+            state.transactions.splice(idx, 1);
+            saveState();
+            showToast('Catatan dihapus & saldo dikembalikan.', 'info');
+        }
+
+        // Edit Limit Kategori & Target Celengan
+        function promptEditLimit(catKey, catTitle) {
+            openModal({
+                title: `Ubah Batas: ${catTitle}`,
+                desc: `Atur batas maksimal mingguan untuk pos <strong>${catTitle}</strong>.`,
+                withInput: true,
+                inputLabel: 'Batas Maksimal Mingguan (Rp)',
+                inputValue: state.limits[catKey],
+                confirmLabel: 'Simpan Batas',
+                onConfirm: (val) => {
+                    if (val >= 0) {
+                        state.limits[catKey] = val;
+                        saveState();
+                        showToast(`Batas ${catTitle} diubah ke ${formatRp(val)}`, 'success');
+                    }
+                }
+            });
+        }
+
+        function promptEditTarget() {
+            openModal({
+                title: '🎯 Target Celengan Utama',
+                desc: 'Masukkan target total tabungan yang ingin kamu kumpulkan sebelum usia 22 tahun.',
+                withInput: true,
+                inputLabel: 'Target Tabungan (Rp)',
+                inputValue: state.vaultTarget,
+                confirmLabel: 'Simpan Target',
+                onConfirm: (val) => {
+                    if (val >= 50000) {
+                        state.vaultTarget = val;
+                        saveState();
+                        showToast(`Target celengan diatur ke ${formatRp(val)}`, 'success');
+                    } else {
+                        showToast('Target minimal Rp 50.000', 'warning');
+                    }
+                }
+            });
+        }
+
+        // 8A. Tutup Minggu (Pindahkan sisa belanja ke Celengan Utama & reset pengeluaran)
+        function promptCloseWeek() {
+            const summary = calculateSummary();
+            const leftover = Math.max(0, summary.remainingBudget);
+
+            let message = `Minggu ke-${state.weekNumber} kamu mengunci tabungan <strong>${formatRp(summary.weeklySaved)}</strong> dan total belanja <strong>${formatRp(summary.totalSpent)}</strong>.`;
+            if (leftover > 0) {
+                message += `<br><br>Sisa uang belanja <strong>${formatRp(leftover)}</strong> akan otomatis dipindahkan ke <strong>Total Celengan Utama</strong>!`;
+            }
+
+            openModal({
+                title: `Tutup Minggu ke-${state.weekNumber}?`,
+                desc: message,
+                confirmLabel: 'Tutup & Mulai Minggu Baru',
+                onConfirm: () => {
+                    const totalWeekSaved = summary.weeklySaved + leftover;
+                    if (leftover > 0) {
+                        state.totalVault += leftover;
+                    }
+
+                    state.pastWeeks.unshift({
+                        week: state.weekNumber,
+                        date: state.weekStart,
+                        saved: totalWeekSaved,
+                        spent: summary.totalSpent
+                    });
+
+                    // Reset untuk minggu baru
+                    state.weekNumber += 1;
+                    state.weekStart = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                    state.extraIncome = 0;
+                    state.weeklySaved = 0;
+                    state.transactions = [];
+
+                    saveState();
+                    showToast(`🎉 Minggu ditutup! Total Celengan Utama kini ${formatRp(state.totalVault)}.`, 'success');
+                }
+            });
+        }
+
+        // 8B. Salin Laporan WA ke Clipboard (Menggunakan execCommand fallback agar aman di semua WebView/iFrame)
+        function copyWhatsAppReport() {
+            const s = calculateSummary();
+            const pct = Math.min(100, Math.round((state.totalVault / state.vaultTarget) * 100)) || 0;
+
+            let lines = [
+                `*📊 LAPORAN DOMPET KOS — MINGGU KE-${state.weekNumber}*`,
+                `Tanggal: ${state.weekStart}`,
+                `----------------------------------`,
+                `🌱 *Total Celengan Utama:* ${formatRp(state.totalVault)} (${pct}% dari target ${formatShortRp(state.vaultTarget)})`,
+                `📥 *Pemasukan Minggu Ini:* ${formatRp(s.totalIncome)}`,
+                `🔒 *Dikunci Tabungan:* ${formatRp(s.weeklySaved)}`,
+                `💸 *Total Belanja:* ${formatRp(s.totalSpent)}`,
+                `💰 *Sisa Uang Belanja:* ${formatRp(s.remainingBudget)}`,
+                ``,
+                `*Rincian Pos Mingguan:*`,
+                `• Makan & Minum: ${formatRp(s.catSpent.makan)} / ${formatRp(state.limits.makan)}`,
+                `• Jajan Kopi & Camilan: ${formatRp(s.catSpent.jajan)} / ${formatRp(state.limits.jajan)}`,
+                `• Kuliah & Kos: ${formatRp(s.catSpent.kuliah)} / ${formatRp(state.limits.kuliah)}`,
+                ``,
+                `*Catatan Transaksi (${state.transactions.length}):*`
+            ];
+
+            if (state.transactions.length === 0) {
+                lines.push(`- Belum ada transaksi -`);
+            } else {
+                state.transactions.slice(0, 15).forEach(tx => {
+                    const sign = tx.type === 'saving' ? '+' : '-';
+                    lines.push(`• ${tx.name}: ${sign}${formatRp(tx.amount)} (${tx.time})`);
+                });
+                if (state.transactions.length > 15) {
+                    lines.push(`...dan ${state.transactions.length - 15} transaksi lainnya.`);
+                }
+            }
+
+            const reportText = lines.join('\n');
+
+            const textArea = document.createElement('textarea');
+            textArea.value = reportText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('📋 Laporan WA disalin! Siap paste ke chat sendiri.', 'success');
+            } catch (err) {
+                showToast('Gagal menyalin laporan otomatis.', 'error');
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+
+        function getFormattedTime() {
+            return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // ==========================================
+        // RENDER TAMPILAN ANTARMUKA (UI)
+        // ==========================================
+        function renderUI() {
+            const s = calculateSummary();
+
+            // 1. Header & Kartu Celengan Utama
+            document.getElementById('week-subtitle').textContent = `Minggu ke-${state.weekNumber} • ${state.weekStart}`;
+            document.getElementById('total-vault-display').textContent = formatRp(state.totalVault);
+            document.getElementById('vault-target-short').textContent = formatShortRp(state.vaultTarget);
+            document.getElementById('vault-target-full').textContent = `Target: ${formatRp(state.vaultTarget)}`;
+
+            const pct = Math.min(100, Math.round((state.totalVault / state.vaultTarget) * 100)) || 0;
+            document.getElementById('target-pct-text').textContent = `${pct}%`;
+            document.getElementById('vault-progress-bar').style.width = `${pct}%`;
+
+            // Sisa Uang Belanja
+            const remEl = document.getElementById('weekly-remaining-display');
+            remEl.textContent = formatRp(s.remainingBudget);
+            if (s.remainingBudget < 0) {
+                remEl.className = 'text-2xl font-extrabold text-rose-600 mt-0.5';
+            } else if (s.remainingBudget <= 25000) {
+                remEl.className = 'text-2xl font-extrabold text-amber-600 mt-0.5';
+            } else {
+                remEl.className = 'text-2xl font-extrabold text-slate-900 mt-0.5';
+            }
+
+            const dailySafe = Math.max(0, Math.floor(s.remainingBudget / 7));
+            document.getElementById('daily-safe-hint').innerHTML = s.remainingBudget >= 0
+                ? `Aman jajan: <strong class="text-emerald-700">${formatRp(dailySafe)}/hari</strong>`
+                : `<span class="text-rose-600 font-bold">Melebihi jatah minggu ini!</span>`;
+
+            document.getElementById('weekly-spent-display').textContent = formatRp(s.totalSpent);
+            document.getElementById('weekly-saved-display').textContent = formatRp(s.weeklySaved);
+
+            // 2. Pemasukan Minggu Ini
+            document.getElementById('parent-income-input').value = state.parentIncome;
+            document.getElementById('extra-income-input').value = state.extraIncome;
+            document.getElementById('total-income-display').textContent = formatRp(s.totalIncome);
+
+            // 3. Preset Pay Yourself First (30rb, 40rb, 50rb)
+            [30000, 40000, 50000].forEach(val => {
+                const btn = document.getElementById(`preset-save-${val}`);
+                if (!btn) return;
+                if (state.selectedSavePreset === val) {
+                    btn.className = 'tap-btn py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-emerald-600 bg-emerald-600 text-white shadow-xs transition';
+                } else {
+                    btn.className = 'tap-btn py-2 px-2 rounded-xl text-xs font-extrabold border border-emerald-300 bg-white text-emerald-800 transition';
+                }
+            });
+            document.getElementById('lock-save-btn-text').textContent = `Kunci Tabungan (${formatRp(state.selectedSavePreset)})`;
+
+            // 6. Render Progress Bar 3 Pos Anggaran
+            renderBudgetBars(s.catSpent);
+
+            // 7. Render Diagram Pengeluaran & Tabungan
+            renderCharts(s);
+
+            // 8. Render Riwayat Transaksi
+            renderTransactionList();
+
+            // 9. Render Arsip Minggu Sebelumnya
+            renderPastWeeks();
+        }
+
+        // ==========================================
+        // RENDER DIAGRAM PENGELUARAN & TABUNGAN (CHART.JS)
+        // ==========================================
+        function switchChartTab(tabName) {
+            activeChartTab = tabName;
+            const btnDoughnut = document.getElementById('tab-chart-doughnut');
+            const btnBar = document.getElementById('tab-chart-bar');
+            const viewDoughnut = document.getElementById('chart-view-doughnut');
+            const viewBar = document.getElementById('chart-view-bar');
+            const subtitle = document.getElementById('chart-subtitle');
+
+            if (tabName === 'doughnut') {
+                btnDoughnut.className = 'tap-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-slate-800 shadow-2xs transition';
+                btnBar.className = 'tap-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-700 transition';
+                viewDoughnut.classList.remove('hidden');
+                viewBar.classList.add('hidden');
+                subtitle.textContent = 'Komposisi alokasi dana minggu ini';
+            } else {
+                btnBar.className = 'tap-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-slate-800 shadow-2xs transition';
+                btnDoughnut.className = 'tap-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-700 transition';
+                viewBar.classList.remove('hidden');
+                viewDoughnut.classList.add('hidden');
+                subtitle.textContent = 'Perbandingan batas mingguan vs realisasi';
+            }
+
+            renderCharts(calculateSummary());
+        }
+
+        function renderCharts(summary) {
+            if (typeof Chart === 'undefined') return;
+
+            const safeRemaining = Math.max(0, summary.remainingBudget);
+            const savingRatio = summary.totalIncome > 0
+                ? Math.round((summary.weeklySaved / summary.totalIncome) * 100)
+                : 0;
+
+            document.getElementById('doughnut-center-pct').textContent = `${savingRatio}%`;
+
+            // Data untuk Diagram Donat
+            const doughnutItems = [
+                { label: 'Tabungan Terkunci', value: summary.weeklySaved, color: '#059669' },
+                { label: 'Makan & Minum', value: summary.catSpent.makan, color: '#3b82f6' },
+                { label: 'Jajan Kopi/Camilan', value: summary.catSpent.jajan, color: '#f59e0b' },
+                { label: 'Kuliah & Kos', value: summary.catSpent.kuliah, color: '#8b5cf6' },
+                { label: 'Sisa Belanja', value: safeRemaining, color: '#cbd5e1' }
+            ];
+
+            // Render legenda kustom di bawah diagram donat
+            const legendContainer = document.getElementById('doughnut-legend-grid');
+            legendContainer.innerHTML = doughnutItems.map(item => `
+                <div class="flex items-center justify-between gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${item.color}"></span>
+                        <span class="text-slate-600 font-medium truncate">${item.label}</span>
+                    </div>
+                    <span class="font-extrabold text-slate-800 shrink-0">${formatShortRp(item.value)}</span>
+                </div>
+            `).join('');
+
+            // Render / Update Doughnut Chart
+            const doughnutCtx = document.getElementById('doughnutChartCanvas');
+            if (doughnutCtx && activeChartTab === 'doughnut') {
+                const hasAnyData = doughnutItems.some(i => i.value > 0);
+                const chartLabels = hasAnyData ? doughnutItems.map(i => i.label) : ['Belum ada dana'];
+                const chartValues = hasAnyData ? doughnutItems.map(i => i.value) : [1];
+                const chartColors = hasAnyData ? doughnutItems.map(i => i.color) : ['#e2e8f0'];
+
+                if (doughnutChartInstance) {
+                    doughnutChartInstance.data.labels = chartLabels;
+                    doughnutChartInstance.data.datasets[0].data = chartValues;
+                    doughnutChartInstance.data.datasets[0].backgroundColor = chartColors;
+                    doughnutChartInstance.update();
+                } else {
+                    doughnutChartInstance = new Chart(doughnutCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: chartLabels,
+                            datasets: [{
+                                data: chartValues,
+                                backgroundColor: chartColors,
+                                borderWidth: 2,
+                                borderColor: '#ffffff',
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '68%',
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(ctx) {
+                                            if (!hasAnyData) return ' Masukkan pemasukan terlebih dahulu';
+                                            return ` ${ctx.label}: ${formatRp(ctx.raw)}`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Update Info Progres Target di Tab Diagram Batang
+            const vaultPct = Math.min(100, Math.round((state.totalVault / state.vaultTarget) * 100)) || 0;
+            document.getElementById('bar-vault-current').textContent = formatRp(state.totalVault);
+            document.getElementById('bar-vault-target').textContent = formatRp(state.vaultTarget);
+            document.getElementById('bar-vault-pct').textContent = `${vaultPct}%`;
+
+            // Render / Update Bar Chart (Batas Anggaran vs Realisasi Pengeluaran)
+            const barCtx = document.getElementById('barChartCanvas');
+            if (barCtx && activeChartTab === 'bar') {
+                const barLabels = ['Makan & Minum', 'Jajan Kopi', 'Kuliah & Kos'];
+                const budgetLimits = [state.limits.makan, state.limits.jajan, state.limits.kuliah];
+                const actualSpent = [summary.catSpent.makan, summary.catSpent.jajan, summary.catSpent.kuliah];
+
+                if (barChartInstance) {
+                    barChartInstance.data.datasets[0].data = budgetLimits;
+                    barChartInstance.data.datasets[1].data = actualSpent;
+                    barChartInstance.update();
+                } else {
+                    barChartInstance = new Chart(barCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: barLabels,
+                            datasets: [
+                                {
+                                    label: 'Batas Anggaran',
+                                    data: budgetLimits,
+                                    backgroundColor: '#cbd5e1',
+                                    borderRadius: 6,
+                                    barPercentage: 0.7
+                                },
+                                {
+                                    label: 'Terpakai',
+                                    data: actualSpent,
+                                    backgroundColor: ['#3b82f6', '#f59e0b', '#10b981'],
+                                    borderRadius: 6,
+                                    barPercentage: 0.7
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                    labels: {
+                                        boxWidth: 10,
+                                        font: { size: 11, weight: 'bold', family: 'Inter' }
+                                    }
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(ctx) {
+                                            return ` ${ctx.dataset.label}: ${formatRp(ctx.raw)}`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        font: { size: 10, family: 'Inter' },
+                                        callback: function(val) {
+                                            return formatShortRp(val);
+                                        }
+                                    },
+                                    grid: { color: '#f1f5f9' }
+                                },
+                                x: {
+                                    ticks: {
+                                        font: { size: 11, weight: 'bold', family: 'Inter' }
+                                    },
+                                    grid: { display: false }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+        }
+
+        function renderBudgetBars(catSpent) {
+            const container = document.getElementById('budget-bars-container');
+            const configs = [
+                { key: 'makan', title: 'Makan & Minum', icon: '🍚', defaultColor: 'bg-blue-500' },
+                { key: 'jajan', title: 'Jajan Kopi & Camilan', icon: '☕', defaultColor: 'bg-amber-400' },
+                { key: 'kuliah', title: 'Kuliah & Kos', icon: '📚', defaultColor: 'bg-emerald-500' }
+            ];
+
+            container.innerHTML = configs.map(cfg => {
+                const spent = catSpent[cfg.key] || 0;
+                const limit = state.limits[cfg.key] || 1;
+                const ratio = (spent / limit) * 100;
+                const widthPct = Math.min(100, Math.round(ratio));
+                const rem = limit - spent;
+
+                let barColor = cfg.defaultColor;
+                let alertBadge = '';
+                let cardBorder = 'border-slate-200/70 bg-slate-50/70';
+
+                // Peringatan warna merah jika mendekati (>= 80%) atau melebihi batas (> 100%)
+                if (ratio > 100) {
+                    barColor = 'bg-rose-600';
+                    cardBorder = 'border-rose-300 bg-rose-50/60';
+                    alertBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-600 text-white">JEBOL!</span>`;
+                } else if (ratio >= 80) {
+                    barColor = 'bg-rose-500';
+                    cardBorder = 'border-rose-200 bg-rose-50/40';
+                    alertBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700">Hampir Habis</span>`;
+                }
+
+                return `
+                    <div class="p-3 rounded-xl border ${cardBorder} transition">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="text-sm">${cfg.icon}</span>
+                                <span class="text-xs font-extrabold text-slate-800 truncate">${cfg.title}</span>
+                                ${alertBadge}
+                            </div>
+                            <button type="button" onclick="promptEditLimit('${cfg.key}', '${cfg.title}')"
+                                class="text-[11px] font-bold text-slate-500 hover:text-blue-600 underline decoration-dotted shrink-0">
+                                Max ${formatShortRp(limit)}
+                            </button>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200/90 rounded-full overflow-hidden mb-1.5">
+                            <div class="h-full ${barColor} rounded-full progress-smooth" style="width: ${widthPct}%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] font-semibold">
+                            <span class="text-slate-600">Terpakai: <strong class="text-slate-900">${formatRp(spent)}</strong></span>
+                            <span class="${rem < 0 ? 'text-rose-600 font-extrabold' : 'text-slate-500'}">
+                                ${rem >= 0 ? `Sisa ${formatRp(rem)}` : `Over ${formatRp(Math.abs(rem))}`}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTransactionList() {
+            const container = document.getElementById('tx-list-container');
+            document.getElementById('tx-count-badge').textContent = state.transactions.length;
+
+            if (state.transactions.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-7 px-4 rounded-xl border border-dashed border-slate-200 text-slate-400">
+                        <p class="text-xs font-bold">Belum ada transaksi minggu ini</p>
+                        <p class="text-[11px] mt-1">Ketuk tombol Catat Cepat di atas saat jajan agar tidak lupa.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const catIcons = {
+                tabungan: '🔒',
+                makan: '🍚',
+                jajan: '☕',
+                kuliah: '📚'
+            };
+
+            const catLabels = {
+                tabungan: 'Celengan Utama',
+                makan: 'Makan & Minum',
+                jajan: 'Jajan Kopi & Camilan',
+                kuliah: 'Kuliah & Kos'
+            };
+
+            container.innerHTML = state.transactions.map(tx => {
+                const isSaving = tx.type === 'saving';
+                const icon = catIcons[tx.category] || '🧾';
+                const label = catLabels[tx.category] || 'Lainnya';
+
+                return `
+                    <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${isSaving ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50/70 border-slate-200/70'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl ${isSaving ? 'bg-emerald-100' : 'bg-white'} flex items-center justify-center text-base shadow-2xs shrink-0">
+                                ${icon}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-slate-800 truncate">${tx.name}</p>
+                                <p class="text-[10px] font-medium text-slate-500">${label} • ${tx.time}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-xs font-extrabold ${isSaving ? 'text-emerald-700' : 'text-slate-800'}">
+                                ${isSaving ? '+' : '-'}${formatRp(tx.amount)}
+                            </span>
+                            <button type="button" onclick="deleteTransaction(${tx.id})"
+                                class="tap-btn p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus item">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPastWeeks() {
+            const wrapper = document.getElementById('past-weeks-wrapper');
+            const list = document.getElementById('past-weeks-list');
+
+            if (!state.pastWeeks || state.pastWeeks.length === 0) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+
+            wrapper.classList.remove('hidden');
+            list.innerHTML = state.pastWeeks.map(w => `
+                <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 last:border-0">
+                    <span class="font-bold text-slate-700">Minggu ke-${w.week} <span class="font-normal text-slate-400">(${w.date})</span></span>
+                    <span class="font-extrabold text-emerald-600">+${formatRp(w.saved)}</span>
+                </div>
+            `).join('');
+        }
+
+        // Jalankan saat halaman siap
+        window.addEventListener('DOMContentLoaded', renderUI);
+    </script>
+</body>
+</html>
