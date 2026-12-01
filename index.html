@@ -161,7 +161,7 @@
       cursor: pointer;
     }
 
-    /* Quick Actions */
+    /* Quick Actions di Panel Beranda */
     .quick-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -201,7 +201,7 @@
       font-size: 0.95rem;
     }
 
-    /* Tampilan Tambahan Inline di Panel 1 (Tidak Loncat Panel) */
+    /* Kotak / Pop-up Form di Panel Beranda (Stay di Beranda) */
     .inline-drawer {
       display: none;
       background: var(--card);
@@ -412,7 +412,7 @@
       display: block;
     }
 
-    /* Mutasi Rekening Filter & Summary */
+    /* Filter Riwayat */
     .filter-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -568,7 +568,7 @@
       width: 100%;
     }
 
-    /* Mutasi / Riwayat List */
+    /* Daftar Informasi Riwayat */
     .tx-list {
       display: flex;
       flex-direction: column;
@@ -808,7 +808,7 @@
         </div>
       </div>
 
-      <!-- Tombol Pintas di Panel 1 (Tetap di Panel 1, Membuka Tampilan Tambahan Inline) -->
+      <!-- Tombol Pintas di Panel Beranda (Stay di Beranda, Buka Kotak Form di Tempat) -->
       <div class="quick-actions">
         <button type="button" class="qa-btn" id="qa-expense" onclick="toggleInlineDrawer('expense')">
           <div class="qa-icon" style="background:#fee2e2; color:#dc2626;">-</div>
@@ -824,14 +824,14 @@
         </button>
       </div>
 
-      <!-- Tampilan Tambahan Inline di Panel 1 (Tidak Loncat ke Panel Lain) -->
+      <!-- Kotak Form di Panel Beranda -->
       <div class="inline-drawer" id="inlineDrawer">
         <div class="drawer-head">
           <strong id="inlineDrawerTitle">Input</strong>
           <button type="button" class="btn-close-drawer" onclick="closeInlineDrawer()">Tutup</button>
         </div>
 
-        <!-- Drawer 1: Pengeluaran / Jajan -->
+        <!-- Form 1: Catat Jajan / Pengeluaran -->
         <div id="drawerForm-expense">
           <div class="input-row" style="margin-bottom:10px;">
             <div class="field">
@@ -844,17 +844,17 @@
             </div>
             <div class="field">
               <label>Nominal (Rp)</label>
-              <input type="number" id="txAmount" placeholder="Contoh: 15000" />
+              <input type="number" id="txAmount" placeholder="Contoh: 10000" />
             </div>
           </div>
           <div class="field">
             <label>Keterangan Pengeluaran</label>
-            <input type="text" id="txNote" placeholder="Contoh: Beli ayam / Nasi warteg" />
+            <input type="text" id="txNote" placeholder="Contoh: Beli pentol / Es teh" />
           </div>
           <button type="button" class="btn-primary" onclick="addExpense()">Submit Pengeluaran</button>
         </div>
 
-        <!-- Drawer 2: Pemasukan Ortu & Lainnya -->
+        <!-- Form 2: Pemasukan Ortu & Lainnya -->
         <div id="drawerForm-income" style="display:none;">
           <div class="income-box-item">
             <div class="income-box-header">
@@ -879,7 +879,7 @@
           </div>
         </div>
 
-        <!-- Drawer 3: Tabungan -->
+        <!-- Form 3: Tabungan -->
         <div id="drawerForm-savings" style="display:none;">
           <div class="field">
             <label>Nominal Ditabung (Rp)</label>
@@ -887,13 +887,13 @@
           </div>
           <div class="field">
             <label>Catatan Tabungan</label>
-            <input type="text" id="savNote" placeholder="Contoh: Sisihkan tabungan" />
+            <input type="text" id="savNote" placeholder="Contoh: Tabungan mingguan" />
           </div>
           <button type="button" class="btn-primary" onclick="addSavings()">Submit Tabungan</button>
         </div>
       </div>
 
-      <!-- Sisa Jatah Minggu Ini (Langsung Terhubung dari Sisa Saldo di Atas) -->
+      <!-- Sisa Jatah Minggu Ini -->
       <div class="card">
         <div class="card-title">
           <span>Sisa Jatah Minggu Ini</span>
@@ -934,20 +934,20 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PANEL 2: RIWAYAT (MUTASI REKENING)         -->
+    <!-- PANEL 2: RIWAYAT (PURE INFO & FILTER)      -->
     <!-- ========================================== -->
     <div id="panel-history" class="panel-section">
       <div class="card">
         <div class="card-title">
-          <span>Mutasi Rekening</span>
-          <span id="histCountBadge" style="font-size:0.72rem; color:var(--muted);">0 mutasi</span>
+          <span>Riwayat</span>
+          <span id="histCountBadge" style="font-size:0.72rem; color:var(--muted);">0 catatan</span>
         </div>
 
         <div class="filter-row-2">
           <select id="historyTypeFilter" class="filter-select" onchange="renderAll()">
-            <option value="all">Semua Mutasi</option>
-            <option value="income">Pemasukan</option>
+            <option value="all">Semua Riwayat</option>
             <option value="expense">Pengeluaran</option>
+            <option value="income">Pemasukan</option>
             <option value="savings">Menabung</option>
           </select>
 
@@ -959,11 +959,11 @@
         </div>
 
         <div class="auto-clean-note" id="autoCleanInfo">
-          Mutasi yang usianya lebih dari 2 bulan terhapus otomatis.
+          Riwayat yang usianya lebih dari 2 bulan terhapus otomatis.
         </div>
 
         <div class="summary-strip">
-          <span id="histFilterSummaryLabel">Total Mutasi</span>
+          <span id="histFilterSummaryLabel">Total Riwayat</span>
           <strong id="histFilterSummaryValue">Rp0</strong>
         </div>
 
@@ -1043,7 +1043,7 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v7';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v8';
 
     const POS_META = {
       makan: { label: 'Makan & Galon', color: '#0284c7' },
@@ -1091,7 +1091,7 @@
       return formatMonthKeyLabel(getCurrentMonthKey());
     }
 
-    // Hapus otomatis mutasi yang usianya lebih dari 2 bulan
+    // Hapus otomatis riwayat yang usianya lebih dari 2 bulan
     function pruneRecordsOlderThanTwoMonths(records) {
       const cutoff = new Date();
       cutoff.setMonth(cutoff.getMonth() - 2);
@@ -1118,6 +1118,7 @@
 
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v7')
         || localStorage.getItem('dompet_nisa_mbanking_v6')
         || localStorage.getItem('dompet_nisa_mbanking_v5')
         || localStorage.getItem('dompet_nisa_mbanking_v4')
@@ -1196,7 +1197,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Tampilan tambahan inline di Panel 1 tanpa berpindah panel
     function toggleInlineDrawer(type) {
       const drawer = document.getElementById('inlineDrawer');
       const titles = {
@@ -1308,7 +1308,7 @@
       document.getElementById('txNote').value = '';
       persist();
       renderAll();
-      showToast(`Mutasi keluar -${formatRp(amt)} tercatat`);
+      showToast(`Tercatat: ${note} (${formatRp(amt)})`);
     }
 
     function addSavings() {
@@ -1398,7 +1398,7 @@
       };
     }
 
-    function renderMutasiItem(r) {
+    function renderHistoryItem(r) {
       let sign = '-';
       let cls = 'out';
       let detailTag = POS_META[r.category] ? POS_META[r.category].label : 'Hal-Hal Lainnya';
@@ -1406,13 +1406,13 @@
       if (r.type === 'income') {
         sign = '+';
         cls = 'in';
-        detailTag = r.source === 'ortu' ? 'Mutasi Masuk • Ortu' : 'Mutasi Masuk • Lainnya';
+        detailTag = r.source === 'ortu' ? 'Pemasukan • Ortu' : 'Pemasukan • Lainnya';
       } else if (r.type === 'savings') {
         sign = '→';
         cls = 'save';
-        detailTag = 'Mutasi Tabungan';
+        detailTag = 'Menabung';
       } else {
-        detailTag = `Mutasi Keluar • ${detailTag}`;
+        detailTag = `Pengeluaran • ${detailTag}`;
       }
 
       return `
@@ -1507,7 +1507,7 @@
       document.getElementById('dailySafeLimit').textContent = `${formatRp(safeDailyTotal)} / hari`;
       document.getElementById('daysLeftBadge').textContent = `Sisa ${daysLeft} hari`;
 
-      // 3. Panel 2: Mutasi Rekening (Pure Tampilan Mutasi)
+      // 3. Panel 2: Riwayat (Pure Tampilan Informasi & Filter)
       const selectedType = document.getElementById('historyTypeFilter').value;
       const monthOffset = Number(document.getElementById('historyTimeFilter').value) || 0;
       const targetMonthKey = getMonthKeyOffset(monthOffset);
@@ -1519,26 +1519,26 @@
       });
 
       document.getElementById('autoCleanInfo').textContent = autoPrunedCount > 0
-        ? `Auto-hapus aktif: ${autoPrunedCount} mutasi berusia lebih dari 2 bulan telah dihapus otomatis.`
-        : `Auto-hapus aktif: mutasi yang berusia lebih dari 2 bulan otomatis terhapus.`;
+        ? `Auto-hapus aktif: ${autoPrunedCount} riwayat berusia lebih dari 2 bulan telah dihapus otomatis.`
+        : `Auto-hapus aktif: riwayat yang berusia lebih dari 2 bulan otomatis terhapus.`;
 
       const typeLabelMap = {
-        all: 'Semua Mutasi',
-        income: 'Mutasi Pemasukan',
-        expense: 'Mutasi Pengeluaran',
-        savings: 'Mutasi Menabung'
+        all: 'Semua Riwayat',
+        expense: 'Pengeluaran',
+        income: 'Pemasukan',
+        savings: 'Menabung'
       };
 
       const totalFilteredAmount = filteredHistory.reduce((sum, r) => sum + r.amount, 0);
       document.getElementById('histFilterSummaryLabel').textContent = `${typeLabelMap[selectedType]} • ${formatMonthKeyLabel(targetMonthKey)}`;
       document.getElementById('histFilterSummaryValue').textContent = formatRp(totalFilteredAmount);
-      document.getElementById('histCountBadge').textContent = `${filteredHistory.length} mutasi`;
+      document.getElementById('histCountBadge').textContent = `${filteredHistory.length} catatan`;
 
       const histPureEl = document.getElementById('historyPureList');
       if (filteredHistory.length === 0) {
-        histPureEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada mutasi ${typeLabelMap[selectedType].toLowerCase()} pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
+        histPureEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada catatan ${typeLabelMap[selectedType].toLowerCase()} pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
       } else {
-        histPureEl.innerHTML = filteredHistory.map(r => renderMutasiItem(r)).join('');
+        histPureEl.innerHTML = filteredHistory.map(r => renderHistoryItem(r)).join('');
       }
 
       // 4. Panel 3: Grafik 1 Bulan
