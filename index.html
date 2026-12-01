@@ -89,7 +89,7 @@
       background: #f59e0b;
     }
 
-    /* Kartu Utama ala Mobile Banking: Sisa Saldo di Atas, Jumlah Tabungan di Bawahnya */
+    /* Kartu Utama ala Mobile Banking: Sisa Saldo di Atas, Tabungan di Bawahnya */
     .bank-card {
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
       color: #ffffff;
@@ -416,6 +416,55 @@
       font-weight: 800;
     }
 
+    /* Kotak Pemasukan Ortu & Lainnya dengan Tombol Submit */
+    .income-box-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .income-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .income-box-header strong {
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .income-box-header span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .submit-inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .submit-inline-row input {
+      flex: 1;
+    }
+
+    .btn-submit-small {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     /* Form Controls */
     .input-row {
       display: grid;
@@ -711,7 +760,7 @@
     <!-- PANEL 1: BERANDA                           -->
     <!-- ========================================== -->
     <div id="panel-home" class="panel-section active">
-      <!-- Kartu Utama: Sisa Saldo di Atas, Jumlah Tabungan di Bawahnya -->
+      <!-- Kartu Utama: Sisa Saldo di Atas, Tabungan di Bawahnya -->
       <div class="bank-card">
         <div class="saldo-header">
           <span>Sisa Saldo</span>
@@ -721,7 +770,7 @@
 
         <div class="tabungan-box">
           <div class="tabungan-info">
-            <span>Jumlah Tabungan</span>
+            <span>Tabungan</span>
             <strong id="vaultBalanceDisplay">Rp0</strong>
           </div>
           <button class="btn-new-week" onclick="resetWeekPeriod()">Minggu Baru</button>
@@ -736,7 +785,7 @@
         </button>
         <button class="qa-btn" onclick="jumpToInput('income')">
           <div class="qa-icon" style="background:#dcfce7; color:#059669;">+</div>
-          <span>Isi Saldo</span>
+          <span>Pemasukan</span>
         </button>
         <button class="qa-btn" onclick="jumpToInput('savings')">
           <div class="qa-icon" style="background:#e0f2fe; color:#0284c7;">Rp</div>
@@ -744,7 +793,7 @@
         </button>
       </div>
 
-      <!-- Sisa Jatah Minggu Ini (Dihitung Langsung dari Sisa Saldo di Atas) -->
+      <!-- Sisa Jatah Minggu Ini (Langsung Terhubung dari Sisa Saldo di Atas) -->
       <div class="card">
         <div class="card-title">
           <span>Sisa Jatah Minggu Ini</span>
@@ -769,7 +818,7 @@
               <input type="number" id="dailyCapLainnya" value="10000" />
             </div>
           </div>
-          <button class="btn-primary" onclick="saveDailyCaps()">Simpan Aturan Harian</button>
+          <button class="btn-primary" onclick="saveDailyCaps()">Submit Aturan Harian</button>
         </div>
 
         <div class="daily-banner" id="dailyBanner">
@@ -824,31 +873,39 @@
             <label>Keterangan</label>
             <input type="text" id="txNote" placeholder="Contoh: Nasi ayam / Kopi sachet" />
           </div>
-          <button class="btn-primary" onclick="addExpense()">Simpan Pengeluaran</button>
+          <button class="btn-primary" onclick="addExpense()">Submit Pengeluaran</button>
         </div>
 
-        <!-- Form 2: Input Pemasukan -->
+        <!-- Form 2: Kotak Pemasukan Ortu & Lainnya dengan Tombol Submit -->
         <div id="form-income" style="display:none;">
-          <div class="field">
-            <label>Sumber Pemasukan</label>
-            <select id="incSource">
-              <option value="Kiriman Orang Tua">Kiriman Orang Tua</option>
-              <option value="Sisa Saldo Dompet">Sisa Saldo Dompet</option>
-              <option value="Pemasukan Lainnya">Pemasukan Lainnya</option>
-            </select>
+          <div class="income-box-item">
+            <div class="income-box-header">
+              <strong>Pemasukan Ortu</strong>
+              <span id="totalOrtuLabel">Masuk: Rp0</span>
+            </div>
+            <div class="submit-inline-row">
+              <input type="number" id="incOrtuAmount" placeholder="Nominal kiriman ortu (Rp)" />
+              <button type="button" class="btn-submit-small" onclick="submitIncomeBox('ortu')">Submit</button>
+            </div>
           </div>
-          <div class="field">
-            <label>Nominal Masuk (Rp)</label>
-            <input type="number" id="incAmount" placeholder="Contoh: 75000" />
+
+          <div class="income-box-item" style="margin-bottom:0;">
+            <div class="income-box-header">
+              <strong>Pemasukan Lainnya</strong>
+              <span id="totalLainnyaLabel">Masuk: Rp0</span>
+            </div>
+            <div class="submit-inline-row">
+              <input type="number" id="incLainnyaAmount" placeholder="Nominal pemasukan lain (Rp)" />
+              <button type="button" class="btn-submit-small" onclick="submitIncomeBox('lainnya')">Submit</button>
+            </div>
           </div>
-          <button class="btn-primary" onclick="addIncome()">+ Tambahkan ke Sisa Saldo</button>
         </div>
 
         <!-- Form 3: Tabungan -->
         <div id="form-savings" style="display:none;">
           <div class="savings-highlight-box">
             <div>
-              <span>Jumlah Tabunganmu Saat Ini</span>
+              <span>Tabungan</span>
               <strong id="savingsPanelVault">Rp0</strong>
             </div>
             <div style="font-size:0.7rem; background:rgba(255,255,255,0.18); padding:5px 9px; border-radius:8px; font-weight:700;">
@@ -856,7 +913,7 @@
             </div>
           </div>
           <p style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">
-            Uang yang ditabung akan otomatis memotong <strong>Sisa Saldo</strong> agar tidak terpakai jajan.
+            Uang yang ditabung akan langsung mengurangi <strong>Sisa Saldo</strong> dan menambah <strong>Tabungan</strong>.
           </p>
           <div class="field">
             <label>Nominal Ditabung (Rp)</label>
@@ -864,9 +921,9 @@
           </div>
           <div class="field">
             <label>Catatan Tabungan</label>
-            <input type="text" id="savNote" placeholder="Contoh: Tabungan minggu ke-1" />
+            <input type="text" id="savNote" placeholder="Contoh: Tabungan mingguan" />
           </div>
-          <button class="btn-primary" onclick="addSavings()">Simpan ke Tabungan</button>
+          <button class="btn-primary" onclick="addSavings()">Submit Tabungan</button>
         </div>
       </div>
 
@@ -952,7 +1009,7 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v2';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v3';
 
     const POS_META = {
       makan: { label: 'Makan & Galon', color: '#0284c7' },
@@ -982,14 +1039,14 @@
     }
 
     function loadData() {
-      // Migrasi otomatis data dari versi v1 jika ada
-      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dompet_nisa_mbanking_v1');
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dompet_nisa_mbanking_v2') || localStorage.getItem('dompet_nisa_mbanking_v1');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
           const migratedRecords = (parsed.records || []).map(r => ({
             ...r,
-            category: r.category === 'kuliah' ? 'lainnya' : r.category
+            category: r.category === 'kuliah' ? 'lainnya' : r.category,
+            source: r.source || (r.note === 'Kiriman Orang Tua' ? 'ortu' : (r.type === 'income' ? 'lainnya' : undefined))
           }));
           state = {
             ...state,
@@ -1078,27 +1135,33 @@
       return new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     }
 
-    function addIncome() {
-      const source = document.getElementById('incSource').value;
-      const amt = Number(document.getElementById('incAmount').value) || 0;
-      if (amt <= 0) return showToast('Masukkan nominal pemasukan dulu');
+    // Submit khusus kotak Pemasukan Ortu atau Pemasukan Lainnya
+    function submitIncomeBox(boxType) {
+      const inputEl = document.getElementById(boxType === 'ortu' ? 'incOrtuAmount' : 'incLainnyaAmount');
+      const amt = Number(inputEl.value) || 0;
+      if (amt <= 0) {
+        showToast('Masukkan nominal pemasukan terlebih dahulu');
+        return;
+      }
+
+      const label = boxType === 'ortu' ? 'Pemasukan Ortu' : 'Pemasukan Lainnya';
 
       state.records.unshift({
         id: Date.now(),
         type: 'income',
+        source: boxType,
         category: 'income',
         amount: amt,
-        note: source,
+        note: label,
         monthKey: getCurrentMonthKey(),
         weekActive: true,
         time: getTimeStr()
       });
 
-      document.getElementById('incAmount').value = '';
+      inputEl.value = '';
       persist();
       renderAll();
-      showToast(`Sisa Saldo bertambah +${formatRp(amt)}`);
-      switchPanel('home');
+      showToast(`${label} +${formatRp(amt)} disubmit ke Sisa Saldo`);
     }
 
     function addExpense() {
@@ -1178,6 +1241,7 @@
         state.records.unshift({
           id: Date.now(),
           type: 'income',
+          source: 'lainnya',
           category: 'carryover',
           amount: realSaldo,
           note: 'Sisa Saldo Minggu Lalu',
@@ -1229,11 +1293,11 @@
       if (r.type === 'income') {
         sign = '+';
         cls = 'in';
-        tag = 'Pemasukan';
+        tag = r.source === 'ortu' ? 'Pemasukan Ortu' : 'Pemasukan Lainnya';
       } else if (r.type === 'savings') {
         sign = '→';
         cls = 'save';
-        tag = 'Masuk Tabungan';
+        tag = 'Tabungan';
       }
 
       return `
@@ -1268,7 +1332,14 @@
       const weekExpense = spentByCat.makan + spentByCat.kopi + spentByCat.lainnya;
       const realBalance = weekIncome - weekSavings - weekExpense;
 
-      // 1. Kartu Utama: Sisa Saldo di Atas, Jumlah Tabungan di Bawahnya
+      // Total per kotak pemasukan aktif
+      const ortuTotal = activeRecords.filter(r => r.type === 'income' && r.source === 'ortu').reduce((s, r) => s + r.amount, 0);
+      const lainnyaIncTotal = activeRecords.filter(r => r.type === 'income' && r.source !== 'ortu').reduce((s, r) => s + r.amount, 0);
+
+      document.getElementById('totalOrtuLabel').textContent = `Masuk: ${formatRp(ortuTotal)}`;
+      document.getElementById('totalLainnyaLabel').textContent = `Masuk: ${formatRp(lainnyaIncTotal)}`;
+
+      // 1. Kartu Utama: Sisa Saldo di Atas, Tabungan di Bawahnya
       document.getElementById('realBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(realBalance);
       document.getElementById('vaultBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(state.vault);
       document.getElementById('savingsPanelVault').textContent = formatRp(state.vault);
@@ -1325,7 +1396,7 @@
       document.getElementById('allTxCount').textContent = `${state.records.length} catatan`;
 
       if (state.records.length === 0) {
-        const emptyHtml = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada transaksi. Ketuk <strong>Isi Saldo</strong> untuk memasukkan uangmu saat ini.</div>`;
+        const emptyHtml = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada transaksi. Buka tab <strong>Pemasukan</strong> lalu tekan <strong>Submit</strong> untuk mengisi Sisa Saldo.</div>`;
         recentEl.innerHTML = emptyHtml;
         allEl.innerHTML = emptyHtml;
       } else {
