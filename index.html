@@ -166,12 +166,12 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .qa-btn {
       background: #ffffff;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 10px 6px;
       text-align: center;
@@ -185,6 +185,11 @@
       gap: 5px;
     }
 
+    .qa-btn.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
     .qa-icon {
       width: 30px;
       height: 30px;
@@ -194,6 +199,46 @@
       justify-content: center;
       font-weight: 800;
       font-size: 0.95rem;
+    }
+
+    /* Tampilan Tambahan Inline di Panel 1 (Tidak Loncat Panel) */
+    .inline-drawer {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+      animation: fadeIn 0.16s ease;
+    }
+
+    .inline-drawer.open {
+      display: block;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .drawer-head strong {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .btn-close-drawer {
+      background: #f1f5f9;
+      color: var(--muted);
+      border: none;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Panels */
@@ -367,7 +412,7 @@
       display: block;
     }
 
-    /* Dropdown Filter Riwayat (Jenis & Waktu) */
+    /* Mutasi Rekening Filter & Summary */
     .filter-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -419,62 +464,11 @@
       color: var(--primary-dark);
     }
 
-    /* Modal Input Cepat saat Tombol Pintas di Beranda Ditekan */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 80;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 480px;
-      background: #ffffff;
-      border-radius: 22px 22px 0 0;
-      padding: 18px 16px 26px 16px;
-      animation: slideUp 0.2s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .modal-head strong {
-      font-size: 0.92rem;
-      font-weight: 800;
-    }
-
-    .btn-close-modal {
-      background: #f1f5f9;
-      border: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
     .income-box-item {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 10px;
     }
 
@@ -482,15 +476,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .income-box-header strong {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .income-box-header span {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--primary-dark);
     }
@@ -566,15 +560,15 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 11px;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
       width: 100%;
     }
 
-    /* Daftar Riwayat (Hanya Tampilan Teks/Data) */
+    /* Mutasi / Riwayat List */
     .tx-list {
       display: flex;
       flex-direction: column;
@@ -794,7 +788,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PANEL 1: BERANDA (INPUT & SALDO UTAMA)     -->
+    <!-- PANEL 1: BERANDA                           -->
     <!-- ========================================== -->
     <div id="panel-home" class="panel-section active">
       <!-- Kartu Utama: Sisa Saldo di Atas, Tabungan di Bawahnya -->
@@ -814,20 +808,89 @@
         </div>
       </div>
 
-      <!-- Tombol Pintas Input (Catat Jajan, Pemasukan, Tabungan) -->
+      <!-- Tombol Pintas di Panel 1 (Tetap di Panel 1, Membuka Tampilan Tambahan Inline) -->
       <div class="quick-actions">
-        <button class="qa-btn" onclick="openQuickModal('expense')">
+        <button type="button" class="qa-btn" id="qa-expense" onclick="toggleInlineDrawer('expense')">
           <div class="qa-icon" style="background:#fee2e2; color:#dc2626;">-</div>
           <span>Catat Jajan</span>
         </button>
-        <button class="qa-btn" onclick="openQuickModal('income')">
+        <button type="button" class="qa-btn" id="qa-income" onclick="toggleInlineDrawer('income')">
           <div class="qa-icon" style="background:#dcfce7; color:#059669;">+</div>
           <span>Pemasukan</span>
         </button>
-        <button class="qa-btn" onclick="openQuickModal('savings')">
+        <button type="button" class="qa-btn" id="qa-savings" onclick="toggleInlineDrawer('savings')">
           <div class="qa-icon" style="background:#e0f2fe; color:#0284c7;">Rp</div>
           <span>Tabungan</span>
         </button>
+      </div>
+
+      <!-- Tampilan Tambahan Inline di Panel 1 (Tidak Loncat ke Panel Lain) -->
+      <div class="inline-drawer" id="inlineDrawer">
+        <div class="drawer-head">
+          <strong id="inlineDrawerTitle">Input</strong>
+          <button type="button" class="btn-close-drawer" onclick="closeInlineDrawer()">Tutup</button>
+        </div>
+
+        <!-- Drawer 1: Pengeluaran / Jajan -->
+        <div id="drawerForm-expense">
+          <div class="input-row" style="margin-bottom:10px;">
+            <div class="field">
+              <label>Pos Pengeluaran</label>
+              <select id="txCategory">
+                <option value="makan">Makan & Galon</option>
+                <option value="kopi">Jajan Kopi & Camilan</option>
+                <option value="lainnya">Hal-Hal Lainnya</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nominal (Rp)</label>
+              <input type="number" id="txAmount" placeholder="Contoh: 15000" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Keterangan Pengeluaran</label>
+            <input type="text" id="txNote" placeholder="Contoh: Beli ayam / Nasi warteg" />
+          </div>
+          <button type="button" class="btn-primary" onclick="addExpense()">Submit Pengeluaran</button>
+        </div>
+
+        <!-- Drawer 2: Pemasukan Ortu & Lainnya -->
+        <div id="drawerForm-income" style="display:none;">
+          <div class="income-box-item">
+            <div class="income-box-header">
+              <strong>Pemasukan Ortu</strong>
+              <span id="totalOrtuLabel">Masuk: Rp0</span>
+            </div>
+            <div class="submit-inline-row">
+              <input type="number" id="incOrtuAmount" placeholder="Nominal kiriman ortu (Rp)" />
+              <button type="button" class="btn-submit-small" onclick="submitIncomeBox('ortu')">Submit</button>
+            </div>
+          </div>
+
+          <div class="income-box-item" style="margin-bottom:0;">
+            <div class="income-box-header">
+              <strong>Pemasukan Lainnya</strong>
+              <span id="totalLainnyaLabel">Masuk: Rp0</span>
+            </div>
+            <div class="submit-inline-row">
+              <input type="number" id="incLainnyaAmount" placeholder="Nominal pemasukan lain (Rp)" />
+              <button type="button" class="btn-submit-small" onclick="submitIncomeBox('lainnya')">Submit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer 3: Tabungan -->
+        <div id="drawerForm-savings" style="display:none;">
+          <div class="field">
+            <label>Nominal Ditabung (Rp)</label>
+            <input type="number" id="savAmount" placeholder="Contoh: 15000" />
+          </div>
+          <div class="field">
+            <label>Catatan Tabungan</label>
+            <input type="text" id="savNote" placeholder="Contoh: Sisihkan tabungan" />
+          </div>
+          <button type="button" class="btn-primary" onclick="addSavings()">Submit Tabungan</button>
+        </div>
       </div>
 
       <!-- Sisa Jatah Minggu Ini (Langsung Terhubung dari Sisa Saldo di Atas) -->
@@ -868,31 +931,21 @@
 
         <div class="pos-list" id="posList"></div>
       </div>
-
-      <!-- Ringkasan Aktivitas Terakhir di Beranda -->
-      <div class="card">
-        <div class="card-title">
-          <span>Aktivitas Terakhir</span>
-          <button class="btn-ghost" onclick="switchPanel('history')">Lihat Riwayat</button>
-        </div>
-        <div class="tx-list" id="recentTxList"></div>
-      </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- PANEL 2: RIWAYAT (PURE TAMPILAN DATA)       -->
+    <!-- PANEL 2: RIWAYAT (MUTASI REKENING)         -->
     <!-- ========================================== -->
     <div id="panel-history" class="panel-section">
       <div class="card">
         <div class="card-title">
-          <span>Riwayat Transaksi</span>
-          <span id="histCountBadge" style="font-size:0.72rem; color:var(--muted);">0 data</span>
+          <span>Mutasi Rekening</span>
+          <span id="histCountBadge" style="font-size:0.72rem; color:var(--muted);">0 mutasi</span>
         </div>
 
-        <!-- Dropdown Jenis & Waktu -->
         <div class="filter-row-2">
           <select id="historyTypeFilter" class="filter-select" onchange="renderAll()">
-            <option value="all">Semua Riwayat</option>
+            <option value="all">Semua Mutasi</option>
             <option value="income">Pemasukan</option>
             <option value="expense">Pengeluaran</option>
             <option value="savings">Menabung</option>
@@ -906,11 +959,11 @@
         </div>
 
         <div class="auto-clean-note" id="autoCleanInfo">
-          Riwayat yang usianya lebih dari 2 bulan terhapus otomatis.
+          Mutasi yang usianya lebih dari 2 bulan terhapus otomatis.
         </div>
 
         <div class="summary-strip">
-          <span id="histFilterSummaryLabel">Total Pilihan</span>
+          <span id="histFilterSummaryLabel">Total Mutasi</span>
           <strong id="histFilterSummaryValue">Rp0</strong>
         </div>
 
@@ -969,77 +1022,6 @@
     </div>
   </div>
 
-  <!-- Modal Input Cepat saat Tombol Pintas di Beranda Ditekan -->
-  <div class="modal-backdrop" id="quickModalBackdrop" onclick="closeQuickModalOnBackdrop(event)">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <strong id="quickModalTitle">Catat Aktivitas</strong>
-        <button type="button" class="btn-close-modal" onclick="closeQuickModal()">×</button>
-      </div>
-
-      <!-- Modal Form 1: Pengeluaran -->
-      <div id="modalForm-expense">
-        <div class="input-row" style="margin-bottom:10px;">
-          <div class="field">
-            <label>Pos Pengeluaran</label>
-            <select id="txCategory">
-              <option value="makan">Makan & Galon</option>
-              <option value="kopi">Jajan Kopi & Camilan</option>
-              <option value="lainnya">Hal-Hal Lainnya</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Nominal (Rp)</label>
-            <input type="number" id="txAmount" placeholder="Contoh: 12000" />
-          </div>
-        </div>
-        <div class="field">
-          <label>Keterangan Pengeluaran</label>
-          <input type="text" id="txNote" placeholder="Contoh: Nasi ayam / Kopi sachet" />
-        </div>
-        <button type="button" class="btn-primary" onclick="addExpense()">Submit Pengeluaran</button>
-      </div>
-
-      <!-- Modal Form 2: Pemasukan Ortu & Lainnya -->
-      <div id="modalForm-income" style="display:none;">
-        <div class="income-box-item">
-          <div class="income-box-header">
-            <strong>Pemasukan Ortu</strong>
-            <span id="totalOrtuLabel">Masuk: Rp0</span>
-          </div>
-          <div class="submit-inline-row">
-            <input type="number" id="incOrtuAmount" placeholder="Nominal kiriman ortu (Rp)" />
-            <button type="button" class="btn-submit-small" onclick="submitIncomeBox('ortu')">Submit</button>
-          </div>
-        </div>
-
-        <div class="income-box-item" style="margin-bottom:0;">
-          <div class="income-box-header">
-            <strong>Pemasukan Lainnya</strong>
-            <span id="totalLainnyaLabel">Masuk: Rp0</span>
-          </div>
-          <div class="submit-inline-row">
-            <input type="number" id="incLainnyaAmount" placeholder="Nominal pemasukan lain (Rp)" />
-            <button type="button" class="btn-submit-small" onclick="submitIncomeBox('lainnya')">Submit</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Modal Form 3: Tabungan -->
-      <div id="modalForm-savings" style="display:none;">
-        <div class="field">
-          <label>Nominal Ditabung (Rp)</label>
-          <input type="number" id="savAmount" placeholder="Contoh: 15000" />
-        </div>
-        <div class="field">
-          <label>Catatan Tabungan</label>
-          <input type="text" id="savNote" placeholder="Contoh: Tabungan mingguan" />
-        </div>
-        <button type="button" class="btn-primary" onclick="addSavings()">Submit Tabungan</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Navigasi Bawah 3 Panel -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
@@ -1061,7 +1043,7 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v6';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v7';
 
     const POS_META = {
       makan: { label: 'Makan & Galon', color: '#0284c7' },
@@ -1071,6 +1053,7 @@
 
     let hideBalance = false;
     let autoPrunedCount = 0;
+    let activeDrawerType = null;
 
     let state = {
       vault: 0,
@@ -1108,7 +1091,7 @@
       return formatMonthKeyLabel(getCurrentMonthKey());
     }
 
-    // Hapus otomatis riwayat yang sudah lebih dari 2 bulan
+    // Hapus otomatis mutasi yang usianya lebih dari 2 bulan
     function pruneRecordsOlderThanTwoMonths(records) {
       const cutoff = new Date();
       cutoff.setMonth(cutoff.getMonth() - 2);
@@ -1135,6 +1118,7 @@
 
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v6')
         || localStorage.getItem('dompet_nisa_mbanking_v5')
         || localStorage.getItem('dompet_nisa_mbanking_v4')
         || localStorage.getItem('dompet_nisa_mbanking_v3')
@@ -1212,27 +1196,37 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openQuickModal(type) {
+    // Tampilan tambahan inline di Panel 1 tanpa berpindah panel
+    function toggleInlineDrawer(type) {
+      const drawer = document.getElementById('inlineDrawer');
       const titles = {
         expense: 'Catat Pengeluaran / Jajan',
         income: 'Pemasukan Saldo',
         savings: 'Setor Tabungan'
       };
-      document.getElementById('quickModalTitle').textContent = titles[type] || 'Catat Aktivitas';
-      ['expense', 'income', 'savings'].forEach(t => {
-        document.getElementById('modalForm-' + t).style.display = t === type ? 'block' : 'none';
-      });
-      document.getElementById('quickModalBackdrop').classList.add('open');
-    }
 
-    function closeQuickModal() {
-      document.getElementById('quickModalBackdrop').classList.remove('open');
-    }
-
-    function closeQuickModalOnBackdrop(e) {
-      if (e.target.id === 'quickModalBackdrop') {
-        closeQuickModal();
+      if (activeDrawerType === type && drawer.classList.contains('open')) {
+        closeInlineDrawer();
+        return;
       }
+
+      activeDrawerType = type;
+      document.getElementById('inlineDrawerTitle').textContent = titles[type] || 'Input';
+
+      ['expense', 'income', 'savings'].forEach(t => {
+        document.getElementById('qa-' + t).classList.toggle('selected', t === type);
+        document.getElementById('drawerForm-' + t).style.display = t === type ? 'block' : 'none';
+      });
+
+      drawer.classList.add('open');
+    }
+
+    function closeInlineDrawer() {
+      activeDrawerType = null;
+      document.getElementById('inlineDrawer').classList.remove('open');
+      ['expense', 'income', 'savings'].forEach(t => {
+        document.getElementById('qa-' + t).classList.remove('selected');
+      });
     }
 
     function toggleEditLimits() {
@@ -1287,8 +1281,7 @@
       inputEl.value = '';
       persist();
       renderAll();
-      closeQuickModal();
-      showToast(`${label} +${formatRp(amt)} disubmit ke Sisa Saldo`);
+      showToast(`${label} +${formatRp(amt)} masuk ke Sisa Saldo`);
     }
 
     function addExpense() {
@@ -1315,8 +1308,7 @@
       document.getElementById('txNote').value = '';
       persist();
       renderAll();
-      closeQuickModal();
-      showToast(`Sisa Saldo terpotong -${formatRp(amt)}`);
+      showToast(`Mutasi keluar -${formatRp(amt)} tercatat`);
     }
 
     function addSavings() {
@@ -1343,8 +1335,7 @@
       document.getElementById('savNote').value = '';
       persist();
       renderAll();
-      closeQuickModal();
-      showToast(`${formatRp(amt)} masuk ke Tabungan!`);
+      showToast(`${formatRp(amt)} masuk ke Tabungan`);
     }
 
     function resetWeekPeriod() {
@@ -1407,7 +1398,7 @@
       };
     }
 
-    function renderPureTxItem(r) {
+    function renderMutasiItem(r) {
       let sign = '-';
       let cls = 'out';
       let detailTag = POS_META[r.category] ? POS_META[r.category].label : 'Hal-Hal Lainnya';
@@ -1415,13 +1406,13 @@
       if (r.type === 'income') {
         sign = '+';
         cls = 'in';
-        detailTag = r.source === 'ortu' ? 'Pemasukan Ortu' : 'Pemasukan Lainnya';
+        detailTag = r.source === 'ortu' ? 'Mutasi Masuk • Ortu' : 'Mutasi Masuk • Lainnya';
       } else if (r.type === 'savings') {
         sign = '→';
         cls = 'save';
-        detailTag = 'Menabung';
+        detailTag = 'Mutasi Tabungan';
       } else {
-        detailTag = `Pengeluaran • ${detailTag}`;
+        detailTag = `Mutasi Keluar • ${detailTag}`;
       }
 
       return `
@@ -1516,15 +1507,7 @@
       document.getElementById('dailySafeLimit').textContent = `${formatRp(safeDailyTotal)} / hari`;
       document.getElementById('daysLeftBadge').textContent = `Sisa ${daysLeft} hari`;
 
-      // 3. Aktivitas Terakhir di Beranda
-      const recentEl = document.getElementById('recentTxList');
-      if (state.records.length === 0) {
-        recentEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:16px;">Belum ada data. Gunakan tombol <strong>Pemasukan</strong> di atas untuk mengisi Sisa Saldo.</div>`;
-      } else {
-        recentEl.innerHTML = state.records.slice(0, 3).map(r => renderPureTxItem(r)).join('');
-      }
-
-      // 4. Panel Riwayat (Pure Tampilan Data Berdasarkan Dropdown Jenis & Waktu)
+      // 3. Panel 2: Mutasi Rekening (Pure Tampilan Mutasi)
       const selectedType = document.getElementById('historyTypeFilter').value;
       const monthOffset = Number(document.getElementById('historyTimeFilter').value) || 0;
       const targetMonthKey = getMonthKeyOffset(monthOffset);
@@ -1536,29 +1519,29 @@
       });
 
       document.getElementById('autoCleanInfo').textContent = autoPrunedCount > 0
-        ? `Auto-hapus aktif: ${autoPrunedCount} riwayat berusia lebih dari 2 bulan telah dihapus otomatis.`
-        : `Auto-hapus aktif: riwayat yang sudah lebih dari 2 bulan otomatis terhapus.`;
+        ? `Auto-hapus aktif: ${autoPrunedCount} mutasi berusia lebih dari 2 bulan telah dihapus otomatis.`
+        : `Auto-hapus aktif: mutasi yang berusia lebih dari 2 bulan otomatis terhapus.`;
 
       const typeLabelMap = {
-        all: 'Semua Riwayat',
-        income: 'Pemasukan',
-        expense: 'Pengeluaran',
-        savings: 'Menabung'
+        all: 'Semua Mutasi',
+        income: 'Mutasi Pemasukan',
+        expense: 'Mutasi Pengeluaran',
+        savings: 'Mutasi Menabung'
       };
 
       const totalFilteredAmount = filteredHistory.reduce((sum, r) => sum + r.amount, 0);
       document.getElementById('histFilterSummaryLabel').textContent = `${typeLabelMap[selectedType]} • ${formatMonthKeyLabel(targetMonthKey)}`;
       document.getElementById('histFilterSummaryValue').textContent = formatRp(totalFilteredAmount);
-      document.getElementById('histCountBadge').textContent = `${filteredHistory.length} data`;
+      document.getElementById('histCountBadge').textContent = `${filteredHistory.length} mutasi`;
 
       const histPureEl = document.getElementById('historyPureList');
       if (filteredHistory.length === 0) {
-        histPureEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Tidak ada data ${typeLabelMap[selectedType].toLowerCase()} pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
+        histPureEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada mutasi ${typeLabelMap[selectedType].toLowerCase()} pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
       } else {
-        histPureEl.innerHTML = filteredHistory.map(r => renderPureTxItem(r)).join('');
+        histPureEl.innerHTML = filteredHistory.map(r => renderMutasiItem(r)).join('');
       }
 
-      // 5. Panel Grafik 1 Bulan
+      // 4. Panel 3: Grafik 1 Bulan
       const curMonth = getCurrentMonthKey();
       const monthRecords = state.records.filter(r => r.monthKey === curMonth);
 
