@@ -227,6 +227,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .btn-ghost {
@@ -367,21 +368,22 @@
       display: block;
     }
 
-    /* Sub-Tabs di Panel Input */
+    /* Sub-Tabs di Panel Riwayat */
     .sub-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: #e2e8f0;
       padding: 4px;
       border-radius: 12px;
       margin-bottom: 14px;
+      gap: 2px;
     }
 
     .sub-tab {
       border: none;
       background: transparent;
-      padding: 8px 4px;
-      font-size: 0.74rem;
+      padding: 7px 3px;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--muted);
       border-radius: 9px;
@@ -463,6 +465,71 @@
       font-size: 0.82rem;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    /* Live Report Header & Breakdown di Panel Riwayat */
+    .month-picker-select {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: var(--primary-dark);
+    }
+
+    .live-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .live-stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .live-stat-box span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .live-stat-box strong {
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .breakdown-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+    }
+
+    .breakdown-row span {
+      color: var(--muted);
+    }
+
+    .breakdown-row strong {
+      color: var(--text);
+      font-weight: 700;
     }
 
     /* Form Controls */
@@ -777,17 +844,17 @@
         </div>
       </div>
 
-      <!-- Tombol Pintas ke Panel Input -->
+      <!-- Tombol Pintas ke Form Input di Panel Riwayat -->
       <div class="quick-actions">
-        <button class="qa-btn" onclick="jumpToInput('expense')">
+        <button class="qa-btn" onclick="jumpToForm('expense')">
           <div class="qa-icon" style="background:#fee2e2; color:#dc2626;">-</div>
           <span>Catat Jajan</span>
         </button>
-        <button class="qa-btn" onclick="jumpToInput('income')">
+        <button class="qa-btn" onclick="jumpToForm('income')">
           <div class="qa-icon" style="background:#dcfce7; color:#059669;">+</div>
           <span>Pemasukan</span>
         </button>
-        <button class="qa-btn" onclick="jumpToInput('savings')">
+        <button class="qa-btn" onclick="jumpToForm('savings')">
           <div class="qa-icon" style="background:#e0f2fe; color:#0284c7;">Rp</div>
           <span>Tabungan</span>
         </button>
@@ -832,25 +899,32 @@
         <div class="pos-list" id="posList"></div>
       </div>
 
-      <!-- Mutasi Terakhir -->
+      <!-- Riwayat Terakhir di Beranda -->
       <div class="card">
         <div class="card-title">
-          <span>Mutasi Terakhir</span>
-          <button class="btn-ghost" onclick="switchPanel('input')">Lihat Semua</button>
+          <span>Riwayat Terakhir</span>
+          <button class="btn-ghost" onclick="switchPanel('history')">Buka Riwayat</button>
         </div>
         <div class="tx-list" id="recentTxList"></div>
       </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- PANEL 2: TRANSAKSI (PENGELUARAN, PEMASUKAN, TABUNGAN) -->
+    <!-- PANEL 2: RIWAYAT & LIVE REPORT BULANAN       -->
     <!-- ========================================== -->
-    <div id="panel-input" class="panel-section">
-      <div class="card">
+    <div id="panel-history" class="panel-section">
+      <!-- Kartu Input Cepat / Form Pencatatan -->
+      <div class="card" id="inputCardBox">
+        <div class="card-title">
+          <span>Catat Aktivitas Keuangan</span>
+          <span style="font-size:0.68rem; color:var(--primary); font-weight:700;">Live Update</span>
+        </div>
+
         <div class="sub-tabs">
           <button class="sub-tab active" id="subtab-expense" onclick="switchSubTab('expense')">Pengeluaran</button>
           <button class="sub-tab" id="subtab-income" onclick="switchSubTab('income')">Pemasukan</button>
           <button class="sub-tab" id="subtab-savings" onclick="switchSubTab('savings')">Tabungan</button>
+          <button class="sub-tab" id="subtab-hide" onclick="switchSubTab('hide')">Tutup Form</button>
         </div>
 
         <!-- Form 1: Catat Pengeluaran -->
@@ -860,7 +934,7 @@
               <label>Pos Pengeluaran</label>
               <select id="txCategory">
                 <option value="makan">Makan & Galon</option>
-                <option value="kopi">Jajan Kopi / Camilan</option>
+                <option value="kopi">Jajan Kopi & Camilan</option>
                 <option value="lainnya">Hal-Hal Lainnya</option>
               </select>
             </div>
@@ -925,15 +999,50 @@
           </div>
           <button class="btn-primary" onclick="addSavings()">Submit Tabungan</button>
         </div>
+
+        <!-- Mode Sembunyikan Form saat Fokus Lihat Riwayat -->
+        <div id="form-hide" style="display:none; text-align:center; padding:6px 0;">
+          <p style="font-size:0.75rem; color:var(--muted); margin-bottom:8px;">
+            Form input disembunyikan. Ketuk <strong>Pengeluaran</strong>, <strong>Pemasukan</strong>, atau <strong>Tabungan</strong> di atas untuk mencatat transaksi baru.
+          </p>
+        </div>
       </div>
 
-      <!-- Riwayat Lengkap -->
+      <!-- Live Report Per Bulan & Perincian Riwayat -->
       <div class="card">
         <div class="card-title">
-          <span>Semua Riwayat Transaksi</span>
-          <span id="allTxCount" style="font-size:0.72rem; color:var(--muted);">0 catatan</span>
+          <span>Live Report Riwayat</span>
+          <select id="historyMonthFilter" class="month-picker-select" onchange="renderAll()">
+            <option value="2026-12">Desember 2026</option>
+          </select>
         </div>
-        <div class="tx-list" id="allTxList"></div>
+
+        <div class="live-summary-grid">
+          <div class="live-stat-box">
+            <span>Pemasukan</span>
+            <strong style="color:#059669;" id="repIncome">Rp0</strong>
+          </div>
+          <div class="live-stat-box">
+            <span>Pengeluaran</span>
+            <strong style="color:#dc2626;" id="repExpense">Rp0</strong>
+          </div>
+          <div class="live-stat-box">
+            <span>Ditabung</span>
+            <strong style="color:#0284c7;" id="repSavings">Rp0</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-chips" id="historyBreakdown">
+          <div class="breakdown-row"><span>Makan & Galon</span><strong>Rp0</strong></div>
+          <div class="breakdown-row"><span>Jajan Kopi & Camilan</span><strong>Rp0</strong></div>
+          <div class="breakdown-row"><span>Hal-Hal Lainnya</span><strong>Rp0</strong></div>
+        </div>
+
+        <div class="card-title" style="margin-bottom:8px;">
+          <span style="font-size:0.82rem;">Perincian Aktivitas Bulan Ini</span>
+          <span id="historyCountLabel" style="font-size:0.7rem; color:var(--muted);">0 aktivitas</span>
+        </div>
+        <div class="tx-list" id="historyMonthList"></div>
       </div>
     </div>
 
@@ -988,16 +1097,16 @@
     </div>
   </div>
 
-  <!-- Navigasi Bawah 3 Panel -->
+  <!-- Navigasi Bawah 3 Panel: Beranda, Riwayat, Grafik 1 Bulan -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" id="nav-home" onclick="switchPanel('home')">
         <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Beranda</span>
       </button>
-      <button class="nav-btn" id="nav-input" onclick="switchPanel('input')">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-        <span>Transaksi</span>
+      <button class="nav-btn" id="nav-history" onclick="switchPanel('history')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Riwayat</span>
       </button>
       <button class="nav-btn" id="nav-chart" onclick="switchPanel('chart')">
         <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -1009,7 +1118,7 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v3';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v4';
 
     const POS_META = {
       makan: { label: 'Makan & Galon', color: '#0284c7' },
@@ -1034,17 +1143,29 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     }
 
+    function formatMonthKeyLabel(monthKey) {
+      const [year, month] = monthKey.split('-').map(Number);
+      if (!year || !month) return monthKey;
+      const d = new Date(year, month - 1, 1);
+      return d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+    }
+
     function getCurrentMonthLabel() {
-      return new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      return formatMonthKeyLabel(getCurrentMonthKey());
     }
 
     function loadData() {
-      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dompet_nisa_mbanking_v2') || localStorage.getItem('dompet_nisa_mbanking_v1');
+      const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v3')
+        || localStorage.getItem('dompet_nisa_mbanking_v2')
+        || localStorage.getItem('dompet_nisa_mbanking_v1');
+
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
           const migratedRecords = (parsed.records || []).map(r => ({
             ...r,
+            monthKey: r.monthKey || getCurrentMonthKey(),
             category: r.category === 'kuliah' ? 'lainnya' : r.category,
             source: r.source || (r.note === 'Kiriman Orang Tua' ? 'ortu' : (r.type === 'income' ? 'lainnya' : undefined))
           }));
@@ -1061,16 +1182,33 @@
           };
         } catch (e) {}
       }
+
       document.getElementById('dailyCapMakan').value = state.dailyCaps.makan;
       document.getElementById('dailyCapKopi').value = state.dailyCaps.kopi;
       document.getElementById('dailyCapLainnya').value = state.dailyCaps.lainnya;
       document.getElementById('currentMonthLabel').textContent = getCurrentMonthLabel();
       document.getElementById('chartMonthTitle').textContent = 'Laporan Bulan ' + getCurrentMonthLabel();
+      syncMonthDropdown();
       renderAll();
+    }
+
+    function syncMonthDropdown() {
+      const selectEl = document.getElementById('historyMonthFilter');
+      const prevSelected = selectEl.value || getCurrentMonthKey();
+      const monthSet = new Set([getCurrentMonthKey(), '2026-12', '2026-11']);
+      state.records.forEach(r => {
+        if (r.monthKey) monthSet.add(r.monthKey);
+      });
+      const sortedMonths = Array.from(monthSet).sort().reverse();
+      selectEl.innerHTML = sortedMonths
+        .map(mk => `<option value="${mk}">${formatMonthKeyLabel(mk)}</option>`)
+        .join('');
+      selectEl.value = sortedMonths.includes(prevSelected) ? prevSelected : getCurrentMonthKey();
     }
 
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      syncMonthDropdown();
     }
 
     function formatRp(num) {
@@ -1106,14 +1244,14 @@
     }
 
     function switchSubTab(type) {
-      ['expense', 'income', 'savings'].forEach(t => {
+      ['expense', 'income', 'savings', 'hide'].forEach(t => {
         document.getElementById('subtab-' + t).classList.toggle('active', t === type);
         document.getElementById('form-' + t).style.display = t === type ? 'block' : 'none';
       });
     }
 
-    function jumpToInput(type) {
-      switchPanel('input');
+    function jumpToForm(type) {
+      switchPanel('history');
       switchSubTab(type);
     }
 
@@ -1135,7 +1273,6 @@
       return new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     }
 
-    // Submit khusus kotak Pemasukan Ortu atau Pemasukan Lainnya
     function submitIncomeBox(boxType) {
       const inputEl = document.getElementById(boxType === 'ortu' ? 'incOrtuAmount' : 'incLainnyaAmount');
       const amt = Number(inputEl.value) || 0;
@@ -1145,6 +1282,7 @@
       }
 
       const label = boxType === 'ortu' ? 'Pemasukan Ortu' : 'Pemasukan Lainnya';
+      const curMonth = getCurrentMonthKey();
 
       state.records.unshift({
         id: Date.now(),
@@ -1153,13 +1291,14 @@
         category: 'income',
         amount: amt,
         note: label,
-        monthKey: getCurrentMonthKey(),
+        monthKey: curMonth,
         weekActive: true,
         time: getTimeStr()
       });
 
       inputEl.value = '';
       persist();
+      document.getElementById('historyMonthFilter').value = curMonth;
       renderAll();
       showToast(`${label} +${formatRp(amt)} disubmit ke Sisa Saldo`);
     }
@@ -1170,13 +1309,15 @@
       const note = document.getElementById('txNote').value.trim() || POS_META[cat].label;
       if (amt <= 0) return showToast('Masukkan nominal pengeluaran');
 
+      const curMonth = getCurrentMonthKey();
+
       state.records.unshift({
         id: Date.now(),
         type: 'expense',
         category: cat,
         amount: amt,
         note: note,
-        monthKey: getCurrentMonthKey(),
+        monthKey: curMonth,
         weekActive: true,
         time: getTimeStr()
       });
@@ -1184,6 +1325,7 @@
       document.getElementById('txAmount').value = '';
       document.getElementById('txNote').value = '';
       persist();
+      document.getElementById('historyMonthFilter').value = curMonth;
       renderAll();
       showToast(`Sisa Saldo terpotong -${formatRp(amt)}`);
       switchPanel('home');
@@ -1194,6 +1336,8 @@
       const note = document.getElementById('savNote').value.trim() || 'Tabungan';
       if (amt <= 0) return showToast('Masukkan nominal tabungan');
 
+      const curMonth = getCurrentMonthKey();
+
       state.vault += amt;
       state.records.unshift({
         id: Date.now(),
@@ -1201,7 +1345,7 @@
         category: 'savings',
         amount: amt,
         note: note,
-        monthKey: getCurrentMonthKey(),
+        monthKey: curMonth,
         weekActive: true,
         time: getTimeStr()
       });
@@ -1209,6 +1353,7 @@
       document.getElementById('savAmount').value = '';
       document.getElementById('savNote').value = '';
       persist();
+      document.getElementById('historyMonthFilter').value = curMonth;
       renderAll();
       showToast(`${formatRp(amt)} masuk ke Tabungan!`);
       switchPanel('home');
@@ -1262,7 +1407,6 @@
       return Math.max(1, 8 - normalizedDay);
     }
 
-    // Membagi SISA SALDO REAL ke 3 pos berdasarkan rasio target harian (20rb : 10rb : 10rb)
     function allocateFromRemainingBalance(realBalance) {
       const saldo = Math.max(0, realBalance);
       const capMakan = state.dailyCaps.makan;
@@ -1332,19 +1476,18 @@
       const weekExpense = spentByCat.makan + spentByCat.kopi + spentByCat.lainnya;
       const realBalance = weekIncome - weekSavings - weekExpense;
 
-      // Total per kotak pemasukan aktif
       const ortuTotal = activeRecords.filter(r => r.type === 'income' && r.source === 'ortu').reduce((s, r) => s + r.amount, 0);
       const lainnyaIncTotal = activeRecords.filter(r => r.type === 'income' && r.source !== 'ortu').reduce((s, r) => s + r.amount, 0);
 
       document.getElementById('totalOrtuLabel').textContent = `Masuk: ${formatRp(ortuTotal)}`;
       document.getElementById('totalLainnyaLabel').textContent = `Masuk: ${formatRp(lainnyaIncTotal)}`;
 
-      // 1. Kartu Utama: Sisa Saldo di Atas, Tabungan di Bawahnya
+      // 1. Kartu Utama
       document.getElementById('realBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(realBalance);
       document.getElementById('vaultBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(state.vault);
       document.getElementById('savingsPanelVault').textContent = formatRp(state.vault);
 
-      // 2. Sisa Jatah Minggu Ini (Langsung dibagi dari Sisa Saldo di atas)
+      // 2. Sisa Jatah Minggu Ini
       const daysLeft = getRemainingDaysInWeek();
       const sisaPos = allocateFromRemainingBalance(realBalance);
       const posListEl = document.getElementById('posList');
@@ -1390,21 +1533,51 @@
       document.getElementById('dailySafeLimit').textContent = `${formatRp(safeDailyTotal)} / hari`;
       document.getElementById('daysLeftBadge').textContent = `Sisa ${daysLeft} hari`;
 
-      // 3. Mutasi Terakhir & Semua Riwayat
+      // 3. Riwayat Terakhir di Beranda
       const recentEl = document.getElementById('recentTxList');
-      const allEl = document.getElementById('allTxList');
-      document.getElementById('allTxCount').textContent = `${state.records.length} catatan`;
-
       if (state.records.length === 0) {
-        const emptyHtml = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada transaksi. Buka tab <strong>Pemasukan</strong> lalu tekan <strong>Submit</strong> untuk mengisi Sisa Saldo.</div>`;
-        recentEl.innerHTML = emptyHtml;
-        allEl.innerHTML = emptyHtml;
+        recentEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:16px;">Belum ada aktivitas. Ketuk <strong>Pemasukan</strong> lalu tekan <strong>Submit</strong> untuk mengisi Sisa Saldo.</div>`;
       } else {
         recentEl.innerHTML = state.records.slice(0, 3).map(r => renderTxItem(r, false)).join('');
-        allEl.innerHTML = state.records.map(r => renderTxItem(r, true)).join('');
       }
 
-      // 4. Panel Grafik 1 Bulan
+      // 4. Panel Riwayat & Live Report Bulanan
+      const selectedMonth = document.getElementById('historyMonthFilter').value || getCurrentMonthKey();
+      const filteredRecords = state.records.filter(r => r.monthKey === selectedMonth);
+
+      const repInc = filteredRecords.filter(r => r.type === 'income' && r.category !== 'carryover').reduce((s, r) => s + r.amount, 0);
+      const repExp = filteredRecords.filter(r => r.type === 'expense').reduce((s, r) => s + r.amount, 0);
+      const repSav = filteredRecords.filter(r => r.type === 'savings').reduce((s, r) => s + r.amount, 0);
+
+      document.getElementById('repIncome').textContent = formatRp(repInc);
+      document.getElementById('repExpense').textContent = formatRp(repExp);
+      document.getElementById('repSavings').textContent = formatRp(repSav);
+
+      const repCat = { makan: 0, kopi: 0, lainnya: 0 };
+      filteredRecords.filter(r => r.type === 'expense').forEach(r => {
+        if (repCat[r.category] !== undefined) {
+          repCat[r.category] += r.amount;
+        } else {
+          repCat.lainnya += r.amount;
+        }
+      });
+
+      document.getElementById('historyBreakdown').innerHTML = `
+        <div class="breakdown-row"><span>Makan & Galon</span><strong>${formatRp(repCat.makan)}</strong></div>
+        <div class="breakdown-row"><span>Jajan Kopi & Camilan</span><strong>${formatRp(repCat.kopi)}</strong></div>
+        <div class="breakdown-row"><span>Hal-Hal Lainnya</span><strong>${formatRp(repCat.lainnya)}</strong></div>
+      `;
+
+      document.getElementById('historyCountLabel').textContent = `${filteredRecords.length} aktivitas`;
+      const historyMonthListEl = document.getElementById('historyMonthList');
+
+      if (filteredRecords.length === 0) {
+        historyMonthListEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:16px;">Belum ada aktivitas tercatat pada ${formatMonthKeyLabel(selectedMonth)}.</div>`;
+      } else {
+        historyMonthListEl.innerHTML = filteredRecords.map(r => renderTxItem(r, true)).join('');
+      }
+
+      // 5. Panel Grafik 1 Bulan (Bulan Berjalan)
       const curMonth = getCurrentMonthKey();
       const monthRecords = state.records.filter(r => r.monthKey === curMonth);
 
