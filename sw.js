@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dompet-kos-offline-v7;
+const CACHE_NAME = 'dompet-kos-offline-v8;
 const ASSETS = [
   './',
   './index.html',
