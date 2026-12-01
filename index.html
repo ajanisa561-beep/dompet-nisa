@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Dompet Kos" />
-  <title>Dompet Kos — Tracker Tabungan & Anggaran</title>
+  <title>Dompet Kos — Tracker Tabungan & Pos Anggaran</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -139,6 +139,137 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Daily Pace Banner */
+    .daily-banner {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .daily-banner.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .daily-banner-left span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .daily-banner-left strong {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+
+    .daily-banner.danger .daily-banner-left strong {
+      color: #dc2626;
+    }
+
+    .days-pill {
+      background: #fff;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Pos Anggaran Items */
+    .pos-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pos-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .pos-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .pos-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pos-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .pos-remain {
+      text-align: right;
+    }
+
+    .pos-remain strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .pos-remain span {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Edit Limits Panel */
+    .edit-limits-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .edit-limits-box.open {
+      display: block;
     }
 
     /* Summary Grid */
@@ -325,7 +456,6 @@
       flex-shrink: 0;
     }
 
-    /* Bar Chart (Batas vs Realisasi) */
     .bar-group {
       margin-bottom: 12px;
     }
@@ -336,19 +466,6 @@
       font-size: 0.76rem;
       font-weight: 600;
       margin-bottom: 4px;
-    }
-
-    .bar-track {
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
     }
 
     /* Transaction History */
@@ -453,10 +570,78 @@
       </div>
     </div>
 
+    <!-- FITUR UTAMA: Pos Anggaran Mingguan & Jatah Harian -->
+    <div class="card">
+      <div class="card-title">
+        <span>Pos Anggaran Mingguan (Sisa Jatah)</span>
+        <button class="btn-ghost" onclick="toggleEditLimits()">Atur Batas</button>
+      </div>
+
+      <!-- Form Edit Batas Pos (Tersembunyi sampai tombol diklik) -->
+      <div class="edit-limits-box" id="editLimitsBox">
+        <div style="font-size:0.75rem; font-weight:700; margin-bottom:8px; color:var(--primary-dark);">
+          Sesuaikan Jatah Mingguan per Pos:
+        </div>
+        <div class="input-row">
+          <div class="field">
+            <label>Makan & Galon (Rp)</label>
+            <input type="number" id="limitMakan" value="115000" />
+          </div>
+          <div class="field">
+            <label>Jajan Kopi/Camilan (Rp)</label>
+            <input type="number" id="limitKopi" value="25000" />
+          </div>
+        </div>
+        <div class="input-row" style="margin-bottom:0; align-items:flex-end;">
+          <div class="field">
+            <label>Kuliah & Kos (Rp)</label>
+            <input type="number" id="limitKuliah" value="20000" />
+          </div>
+          <button class="btn-primary" onclick="saveCustomLimits()">Simpan Batas</button>
+        </div>
+      </div>
+
+      <!-- Indikator Batas Aman Harian -->
+      <div class="daily-banner" id="dailyBanner">
+        <div class="daily-banner-left">
+          <span>Batas Aman Pengeluaran Hari Ini</span>
+          <strong id="dailySafeLimit">Rp22.857 / hari</strong>
+        </div>
+        <div class="days-pill" id="daysLeftBadge">Sisa 7 hari</div>
+      </div>
+
+      <!-- Daftar Pos yang Otomatis Terpotong -->
+      <div class="pos-list" id="posList"></div>
+    </div>
+
+    <!-- Catat Pengeluaran -->
+    <div class="card">
+      <div class="card-title">Catat Pengeluaran (Otomatis Potong Pos)</div>
+      <div class="input-row">
+        <div class="field">
+          <label>Pilih Pos Anggaran</label>
+          <select id="txCategory">
+            <option value="makan">Makan & Galon</option>
+            <option value="kopi">Jajan Kopi / Camilan</option>
+            <option value="kuliah">Kuliah & Kebutuhan Kos</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Nominal (Rp)</label>
+          <input type="number" id="txAmount" placeholder="Contoh: 12000" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Catatan Singkat</label>
+        <input type="text" id="txNote" placeholder="Contoh: Nasi telur warteg / Es kopi" />
+      </div>
+      <button class="btn-primary btn-full" onclick="addExpense()">Potong Pos & Simpan</button>
+    </div>
+
     <!-- Pemasukan & Kunci Tabungan -->
     <div class="card">
       <div class="card-title">
-        <span>1. Pemasukan & Kunci Tabungan</span>
+        <span>Pemasukan & Kunci Tabungan</span>
       </div>
       <div class="input-row">
         <div class="field">
@@ -480,7 +665,7 @@
     <!-- Ringkasan & Diagram Offline -->
     <div class="card">
       <div class="card-title">
-        <span>2. Diagram Pengeluaran & Tabungan</span>
+        <span>Diagram Pengeluaran & Tabungan</span>
         <span style="font-size: 0.7rem; color: var(--primary); font-weight: 700;">100% Offline</span>
       </div>
 
@@ -520,30 +705,6 @@
       <div id="viewBar" style="display: none;"></div>
     </div>
 
-    <!-- Catat Pengeluaran -->
-    <div class="card">
-      <div class="card-title">3. Catat Pengeluaran Baru</div>
-      <div class="input-row">
-        <div class="field">
-          <label>Kategori</label>
-          <select id="txCategory">
-            <option value="makan">Makan & Galon</option>
-            <option value="kopi">Jajan Kopi / Camilan</option>
-            <option value="kuliah">Kuliah & Kebutuhan Kos</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Nominal (Rp)</label>
-          <input type="number" id="txAmount" placeholder="Contoh: 12000" />
-        </div>
-      </div>
-      <div class="field">
-        <label>Catatan Singkat</label>
-        <input type="text" id="txNote" placeholder="Contoh: Nasi telur warteg / Es kopi" />
-      </div>
-      <button class="btn-primary btn-full" onclick="addExpense()">Simpan Pengeluaran</button>
-    </div>
-
     <!-- Riwayat Minggu Ini -->
     <div class="card">
       <div class="card-title">
@@ -563,10 +724,10 @@
   <script>
     const STORAGE_KEY = 'dompet_kos_v2_data';
 
-    const BUDGET_LIMITS = {
-      makan: { label: 'Makan & Galon', limit: 115000, color: '#0284c7' },
-      kopi: { label: 'Jajan Kopi & Camilan', limit: 25000, color: '#f59e0b' },
-      kuliah: { label: 'Kuliah & Kos', limit: 20000, color: '#8b5cf6' }
+    const DEFAULT_LIMITS = {
+      makan: { label: 'Makan & Galon', dailyHint: '~Rp16.400/hr', limit: 115000, color: '#0284c7' },
+      kopi: { label: 'Jajan Kopi & Camilan', dailyHint: '~Rp3.500/hr', limit: 25000, color: '#f59e0b' },
+      kuliah: { label: 'Kuliah & Kos', dailyHint: '~Rp2.800/hr', limit: 20000, color: '#8b5cf6' }
     };
 
     let state = {
@@ -574,6 +735,11 @@
       parentIncome: 200000,
       extraIncome: 0,
       weekLocked: 0,
+      limits: {
+        makan: 115000,
+        kopi: 25000,
+        kuliah: 20000
+      },
       transactions: []
     };
 
@@ -581,11 +747,19 @@
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
-          state = { ...state, ...JSON.parse(saved) };
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            limits: { ...state.limits, ...(parsed.limits || {}) }
+          };
         } catch (e) {}
       }
       document.getElementById('parentIncome').value = state.parentIncome;
       document.getElementById('extraIncome').value = state.extraIncome;
+      document.getElementById('limitMakan').value = state.limits.makan;
+      document.getElementById('limitKopi').value = state.limits.kopi;
+      document.getElementById('limitKuliah').value = state.limits.kuliah;
       renderAll();
     }
 
@@ -594,7 +768,8 @@
     }
 
     function formatRp(num) {
-      return 'Rp' + Math.round(num).toLocaleString('id-ID');
+      const prefix = num < 0 ? '-Rp' : 'Rp';
+      return prefix + Math.abs(Math.round(num)).toLocaleString('id-ID');
     }
 
     function showToast(msg) {
@@ -602,6 +777,20 @@
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function toggleEditLimits() {
+      document.getElementById('editLimitsBox').classList.toggle('open');
+    }
+
+    function saveCustomLimits() {
+      state.limits.makan = Number(document.getElementById('limitMakan').value) || 0;
+      state.limits.kopi = Number(document.getElementById('limitKopi').value) || 0;
+      state.limits.kuliah = Number(document.getElementById('limitKuliah').value) || 0;
+      persist();
+      renderAll();
+      document.getElementById('editLimitsBox').classList.remove('open');
+      showToast('Batas pos anggaran diperbarui');
     }
 
     function saveInputs() {
@@ -624,7 +813,7 @@
     function addExpense() {
       const cat = document.getElementById('txCategory').value;
       const amt = Number(document.getElementById('txAmount').value) || 0;
-      const note = document.getElementById('txNote').value.trim() || BUDGET_LIMITS[cat].label;
+      const note = document.getElementById('txNote').value.trim() || DEFAULT_LIMITS[cat].label;
 
       if (amt <= 0) return showToast('Masukkan nominal pengeluaran');
 
@@ -643,14 +832,14 @@
       document.getElementById('txNote').value = '';
       persist();
       renderAll();
-      showToast('Pengeluaran tercatat');
+      showToast(`Pos ${DEFAULT_LIMITS[cat].label} terpotong ${formatRp(amt)}`);
     }
 
     function deleteTx(id) {
       state.transactions = state.transactions.filter(t => t.id !== id);
       persist();
       renderAll();
-      showToast('Catatan dihapus');
+      showToast('Catatan dihapus & kuota pos dikembalikan');
     }
 
     function closeWeek() {
@@ -659,8 +848,8 @@
       const remaining = Math.max(0, totalIncome - state.weekLocked - totalSpent);
 
       const confirmMsg = remaining > 0
-        ? `Tutup minggu ini? Sisa uang belanja ${formatRp(remaining)} akan otomatis masuk ke Celengan Utama.`
-        : `Tutup minggu ini dan mulai catatan minggu baru?`;
+        ? `Tutup minggu ini? Sisa uang belanja ${formatRp(remaining)} akan otomatis masuk ke Celengan Utama, dan seluruh Pos Anggaran mingguan akan diisi ulang.`
+        : `Tutup minggu ini dan isi ulang seluruh Pos Anggaran untuk minggu baru?`;
 
       if (!confirm(confirmMsg)) return;
 
@@ -671,7 +860,7 @@
       document.getElementById('extraIncome').value = 0;
       persist();
       renderAll();
-      showToast('Minggu ditutup! Sisa dana masuk celengan.');
+      showToast('Minggu ditutup! Pos anggaran diisi ulang.');
     }
 
     function switchChart(type) {
@@ -681,8 +870,68 @@
       document.getElementById('viewBar').style.display = type === 'bar' ? 'block' : 'none';
     }
 
+    function getRemainingDaysInWeek() {
+      // Minggu berjalan Senin (1) sampai Minggu (0 -> 7)
+      const day = new Date().getDay();
+      const normalizedDay = day === 0 ? 7 : day;
+      return Math.max(1, 8 - normalizedDay);
+    }
+
+    function renderPosAnggaran(spentByCat) {
+      const posListEl = document.getElementById('posList');
+      posListEl.innerHTML = '';
+
+      const daysLeft = getRemainingDaysInWeek();
+      let totalPosRemaining = 0;
+
+      Object.keys(DEFAULT_LIMITS).forEach(key => {
+        const meta = DEFAULT_LIMITS[key];
+        const limit = state.limits[key];
+        const spent = spentByCat[key];
+        const remain = limit - spent;
+        totalPosRemaining += Math.max(0, remain);
+
+        const remainPct = limit > 0 ? Math.max(0, Math.min(100, Math.round((remain / limit) * 100))) : 0;
+        const isOver = remain < 0;
+        const isLow = !isOver && remain <= limit * 0.25;
+        const barColor = isOver ? '#dc2626' : (isLow ? '#f59e0b' : meta.color);
+        const dailyAllow = remain > 0 ? Math.floor(remain / daysLeft) : 0;
+
+        const card = document.createElement('div');
+        card.className = 'pos-card';
+        card.innerHTML = `
+          <div class="pos-top">
+            <div>
+              <div class="pos-name">
+                <span class="dot" style="background:${meta.color}"></span>
+                <span>${meta.label}</span>
+              </div>
+              <div class="pos-sub">
+                ${isOver
+                  ? `<span style="color:#dc2626; font-weight:700;">Melebihi batas ${formatRp(Math.abs(remain))}</span>`
+                  : `Jatah aman: <strong>${formatRp(dailyAllow)}/hari</strong>`}
+              </div>
+            </div>
+            <div class="pos-remain">
+              <strong style="color:${isOver ? '#dc2626' : '#0f172a'}">Sisa ${formatRp(remain)}</strong>
+              <span>dari ${formatRp(limit)}</span>
+            </div>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${isOver ? 100 : remainPct}%; background:${barColor}"></div>
+          </div>
+        `;
+        posListEl.appendChild(card);
+      });
+
+      const safeDailyTotal = Math.floor(totalPosRemaining / daysLeft);
+      const banner = document.getElementById('dailyBanner');
+      banner.classList.toggle('danger', safeDailyTotal < 15000);
+      document.getElementById('dailySafeLimit').textContent = `${formatRp(safeDailyTotal)} / hari`;
+      document.getElementById('daysLeftBadge').textContent = `Sisa ${daysLeft} hari`;
+    }
+
     function renderCharts(totalIncome, spentByCat, remaining) {
-      // 1. Donut Chart SVG
       const segments = [
         { label: 'Tabungan Terkunci', value: state.weekLocked, color: '#10b981' },
         { label: 'Makan & Galon', value: spentByCat.makan, color: '#0284c7' },
@@ -746,15 +995,15 @@
       const ratio = totalIncome > 0 ? Math.round((state.weekLocked / totalIncome) * 100) : 0;
       document.getElementById('saveRatio').textContent = ratio + '%';
 
-      // 2. Bar Chart Batas vs Realisasi
       const barContainer = document.getElementById('viewBar');
       barContainer.innerHTML = '';
 
-      Object.keys(BUDGET_LIMITS).forEach(key => {
-        const item = BUDGET_LIMITS[key];
+      Object.keys(DEFAULT_LIMITS).forEach(key => {
+        const item = DEFAULT_LIMITS[key];
+        const limit = state.limits[key];
         const spent = spentByCat[key];
-        const pct = Math.min(100, Math.round((spent / item.limit) * 100));
-        const over = spent > item.limit;
+        const pct = limit > 0 ? Math.min(100, Math.round((spent / limit) * 100)) : 0;
+        const over = spent > limit;
 
         const div = document.createElement('div');
         div.className = 'bar-group';
@@ -762,7 +1011,7 @@
           <div class="bar-header">
             <span>${item.label}</span>
             <span style="color:${over ? '#dc2626' : '#0f172a'}">
-              ${formatRp(spent)} / ${formatRp(item.limit)}
+              ${formatRp(spent)} / ${formatRp(limit)}
             </span>
           </div>
           <div class="bar-track">
@@ -791,6 +1040,7 @@
       document.getElementById('statSpent').textContent = formatRp(totalSpent);
       document.getElementById('statRemaining').textContent = formatRp(remaining);
 
+      renderPosAnggaran(spentByCat);
       renderCharts(totalIncome, spentByCat, remaining);
 
       const listEl = document.getElementById('txList');
@@ -803,7 +1053,7 @@
           <div class="tx-item">
             <div class="tx-info">
               <strong>${t.note}</strong>
-              <span>${BUDGET_LIMITS[t.category].label} • ${t.time}</span>
+              <span>${DEFAULT_LIMITS[t.category].label} • ${t.time}</span>
             </div>
             <div class="tx-right">
               <span class="tx-amount">-${formatRp(t.amount)}</span>
@@ -814,7 +1064,6 @@
       }
     }
 
-    // Monitor Online / Offline Status
     function updateNetworkBadge() {
       const badge = document.getElementById('connStatus');
       const text = document.getElementById('connText');
@@ -830,7 +1079,6 @@
     window.addEventListener('online', updateNetworkBadge);
     window.addEventListener('offline', updateNetworkBadge);
 
-    // Daftarkan Service Worker agar 100% bisa dibuka tanpa internet
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
