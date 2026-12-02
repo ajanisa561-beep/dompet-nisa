@@ -888,7 +888,7 @@
     <div class="topbar">
       <div class="brand-greet">
         <span id="currentMonthLabel">Desember 2026</span>
-        <strong>Anggaran Mingguan Mahasiswa</strong>
+        <strong>Jejak Uang Nisa</strong>
       </div>
       <div id="connStatus" class="status-badge">
         <span class="status-dot"></span>
@@ -913,7 +913,7 @@
         <div id="panel-home" class="panel-section">
           <div class="bank-card">
             <div class="saldo-header">
-              <span>Sisa Saldo (Target Tabungan: Rp40.000/minggu)</span>
+              <span>Sisa Saldo</span>
               <button type="button" class="btn-eye" onclick="toggleHideBalance()" id="eyeBtn">Sembunyikan</button>
             </div>
             <div class="saldo-nominal" id="realBalanceDisplay">Rp0</div>
@@ -944,7 +944,7 @@
 
           <div class="card">
             <div class="card-title">
-              <span>Rincian Kebutuhan Mingguan</span>
+              <span>Rincian Kebutuhan</span>
               <button type="button" class="btn-ghost" onclick="toggleEditLimits()">Atur Maks Harian</button>
             </div>
 
@@ -1096,7 +1096,7 @@
         </div>
         <div class="field">
           <label>Keterangan</label>
-          <input type="text" id="txNote" placeholder="Contoh: Makan siang warteg / Air galon" />
+          <input type="text" id="txNote" placeholder="Contoh: Mas Itong" />
         </div>
         <button type="button" class="btn-primary" onclick="addExpense()">Simpan Pengeluaran</button>
       </div>
@@ -1167,9 +1167,9 @@
     const PANEL_ORDER = ['home', 'mutasi', 'chart'];
 
     const POS_META = {
-      makan: { label: 'Makan & Minum (Makan Harian & Galon)', color: '#1a73e8' },
-      Jajan: { label: 'Jatah Jajan Jajan & Camilan', color: '#fbbc04' },
-      lainnya: { label: 'Keperluan Kuliah & Kos', color: '#34a853' }
+      makan: { label: 'Makan & Minum', color: '#1a73e8' },
+      Jajan: { label: 'Jajan', color: '#fbbc04' },
+      lainnya: { label: 'Keperluan Lainnya', color: '#34a853' }
     };
 
     let hideBalance = false;
@@ -1754,8 +1754,6 @@
 
       document.getElementById('autoCleanInfo').textContent = autoPrunedCount > 0
         ? `Auto-hapus aktif: ${autoPrunedCount} mutasi berusia lebih dari 2 bulan telah dihapus otomatis.`
-        : `Auto-hapus aktif: mutasi yang berusia lebih dari 2 bulan otomatis terhapus.`;
-
       const typeLabelMap = {
         all: 'Semua Mutasi',
         income: 'Pemasukan',
