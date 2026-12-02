@@ -888,7 +888,7 @@
     <div class="topbar">
       <div class="brand-greet">
         <span id="currentMonthLabel">Desember 2026</span>
-        <strong>Dompet Digital Nisa</strong>
+        <strong>Anggaran Mingguan Mahasiswa</strong>
       </div>
       <div id="connStatus" class="status-badge">
         <span class="status-dot"></span>
@@ -913,7 +913,7 @@
         <div id="panel-home" class="panel-section">
           <div class="bank-card">
             <div class="saldo-header">
-              <span>Sisa Saldo</span>
+              <span>Sisa Saldo (Target Tabungan: Rp40.000/minggu)</span>
               <button type="button" class="btn-eye" onclick="toggleHideBalance()" id="eyeBtn">Sembunyikan</button>
             </div>
             <div class="saldo-nominal" id="realBalanceDisplay">Rp0</div>
@@ -923,7 +923,7 @@
                 <span>Tabungan</span>
                 <strong id="vaultBalanceDisplay">Rp0</strong>
               </div>
-              <button type="button" class="btn-new-week" onclick="resetWeekPeriod()">Tabungan Baru</button>
+              <button type="button" class="btn-new-week" onclick="resetWeekPeriod()">Minggu Baru</button>
             </div>
           </div>
 
@@ -944,7 +944,7 @@
 
           <div class="card">
             <div class="card-title">
-              <span>Rincian Kebutuhan</span>
+              <span>Rincian Kebutuhan Mingguan</span>
               <button type="button" class="btn-ghost" onclick="toggleEditLimits()">Atur Maks Harian</button>
             </div>
 
@@ -958,11 +958,11 @@
                   <input type="number" id="dailyCapMakan" value="16429" />
                 </div>
                 <div class="field">
-                  <label>Jajan Jajan/Hr</label>
+                  <label>Jajan/Hr</label>
                   <input type="number" id="dailyCapJajan" value="3571" />
                 </div>
                 <div class="field">
-                  <label>Kuliah & Kos/Hr</label>
+                  <label>Lainnya/Hr</label>
                   <input type="number" id="dailyCapLainnya" value="2857" />
                 </div>
               </div>
@@ -976,7 +976,9 @@
               </div>
               <div class="days-pill" id="daysLeftBadge">Sisa 7 hari</div>
             </div>
-            <div class="pos-list" id="posList"></div
+
+            <div class="pos-list" id="posList"></div>
+
           </div>
         </div>
 
@@ -1057,7 +1059,8 @@
               </div>
             </div>
 
-            <div style="font-size:0.8rem; font-weight:800; margin-bottom:10px;"
+            <div style="font-size:0.8rem; font-weight:800; margin-bottom:10px;">
+              Rincian Pengeluaran 1 Bulan per Kategori
             </div>
             <div id="monthlyCategoryBars"></div>
           </div>
@@ -1081,9 +1084,9 @@
           <div class="field">
             <label>Pos Pengeluaran</label>
             <select id="txCategory">
-              <option value="makan">Makan dan Minum</option>
-              <option value="Jajan">Jajan</option>
-              <option value="lainnya">Keperluan lainnya</option>
+              <option value="makan">Makan & Minum</option>
+              <option value="Jajan">Jatah Jajan</option>
+              <option value="lainnya">Keperluan Lainnya</option>
             </select>
           </div>
           <div class="field">
@@ -1093,7 +1096,7 @@
         </div>
         <div class="field">
           <label>Keterangan</label>
-          <input type="text" id="txNote" placeholder="Contoh: Makan mas Itong" />
+          <input type="text" id="txNote" placeholder="Contoh: Makan siang warteg / Air galon" />
         </div>
         <button type="button" class="btn-primary" onclick="addExpense()">Simpan Pengeluaran</button>
       </div>
@@ -1126,12 +1129,12 @@
       <!-- Pop-Up 3: Tabungan -->
       <div id="popupForm-savings" style="display:none;">
         <div class="field">
-          <label>Mau Menabung Berapa (Target: Rp40.000/minggu)?</label>
+          <label>Mau Menabung Berapa?</label>
           <input type="number" id="savAmount" placeholder="Contoh: 40000" />
         </div>
         <div class="field">
           <label>Catatan Tabungan</label>
-          <input type="text" id="savNote" placeholder="Contoh: Sisihan tabungan mingguan" />
+          <input type="text" id="savNote" placeholder="Contoh: Sisihan tabungan" />
         </div>
         <button type="button" class="btn-primary" onclick="addSavings()">Simpan Tabungan</button>
       </div>
@@ -1164,9 +1167,9 @@
     const PANEL_ORDER = ['home', 'mutasi', 'chart'];
 
     const POS_META = {
-      makan: { label: 'Makan & Minum', color: '#1a73e8' },
-      Jajan: { label: 'Jajan', color: '#fbbc04' },
-      lainnya: { label: 'Keperluan Lainnya', color: '#34a853' }
+      makan: { label: 'Makan & Minum (Makan Harian & Galon)', color: '#1a73e8' },
+      Jajan: { label: 'Jatah Jajan Jajan & Camilan', color: '#fbbc04' },
+      lainnya: { label: 'Keperluan Kuliah & Kos', color: '#34a853' }
     };
 
     let hideBalance = false;
@@ -1256,7 +1259,7 @@
           const migrated = (parsed.records || []).map(r => ({
             ...r,
             category: r.category === 'kuliah' ? 'lainnya' : r.category,
-            source: r.source || (r.note === 'Kiriman Orang Tua' ? 'ortu' : (r.type === 'income' ? 'lainnya' : undefined))
+            source: r.source || (r.note === 'Uang Jajan' ? 'ortu' : (r.type === 'income' ? 'lainnya' : undefined))
           }));
 
           const { kept, deletedCount } = pruneRecordsOlderThanTwoMonths(migrated);
@@ -1579,7 +1582,7 @@
       const sav = activeRecords.filter(r => r.type === 'savings').reduce((s, r) => s + r.amount, 0);
       const realSaldo = inc - exp - sav;
 
-      if (!confirm('Mulai periode minggu baru? (Sisa saldo saat ini akan dibawa ke minggu baru)')) return;
+      if (!confirm('Mulai periode minggu baru?')) return;
 
       const nowTs = Date.now();
       state.records.forEach(r => { r.weekActive = false; });
@@ -1644,9 +1647,9 @@
       } else if (r.type === 'savings') {
         sign = '→';
         cls = 'save';
-        detailTag = 'Mutasi Tabungan';
+        detailTag = 'Tabungan';
       } else {
-        detailTag = `Mutasi Keluar • ${detailTag}`;
+        detailTag = `Keluar • ${detailTag}`;
       }
 
       return `
@@ -1751,7 +1754,8 @@
 
       document.getElementById('autoCleanInfo').textContent = autoPrunedCount > 0
         ? `Auto-hapus aktif: ${autoPrunedCount} mutasi berusia lebih dari 2 bulan telah dihapus otomatis.`
-        
+        : `Auto-hapus aktif: mutasi yang berusia lebih dari 2 bulan otomatis terhapus.`;
+
       const typeLabelMap = {
         all: 'Semua Mutasi',
         income: 'Pemasukan',
