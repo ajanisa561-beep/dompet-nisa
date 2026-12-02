@@ -34,7 +34,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 88px;
+      padding-bottom: 86px;
       line-height: 1.45;
     }
 
@@ -87,46 +87,6 @@
 
     .status-badge.offline .status-dot {
       background: #f59e0b;
-    }
-
-    /* Tempelan di Bagian Atas Panel 1 saat Shortcut Diklik */
-    .top-sticky-patch {
-      display: none;
-      background: #ffffff;
-      border: 2px solid var(--primary);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.14);
-      animation: fadeIn 0.16s ease;
-    }
-
-    .top-sticky-patch.open {
-      display: block;
-    }
-
-    .patch-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .patch-header strong {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .btn-close-patch {
-      background: #f1f5f9;
-      color: var(--muted);
-      border: none;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     /* Kartu Utama: Sisa Saldo di Atas, Tabungan di Bawahnya */
@@ -223,6 +183,11 @@
       flex-direction: column;
       align-items: center;
       gap: 5px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .qa-btn:active {
+      transform: scale(0.97);
     }
 
     .qa-btn.selected {
@@ -239,6 +204,70 @@
       justify-content: center;
       font-weight: 800;
       font-size: 0.95rem;
+    }
+
+    /* Pop-Up Overlay dengan Efek Zoom Out */
+    .popup-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(2px);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .popup-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
+      border: 1px solid var(--border);
+      transform: scale(1.16);
+      opacity: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .popup-backdrop.open .popup-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popup-header strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .btn-close-popup {
+      background: #f1f5f9;
+      color: var(--text);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Panels */
@@ -423,7 +452,7 @@
     .filter-select {
       width: 100%;
       padding: 8px 10px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       border-radius: 10px;
       background: #f8fafc;
@@ -689,7 +718,7 @@
       margin-bottom: 4px;
     }
 
-    /* Bottom Navigation Bar (4 Menu) */
+    /* Bottom Navigation Bar (3 Menu: Beranda, Mutasi, Grafik 1 Bulan) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -708,27 +737,27 @@
       width: 100%;
       max-width: 480px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .nav-btn {
       background: none;
       border: none;
-      padding: 10px 2px;
+      padding: 10px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       position: relative;
     }
 
     .nav-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -744,7 +773,7 @@
       content: '';
       position: absolute;
       top: 0;
-      width: 28px;
+      width: 32px;
       height: 3px;
       background: var(--primary);
       border-radius: 0 0 4px 4px;
@@ -752,7 +781,7 @@
 
     .toast {
       position: fixed;
-      bottom: 78px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: #0f172a;
@@ -791,75 +820,6 @@
     <!-- PANEL 1: BERANDA                           -->
     <!-- ========================================== -->
     <div id="panel-home" class="panel-section active">
-      <!-- Tempelan di Bagian Atas saat Shortcut Diklik -->
-      <div class="top-sticky-patch" id="topStickyPatch">
-        <div class="patch-header">
-          <strong id="patchTitle">Tempelan</strong>
-          <button type="button" class="btn-close-patch" onclick="closeTopPatch()">Tutup</button>
-        </div>
-
-        <!-- Tempelan 1: Pengeluaran -->
-        <div id="patchForm-expense">
-          <div class="input-row" style="margin-bottom:10px;">
-            <div class="field">
-              <label>Pos Pengeluaran</label>
-              <select id="txCategory">
-                <option value="makan">Makan & Galon</option>
-                <option value="kopi">Jajan Kopi & Camilan</option>
-                <option value="lainnya">Hal-Hal Lainnya</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Nominal (Rp)</label>
-              <input type="number" id="txAmount" placeholder="Contoh: 15000" />
-            </div>
-          </div>
-          <div class="field">
-            <label>Keterangan</label>
-            <input type="text" id="txNote" placeholder="Contoh: Beli ayam / Nasi warteg" />
-          </div>
-          <button type="button" class="btn-primary" onclick="addExpense()">Simpan Pengeluaran</button>
-        </div>
-
-        <!-- Tempelan 2: Pemasukan -->
-        <div id="patchForm-income" style="display:none;">
-          <div class="income-box-item">
-            <div class="income-box-header">
-              <strong>Pemasukan Ortu</strong>
-              <span id="totalOrtuLabel">Masuk: Rp0</span>
-            </div>
-            <div class="submit-inline-row">
-              <input type="number" id="incOrtuAmount" placeholder="Nominal kiriman ortu (Rp)" />
-              <button type="button" class="btn-submit-small" onclick="submitIncomeBox('ortu')">Submit</button>
-            </div>
-          </div>
-
-          <div class="income-box-item" style="margin-bottom:0;">
-            <div class="income-box-header">
-              <strong>Pemasukan Lainnya</strong>
-              <span id="totalLainnyaLabel">Masuk: Rp0</span>
-            </div>
-            <div class="submit-inline-row">
-              <input type="number" id="incLainnyaAmount" placeholder="Nominal pemasukan lain (Rp)" />
-              <button type="button" class="btn-submit-small" onclick="submitIncomeBox('lainnya')">Submit</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tempelan 3: Tabungan -->
-        <div id="patchForm-savings" style="display:none;">
-          <div class="field">
-            <label>Mau Menabung Berapa (Rp)?</label>
-            <input type="number" id="savAmount" placeholder="Contoh: 20000" />
-          </div>
-          <div class="field">
-            <label>Catatan Tabungan</label>
-            <input type="text" id="savNote" placeholder="Contoh: Tabungan mingguan" />
-          </div>
-          <button type="button" class="btn-primary" onclick="addSavings()">Simpan Tabungan</button>
-        </div>
-      </div>
-
       <!-- Kartu Utama: Sisa Saldo di Atas, Tabungan di Bawahnya -->
       <div class="bank-card">
         <div class="saldo-header">
@@ -877,17 +837,17 @@
         </div>
       </div>
 
-      <!-- Shortcut di Beranda (Membuka Tempelan di Atas Panel 1) -->
+      <!-- Shortcut di Beranda: Pengeluaran, Pemasukan, Tabungan -->
       <div class="quick-actions">
-        <button type="button" class="qa-btn" id="qa-expense" onclick="toggleTopPatch('expense')">
+        <button type="button" class="qa-btn" id="qa-expense" onclick="openZoomPopup('expense')">
           <div class="qa-icon" style="background:#fee2e2; color:#dc2626;">-</div>
           <span>Pengeluaran</span>
         </button>
-        <button type="button" class="qa-btn" id="qa-income" onclick="toggleTopPatch('income')">
+        <button type="button" class="qa-btn" id="qa-income" onclick="openZoomPopup('income')">
           <div class="qa-icon" style="background:#dcfce7; color:#059669;">+</div>
           <span>Pemasukan</span>
         </button>
-        <button type="button" class="qa-btn" id="qa-savings" onclick="toggleTopPatch('savings')">
+        <button type="button" class="qa-btn" id="qa-savings" onclick="openZoomPopup('savings')">
           <div class="qa-icon" style="background:#e0f2fe; color:#0284c7;">Rp</div>
           <span>Tabungan</span>
         </button>
@@ -934,12 +894,12 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PANEL 2 & 3: MUTASI REKENING               -->
+    <!-- PANEL 2: MUTASI REKENING                   -->
     <!-- ========================================== -->
     <div id="panel-mutasi" class="panel-section">
       <div class="card">
         <div class="card-title">
-          <span id="mutasiPanelTitle">Mutasi Rekening</span>
+          <span>Mutasi</span>
           <span id="mutasiCountBadge" style="font-size:0.72rem; color:var(--muted);">0 mutasi</span>
         </div>
 
@@ -972,7 +932,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PANEL 4: GRAFIK BULANAN (1 BULAN)          -->
+    <!-- PANEL 3: GRAFIK BULANAN (1 BULAN)          -->
     <!-- ========================================== -->
     <div id="panel-chart" class="panel-section">
       <div class="card">
@@ -1022,22 +982,89 @@
     </div>
   </div>
 
-  <!-- Navigasi Bawah 4 Menu: Beranda, Transaksi, Mutasi, Grafik 1 Bulan -->
+  <!-- Pop-Up Zoom Out di Tengah Layar -->
+  <div class="popup-backdrop" id="zoomPopupBackdrop" onclick="handleBackdropClick(event)">
+    <div class="popup-card" id="zoomPopupCard">
+      <div class="popup-header">
+        <strong id="popupTitle">Input</strong>
+        <button type="button" class="btn-close-popup" onclick="closeZoomPopup()">Tutup</button>
+      </div>
+
+      <!-- Pop-Up 1: Pengeluaran -->
+      <div id="popupForm-expense">
+        <div class="input-row" style="margin-bottom:10px;">
+          <div class="field">
+            <label>Pos Pengeluaran</label>
+            <select id="txCategory">
+              <option value="makan">Makan & Galon</option>
+              <option value="kopi">Jajan Kopi & Camilan</option>
+              <option value="lainnya">Hal-Hal Lainnya</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="txAmount" placeholder="Contoh: 15000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Keterangan</label>
+          <input type="text" id="txNote" placeholder="Contoh: Beli ayam / Nasi warteg" />
+        </div>
+        <button type="button" class="btn-primary" onclick="addExpense()">Simpan Pengeluaran</button>
+      </div>
+
+      <!-- Pop-Up 2: Pemasukan -->
+      <div id="popupForm-income" style="display:none;">
+        <div class="income-box-item">
+          <div class="income-box-header">
+            <strong>Pemasukan Ortu</strong>
+            <span id="totalOrtuLabel">Masuk: Rp0</span>
+          </div>
+          <div class="submit-inline-row">
+            <input type="number" id="incOrtuAmount" placeholder="Nominal kiriman ortu (Rp)" />
+            <button type="button" class="btn-submit-small" onclick="submitIncomeBox('ortu')">Submit</button>
+          </div>
+        </div>
+
+        <div class="income-box-item" style="margin-bottom:0;">
+          <div class="income-box-header">
+            <strong>Pemasukan Lainnya</strong>
+            <span id="totalLainnyaLabel">Masuk: Rp0</span>
+          </div>
+          <div class="submit-inline-row">
+            <input type="number" id="incLainnyaAmount" placeholder="Nominal pemasukan lain (Rp)" />
+            <button type="button" class="btn-submit-small" onclick="submitIncomeBox('lainnya')">Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pop-Up 3: Tabungan -->
+      <div id="popupForm-savings" style="display:none;">
+        <div class="field">
+          <label>Mau Menabung Berapa (Rp)?</label>
+          <input type="number" id="savAmount" placeholder="Contoh: 20000" />
+        </div>
+        <div class="field">
+          <label>Catatan Tabungan</label>
+          <input type="text" id="savNote" placeholder="Contoh: Tabungan mingguan" />
+        </div>
+        <button type="button" class="btn-primary" onclick="addSavings()">Simpan Tabungan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah 3 Menu: Beranda, Mutasi, Grafik 1 Bulan -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" id="nav-home" onclick="switchNav('home')">
+      <button class="nav-btn active" id="nav-home" onclick="switchPanel('home')">
         <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Beranda</span>
       </button>
-      <button class="nav-btn" id="nav-transaksi" onclick="switchNav('transaksi')">
-        <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-        <span>Transaksi</span>
-      </button>
-      <button class="nav-btn" id="nav-mutasi" onclick="switchNav('mutasi')">
+      <button class="nav-btn" id="nav-mutasi" onclick="switchPanel('mutasi')">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>Mutasi</span>
       </button>
-      <button class="nav-btn" id="nav-chart" onclick="switchNav('chart')">
+      <button class="nav-btn" id="nav-chart" onclick="switchPanel('chart')">
         <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span>Grafik 1 Bulan</span>
       </button>
@@ -1047,7 +1074,7 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v10';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v11';
 
     const POS_META = {
       makan: { label: 'Makan & Galon', color: '#0284c7' },
@@ -1057,7 +1084,7 @@
 
     let hideBalance = false;
     let autoPrunedCount = 0;
-    let activePatchType = null;
+    let activePopupType = null;
 
     let state = {
       vault: 0,
@@ -1121,6 +1148,7 @@
 
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v10')
         || localStorage.getItem('dompet_nisa_mbanking_v9')
         || localStorage.getItem('dompet_nisa_mbanking_v8')
         || localStorage.getItem('dompet_nisa_mbanking_v7')
@@ -1194,55 +1222,45 @@
       renderAll();
     }
 
-    function switchNav(navKey) {
+    function switchPanel(panelName) {
       document.querySelectorAll('.panel-section').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-      document.getElementById('nav-' + navKey).classList.add('active');
-
-      if (navKey === 'home') {
-        document.getElementById('panel-home').classList.add('active');
-      } else if (navKey === 'transaksi' || navKey === 'mutasi') {
-        document.getElementById('mutasiPanelTitle').textContent = navKey === 'transaksi' ? 'Mutasi Transaksi' : 'Mutasi Rekening';
-        document.getElementById('panel-mutasi').classList.add('active');
-      } else if (navKey === 'chart') {
-        document.getElementById('panel-chart').classList.add('active');
-      }
-
+      document.getElementById('panel-' + panelName).classList.add('active');
+      document.getElementById('nav-' + panelName).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Tempelan di bagian atas Beranda saat shortcut diklik
-    function toggleTopPatch(type) {
-      const patch = document.getElementById('topStickyPatch');
+    function openZoomPopup(type) {
+      const backdrop = document.getElementById('zoomPopupBackdrop');
       const titles = {
-        expense: 'Tempelan • Catat Pengeluaran',
-        income: 'Tempelan • Catat Pemasukan',
-        savings: 'Tempelan • Mau Menabung Berapa?'
+        expense: 'Catat Pengeluaran',
+        income: 'Catat Pemasukan',
+        savings: 'Catat Tabungan'
       };
 
-      if (activePatchType === type && patch.classList.contains('open')) {
-        closeTopPatch();
-        return;
-      }
-
-      activePatchType = type;
-      document.getElementById('patchTitle').textContent = titles[type] || 'Tempelan';
+      activePopupType = type;
+      document.getElementById('popupTitle').textContent = titles[type] || 'Input';
 
       ['expense', 'income', 'savings'].forEach(t => {
         document.getElementById('qa-' + t).classList.toggle('selected', t === type);
-        document.getElementById('patchForm-' + t).style.display = t === type ? 'block' : 'none';
+        document.getElementById('popupForm-' + t).style.display = t === type ? 'block' : 'none';
       });
 
-      patch.classList.add('open');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      backdrop.classList.add('open');
     }
 
-    function closeTopPatch() {
-      activePatchType = null;
-      document.getElementById('topStickyPatch').classList.remove('open');
+    function closeZoomPopup() {
+      activePopupType = null;
+      document.getElementById('zoomPopupBackdrop').classList.remove('open');
       ['expense', 'income', 'savings'].forEach(t => {
         document.getElementById('qa-' + t).classList.remove('selected');
       });
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'zoomPopupBackdrop') {
+        closeZoomPopup();
+      }
     }
 
     function toggleEditLimits() {
@@ -1297,6 +1315,7 @@
       inputEl.value = '';
       persist();
       renderAll();
+      closeZoomPopup();
       showToast(`${label} +${formatRp(amt)} masuk ke Sisa Saldo`);
     }
 
@@ -1324,6 +1343,7 @@
       document.getElementById('txNote').value = '';
       persist();
       renderAll();
+      closeZoomPopup();
       showToast(`Mutasi keluar ${note} (${formatRp(amt)}) tercatat`);
     }
 
@@ -1351,6 +1371,7 @@
       document.getElementById('savNote').value = '';
       persist();
       renderAll();
+      closeZoomPopup();
       showToast(`${formatRp(amt)} masuk ke Tabungan`);
     }
 
@@ -1523,7 +1544,7 @@
       document.getElementById('dailySafeLimit').textContent = `${formatRp(safeDailyTotal)} / hari`;
       document.getElementById('daysLeftBadge').textContent = `Sisa ${daysLeft} hari`;
 
-      // 3. Panel Mutasi (Tanpa Form Input Baru, Pure Mutasi)
+      // 3. Panel Mutasi
       const selectedType = document.getElementById('mutasiTypeFilter').value;
       const monthOffset = Number(document.getElementById('mutasiTimeFilter').value) || 0;
       const targetMonthKey = getMonthKeyOffset(monthOffset);
