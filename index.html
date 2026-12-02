@@ -28,7 +28,7 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Times New Roman, Helvetica, Arial, serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     html, body {
@@ -888,7 +888,7 @@
     <div class="topbar">
       <div class="brand-greet">
         <span id="currentMonthLabel">Desember 2026</span>
-        <strong>Jejak Uang Nisa</strong>
+        <strong>Jelajah Uang</strong>
       </div>
       <div id="connStatus" class="status-badge">
         <span class="status-dot"></span>
@@ -923,7 +923,7 @@
                 <span>Tabungan</span>
                 <strong id="vaultBalanceDisplay">Rp0</strong>
               </div>
-              <button type="button" class="btn-new-week" onclick="resetWeekPeriod()">Minggu Baru</button>
+              <button type="button" class="btn-new-week" onclick="resetWeekPeriod()">Tabungan Baru</button>
             </div>
           </div>
 
@@ -958,7 +958,7 @@
                   <input type="number" id="dailyCapMakan" value="16429" />
                 </div>
                 <div class="field">
-                  <label>Jajan/Hr</label>
+                  <label>Jajan</label>
                   <input type="number" id="dailyCapJajan" value="3571" />
                 </div>
                 <div class="field">
@@ -979,6 +979,9 @@
 
             <div class="pos-list" id="posList"></div>
 
+            <div class="tip-note">
+              Sisihkan Rp40.000 di hari Senin pagi sebelum uang dipakai jajan Jajan.
+            </div>
           </div>
         </div>
 
@@ -1028,7 +1031,7 @@
 
             <div class="month-grid">
               <div class="m-stat">
-                <span>Pemasukan</span>
+                <span>Pendapatan</span>
                 <strong style="color:#059669;" id="mIncomeTotal">Rp0</strong>
               </div>
               <div class="m-stat">
@@ -1045,7 +1048,7 @@
               <div class="v-bar-col">
                 <div class="v-bar-val" id="barValInc">Rp0</div>
                 <div class="v-bar-fill" id="barFillInc" style="height:10%; background:#10b981;"></div>
-                <div class="v-bar-label">Pemasukan</div>
+                <div class="v-bar-label">Pendapatan</div>
               </div>
               <div class="v-bar-col">
                 <div class="v-bar-val" id="barValExp">Rp0</div>
@@ -1085,7 +1088,7 @@
             <label>Pos Pengeluaran</label>
             <select id="txCategory">
               <option value="makan">Makan & Minum</option>
-              <option value="Jajan">Jatah Jajan</option>
+              <option value="Jajan">Jajan</option>
               <option value="lainnya">Keperluan Lainnya</option>
             </select>
           </div>
@@ -1105,7 +1108,7 @@
       <div id="popupForm-income" style="display:none;">
         <div class="income-box-item">
           <div class="income-box-header">
-            <strong>Uang Jajan</strong>
+            <strong>Kiriman Mingguan dari Orang Tua</strong>
             <span id="totalOrtuLabel">Masuk: Rp0</span>
           </div>
           <div class="submit-inline-row">
@@ -1129,12 +1132,12 @@
       <!-- Pop-Up 3: Tabungan -->
       <div id="popupForm-savings" style="display:none;">
         <div class="field">
-          <label>Mau Menabung Berapa?</label>
+          <label>Mau Menabung Berapa (Target: Rp40.000/minggu)?</label>
           <input type="number" id="savAmount" placeholder="Contoh: 40000" />
         </div>
         <div class="field">
           <label>Catatan Tabungan</label>
-          <input type="text" id="savNote" placeholder="Contoh: Sisihan tabungan" />
+          <input type="text" id="savNote" placeholder="Contoh: Sisihan tabungan mingguan" />
         </div>
         <button type="button" class="btn-primary" onclick="addSavings()">Simpan Tabungan</button>
       </div>
@@ -1259,7 +1262,7 @@
           const migrated = (parsed.records || []).map(r => ({
             ...r,
             category: r.category === 'kuliah' ? 'lainnya' : r.category,
-            source: r.source || (r.note === 'Uang Jajan' ? 'ortu' : (r.type === 'income' ? 'lainnya' : undefined))
+            source: r.source || (r.note === 'Kiriman Orang Tua' ? 'ortu' : (r.type === 'income' ? 'lainnya' : undefined))
           }));
 
           const { kept, deletedCount } = pruneRecordsOlderThanTwoMonths(migrated);
@@ -1497,7 +1500,7 @@
       }
 
       const nowTs = Date.now();
-      const label = boxType === 'ortu' ? 'Uang Jajan' : 'Pemasukan Lainnya';
+      const label = boxType === 'ortu' ? 'Kiriman Mingguan Orang Tua' : 'Pemasukan Lainnya';
 
       state.records.unshift({
         id: nowTs,
@@ -1643,13 +1646,13 @@
       if (r.type === 'income') {
         sign = '+';
         cls = 'in';
-        detailTag = r.source === 'ortu' ? 'Masuk • Orang Tua' : 'Masuk • Lainnya';
+        detailTag = r.source === 'ortu' ? 'Mutasi Masuk • Orang Tua' : 'Mutasi Masuk • Lainnya';
       } else if (r.type === 'savings') {
         sign = '→';
         cls = 'save';
-        detailTag = 'Tabungan';
+        detailTag = 'Mutasi Tabungan';
       } else {
-        detailTag = `Keluar • ${detailTag}`;
+        detailTag = `Mutasi Keluar • ${detailTag}`;
       }
 
       return `
@@ -1754,6 +1757,8 @@
 
       document.getElementById('autoCleanInfo').textContent = autoPrunedCount > 0
         ? `Auto-hapus aktif: ${autoPrunedCount} mutasi berusia lebih dari 2 bulan telah dihapus otomatis.`
+        : `Auto-hapus aktif: mutasi yang berusia lebih dari 2 bulan otomatis terhapus.`;
+
       const typeLabelMap = {
         all: 'Semua Mutasi',
         income: 'Pemasukan',
@@ -1829,10 +1834,10 @@
       const text = document.getElementById('connText');
       if (navigator.onLine) {
         badge.classList.remove('offline');
-        text.textContent = 'Online';
+        text.textContent = 'Online • Lokal';
       } else {
         badge.classList.add('offline');
-        text.textContent = 'Offline';
+        text.textContent = 'Mode Offline';
       }
     }
 
