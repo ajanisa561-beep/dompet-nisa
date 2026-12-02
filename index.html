@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Dompet Nisa" />
-  <title>Dompet Nisa — Anggaran Mingguan Mahasiswa</title>
+  <title>Dompet Nisa</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -28,7 +28,7 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Times New Roman, Helvetica, Arial, serif;
     }
 
     html, body {
@@ -888,7 +888,7 @@
     <div class="topbar">
       <div class="brand-greet">
         <span id="currentMonthLabel">Desember 2026</span>
-        <strong>Anggaran Mingguan Mahasiswa</strong>
+        <strong>Dompet Digital Nisa</strong>
       </div>
       <div id="connStatus" class="status-badge">
         <span class="status-dot"></span>
@@ -913,7 +913,7 @@
         <div id="panel-home" class="panel-section">
           <div class="bank-card">
             <div class="saldo-header">
-              <span>Sisa Saldo (Target Tabungan: Rp40.000/minggu)</span>
+              <span>Sisa Saldo</span>
               <button type="button" class="btn-eye" onclick="toggleHideBalance()" id="eyeBtn">Sembunyikan</button>
             </div>
             <div class="saldo-nominal" id="realBalanceDisplay">Rp0</div>
@@ -923,7 +923,7 @@
                 <span>Tabungan</span>
                 <strong id="vaultBalanceDisplay">Rp0</strong>
               </div>
-              <button type="button" class="btn-new-week" onclick="resetWeekPeriod()">Minggu Baru</button>
+              <button type="button" class="btn-new-week" onclick="resetWeekPeriod()">Tabungan Baru</button>
             </div>
           </div>
 
@@ -944,7 +944,7 @@
 
           <div class="card">
             <div class="card-title">
-              <span>Rincian Kebutuhan Mingguan</span>
+              <span>Rincian Kebutuhan</span>
               <button type="button" class="btn-ghost" onclick="toggleEditLimits()">Atur Maks Harian</button>
             </div>
 
@@ -958,8 +958,8 @@
                   <input type="number" id="dailyCapMakan" value="16429" />
                 </div>
                 <div class="field">
-                  <label>Jajan Kopi/Hr</label>
-                  <input type="number" id="dailyCapKopi" value="3571" />
+                  <label>Jajan Jajan/Hr</label>
+                  <input type="number" id="dailyCapJajan" value="3571" />
                 </div>
                 <div class="field">
                   <label>Kuliah & Kos/Hr</label>
@@ -976,12 +976,7 @@
               </div>
               <div class="days-pill" id="daysLeftBadge">Sisa 7 hari</div>
             </div>
-
-            <div class="pos-list" id="posList"></div>
-
-            <div class="tip-note">
-              Sisihkan Rp40.000 di hari Senin pagi sebelum uang dipakai jajan kopi.
-            </div>
+            <div class="pos-list" id="posList"></div
           </div>
         </div>
 
@@ -1031,7 +1026,7 @@
 
             <div class="month-grid">
               <div class="m-stat">
-                <span>Pendapatan</span>
+                <span>Pemasukan</span>
                 <strong style="color:#059669;" id="mIncomeTotal">Rp0</strong>
               </div>
               <div class="m-stat">
@@ -1048,7 +1043,7 @@
               <div class="v-bar-col">
                 <div class="v-bar-val" id="barValInc">Rp0</div>
                 <div class="v-bar-fill" id="barFillInc" style="height:10%; background:#10b981;"></div>
-                <div class="v-bar-label">Pendapatan</div>
+                <div class="v-bar-label">Pemasukan</div>
               </div>
               <div class="v-bar-col">
                 <div class="v-bar-val" id="barValExp">Rp0</div>
@@ -1062,8 +1057,7 @@
               </div>
             </div>
 
-            <div style="font-size:0.8rem; font-weight:800; margin-bottom:10px;">
-              Rincian Pengeluaran 1 Bulan per Kategori
+            <div style="font-size:0.8rem; font-weight:800; margin-bottom:10px;"
             </div>
             <div id="monthlyCategoryBars"></div>
           </div>
@@ -1087,9 +1081,9 @@
           <div class="field">
             <label>Pos Pengeluaran</label>
             <select id="txCategory">
-              <option value="makan">Makan & Minum (Makan Harian & Galon)</option>
-              <option value="kopi">Jatah Jajan Kopi & Camilan</option>
-              <option value="lainnya">Keperluan Kuliah & Kos</option>
+              <option value="makan">Makan dan Minum</option>
+              <option value="Jajan">Jajan</option>
+              <option value="lainnya">Keperluan lainnya</option>
             </select>
           </div>
           <div class="field">
@@ -1099,7 +1093,7 @@
         </div>
         <div class="field">
           <label>Keterangan</label>
-          <input type="text" id="txNote" placeholder="Contoh: Makan siang warteg / Air galon" />
+          <input type="text" id="txNote" placeholder="Contoh: Makan mas Itong" />
         </div>
         <button type="button" class="btn-primary" onclick="addExpense()">Simpan Pengeluaran</button>
       </div>
@@ -1108,7 +1102,7 @@
       <div id="popupForm-income" style="display:none;">
         <div class="income-box-item">
           <div class="income-box-header">
-            <strong>Kiriman Mingguan dari Orang Tua</strong>
+            <strong>Uang Jajan</strong>
             <span id="totalOrtuLabel">Masuk: Rp0</span>
           </div>
           <div class="submit-inline-row">
@@ -1170,9 +1164,9 @@
     const PANEL_ORDER = ['home', 'mutasi', 'chart'];
 
     const POS_META = {
-      makan: { label: 'Makan & Minum (Makan Harian & Galon)', color: '#1a73e8' },
-      kopi: { label: 'Jatah Jajan Kopi & Camilan', color: '#fbbc04' },
-      lainnya: { label: 'Keperluan Kuliah & Kos', color: '#34a853' }
+      makan: { label: 'Makan & Minum', color: '#1a73e8' },
+      Jajan: { label: 'Jajan', color: '#fbbc04' },
+      lainnya: { label: 'Keperluan Lainnya', color: '#34a853' }
     };
 
     let hideBalance = false;
@@ -1184,7 +1178,7 @@
       vault: 0,
       dailyCaps: {
         makan: 16429,
-        kopi: 3571,
+        Jajan: 3571,
         lainnya: 2857
       },
       records: []
@@ -1273,7 +1267,7 @@
             ...parsed,
             dailyCaps: {
               makan: 16429,
-              kopi: 3571,
+              Jajan: 3571,
               lainnya: 2857,
               ...(parsed.dailyCaps || {})
             },
@@ -1284,7 +1278,7 @@
       }
 
       document.getElementById('dailyCapMakan').value = state.dailyCaps.makan;
-      document.getElementById('dailyCapKopi').value = state.dailyCaps.kopi;
+      document.getElementById('dailyCapJajan').value = state.dailyCaps.Jajan;
       document.getElementById('dailyCapLainnya').value = state.dailyCaps.lainnya;
       document.getElementById('currentMonthLabel').textContent = getCurrentMonthLabel();
       document.getElementById('chartMonthTitle').textContent = 'Laporan Bulan ' + getCurrentMonthLabel();
@@ -1472,7 +1466,7 @@
 
     function saveDailyCaps() {
       state.dailyCaps.makan = Number(document.getElementById('dailyCapMakan').value) || 0;
-      state.dailyCaps.kopi = Number(document.getElementById('dailyCapKopi').value) || 0;
+      state.dailyCaps.Jajan = Number(document.getElementById('dailyCapJajan').value) || 0;
       state.dailyCaps.lainnya = Number(document.getElementById('dailyCapLainnya').value) || 0;
       persist();
       renderAll();
@@ -1500,7 +1494,7 @@
       }
 
       const nowTs = Date.now();
-      const label = boxType === 'ortu' ? 'Kiriman Mingguan Orang Tua' : 'Pemasukan Lainnya';
+      const label = boxType === 'ortu' ? 'Uang Jajan' : 'Pemasukan Lainnya';
 
       state.records.unshift({
         id: nowTs,
@@ -1619,21 +1613,21 @@
     function allocateFromRemainingBalance(realBalance) {
       const saldo = Math.max(0, realBalance);
       const capMakan = state.dailyCaps.makan;
-      const capKopi = state.dailyCaps.kopi;
+      const capJajan = state.dailyCaps.Jajan;
       const capLainnya = state.dailyCaps.lainnya;
-      const totalCap = capMakan + capKopi + capLainnya;
+      const totalCap = capMakan + capJajan + capLainnya;
 
       if (saldo === 0 || totalCap === 0) {
-        return { makan: 0, kopi: 0, lainnya: 0 };
+        return { makan: 0, Jajan: 0, lainnya: 0 };
       }
 
       const jatahMakan = Math.round(saldo * (capMakan / totalCap));
-      const jatahKopi = Math.round(saldo * (capKopi / totalCap));
-      const jatahLainnya = saldo - jatahMakan - jatahKopi;
+      const jatahJajan = Math.round(saldo * (capJajan / totalCap));
+      const jatahLainnya = saldo - jatahMakan - jatahJajan;
 
       return {
         makan: jatahMakan,
-        kopi: jatahKopi,
+        Jajan: jatahJajan,
         lainnya: jatahLainnya
       };
     }
@@ -1641,12 +1635,12 @@
     function renderMutasiItem(r) {
       let sign = '-';
       let cls = 'out';
-      let detailTag = POS_META[r.category] ? POS_META[r.category].label : 'Keperluan Kuliah & Kos';
+      let detailTag = POS_META[r.category] ? POS_META[r.category].label : 'Keperluan Lainnya';
 
       if (r.type === 'income') {
         sign = '+';
         cls = 'in';
-        detailTag = r.source === 'ortu' ? 'Mutasi Masuk • Orang Tua' : 'Mutasi Masuk • Lainnya';
+        detailTag = r.source === 'ortu' ? 'Masuk • Orang Tua' : 'Masuk • Lainnya';
       } else if (r.type === 'savings') {
         sign = '→';
         cls = 'save';
@@ -1679,7 +1673,7 @@
       const weekIncome = activeRecords.filter(r => r.type === 'income').reduce((s, r) => s + r.amount, 0);
       const weekSavings = activeRecords.filter(r => r.type === 'savings').reduce((s, r) => s + r.amount, 0);
 
-      const spentByCat = { makan: 0, kopi: 0, lainnya: 0 };
+      const spentByCat = { makan: 0, Jajan: 0, lainnya: 0 };
       activeRecords.filter(r => r.type === 'expense').forEach(r => {
         if (spentByCat[r.category] !== undefined) {
           spentByCat[r.category] += r.amount;
@@ -1688,7 +1682,7 @@
         }
       });
 
-      const weekExpense = spentByCat.makan + spentByCat.kopi + spentByCat.lainnya;
+      const weekExpense = spentByCat.makan + spentByCat.Jajan + spentByCat.lainnya;
       const realBalance = weekIncome - weekSavings - weekExpense;
 
       const ortuTotal = activeRecords.filter(r => r.type === 'income' && r.source === 'ortu').reduce((s, r) => s + r.amount, 0);
@@ -1705,7 +1699,7 @@
       const posListEl = document.getElementById('posList');
       posListEl.innerHTML = '';
 
-      const totalCap = state.dailyCaps.makan + state.dailyCaps.kopi + state.dailyCaps.lainnya;
+      const totalCap = state.dailyCaps.makan + state.dailyCaps.Jajan + state.dailyCaps.lainnya;
 
       Object.keys(POS_META).forEach(key => {
         const meta = POS_META[key];
@@ -1757,8 +1751,7 @@
 
       document.getElementById('autoCleanInfo').textContent = autoPrunedCount > 0
         ? `Auto-hapus aktif: ${autoPrunedCount} mutasi berusia lebih dari 2 bulan telah dihapus otomatis.`
-        : `Auto-hapus aktif: mutasi yang berusia lebih dari 2 bulan otomatis terhapus.`;
-
+        
       const typeLabelMap = {
         all: 'Semua Mutasi',
         income: 'Pemasukan',
@@ -1798,7 +1791,7 @@
       document.getElementById('barFillExp').style.height = Math.max(8, Math.round((mExp / maxBar) * 105)) + 'px';
       document.getElementById('barFillSav').style.height = Math.max(8, Math.round((mSav / maxBar) * 105)) + 'px';
 
-      const mCatSpent = { makan: 0, kopi: 0, lainnya: 0 };
+      const mCatSpent = { makan: 0, Jajan: 0, lainnya: 0 };
       monthRecords.filter(r => r.type === 'expense').forEach(r => {
         if (mCatSpent[r.category] !== undefined) {
           mCatSpent[r.category] += r.amount;
@@ -1834,10 +1827,10 @@
       const text = document.getElementById('connText');
       if (navigator.onLine) {
         badge.classList.remove('offline');
-        text.textContent = 'Online • Lokal';
+        text.textContent = 'Online';
       } else {
         badge.classList.add('offline');
-        text.textContent = 'Mode Offline';
+        text.textContent = 'Offline';
       }
     }
 
