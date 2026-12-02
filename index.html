@@ -94,7 +94,7 @@
       background: #f59e0b;
     }
 
-    /* Indikator Halaman / Swipe Dots */
+    /* Page Dots */
     .page-dots {
       display: flex;
       justify-content: center;
@@ -242,7 +242,7 @@
     }
 
     .qa-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .qa-btn.selected {
@@ -772,7 +772,7 @@
       margin-bottom: 4px;
     }
 
-    /* Bottom Navigation Bar (Area Sentuh Luas & Responsif) */
+    /* Bottom Navigation Bar (Area Klik Luas & Responsif) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -782,7 +782,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: center;
-      z-index: 90;
+      z-index: 95;
       box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
       padding-bottom: env(safe-area-inset-bottom);
       user-select: none;
@@ -810,7 +810,7 @@
 
     .nav-indicator::after {
       content: '';
-      width: 42px;
+      width: 44px;
       height: 3px;
       background: var(--primary);
       border-radius: 0 0 4px 4px;
@@ -819,9 +819,9 @@
     .nav-btn {
       background: transparent;
       border: none;
-      min-height: 62px;
+      min-height: 64px;
       width: 100%;
-      padding: 10px 6px;
+      padding: 11px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -860,7 +860,7 @@
 
     .toast {
       position: fixed;
-      bottom: 80px;
+      bottom: 82px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: #0f172a;
@@ -896,7 +896,7 @@
       </div>
     </div>
 
-    <!-- Titik Indikator Geser Halaman -->
+    <!-- Titik Indikator Swipe -->
     <div class="page-dots">
       <div class="page-dot active" id="dot-0"></div>
       <div class="page-dot" id="dot-1"></div>
@@ -1144,7 +1144,7 @@
     </div>
   </div>
 
-  <!-- Navigasi Bawah 3 Menu (Area Klik Luas + Sinkron dengan Geser Layar) -->
+  <!-- Navigasi Bawah 3 Menu: Beranda, Mutasi, Grafik 1 Bulan -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <div class="nav-indicator" id="navIndicator"></div>
@@ -1347,7 +1347,6 @@
       }
     }
 
-    /* Gestur Swipe Kanan-Kiri yang Halus dan Responsif */
     function initHorizontalSwipe() {
       const viewport = document.getElementById('swipeViewport');
       const track = document.getElementById('swipeTrack');
@@ -1397,7 +1396,6 @@
           const viewportWidth = viewport.offsetWidth || window.innerWidth;
           let adjustedDx = dx;
 
-          // Efek tahanan lembut di ujung kiri (Beranda) dan ujung kanan (Grafik)
           if ((currentPageIndex === 0 && dx > 0) || (currentPageIndex === PANEL_ORDER.length - 1 && dx < 0)) {
             adjustedDx = dx * 0.28;
           }
@@ -1420,7 +1418,6 @@
         const velocity = Math.abs(dx) / elapsed;
         const viewportWidth = viewport.offsetWidth || window.innerWidth;
 
-        // Pindah halaman jika geseran > 18% lebar layar ATAU usapan cepat (flick) > 42px
         const isSwipe = Math.abs(dx) > viewportWidth * 0.18 || (velocity > 0.32 && Math.abs(dx) > 42);
 
         if (isSwipe && dx < 0 && currentPageIndex < PANEL_ORDER.length - 1) {
