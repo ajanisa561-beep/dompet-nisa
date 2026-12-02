@@ -206,7 +206,7 @@
       font-size: 0.95rem;
     }
 
-    /* Pop-Up Overlay dengan Efek Zoom Out */
+    /* Pop-Up Overlay dengan Efek Zoom Out di Tengah Layar */
     .popup-backdrop {
       display: none;
       position: fixed;
@@ -234,7 +234,7 @@
       padding: 18px;
       box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
       border: 1px solid var(--border);
-      transform: scale(1.16);
+      transform: scale(1.18);
       opacity: 0;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
@@ -1074,7 +1074,7 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v11';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v15';
 
     const POS_META = {
       makan: { label: 'Makan & Galon', color: '#0284c7' },
@@ -1148,6 +1148,7 @@
 
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v11')
         || localStorage.getItem('dompet_nisa_mbanking_v10')
         || localStorage.getItem('dompet_nisa_mbanking_v9')
         || localStorage.getItem('dompet_nisa_mbanking_v8')
@@ -1494,11 +1495,9 @@
       document.getElementById('totalOrtuLabel').textContent = `Masuk: ${formatRp(ortuTotal)}`;
       document.getElementById('totalLainnyaLabel').textContent = `Masuk: ${formatRp(lainnyaIncTotal)}`;
 
-      // 1. Kartu Utama di Beranda
       document.getElementById('realBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(realBalance);
       document.getElementById('vaultBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(state.vault);
 
-      // 2. Sisa Jatah Minggu Ini
       const daysLeft = getRemainingDaysInWeek();
       const sisaPos = allocateFromRemainingBalance(realBalance);
       const posListEl = document.getElementById('posList');
@@ -1544,7 +1543,6 @@
       document.getElementById('dailySafeLimit').textContent = `${formatRp(safeDailyTotal)} / hari`;
       document.getElementById('daysLeftBadge').textContent = `Sisa ${daysLeft} hari`;
 
-      // 3. Panel Mutasi
       const selectedType = document.getElementById('mutasiTypeFilter').value;
       const monthOffset = Number(document.getElementById('mutasiTimeFilter').value) || 0;
       const targetMonthKey = getMonthKeyOffset(monthOffset);
@@ -1578,7 +1576,6 @@
         mutasiListEl.innerHTML = filteredMutasi.map(r => renderMutasiItem(r)).join('');
       }
 
-      // 4. Panel Grafik 1 Bulan
       const curMonth = getCurrentMonthKey();
       const monthRecords = state.records.filter(r => r.monthKey === curMonth);
 
