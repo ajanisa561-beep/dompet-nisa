@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dompet-kos-offline-v20';
+const CACHE_NAME = 'dompet-kos-offline-v21';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
