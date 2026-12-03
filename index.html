@@ -12,7 +12,7 @@
   <style>
     :root {
       --bg: #f1f5f9;
-      --card: rgba(255, 255, 255, 0.82);
+      --card: rgba(255, 255, 255, 0.78);
       --primary: #0f766e;
       --primary-dark: #115e59;
       --blue-ref: #2563eb;
@@ -27,6 +27,7 @@
       --panel1-bg-image: none;
       --panel2-bg-image: none;
       --panel3-bg-image: none;
+      --active-bg-image: none;
     }
 
     * {
@@ -38,10 +39,26 @@
     }
 
     html, body {
-      background: var(--bg);
+      background: transparent;
       color: var(--text);
       line-height: 1.45;
       overflow-x: hidden;
+    }
+
+    /* Layer Background Utama di Belakang Seluruh Halaman */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.22)),
+        var(--active-bg-image),
+        linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 100%);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      pointer-events: none;
     }
 
     body {
@@ -53,6 +70,8 @@
       max-width: 480px;
       margin: 0 auto;
       padding: 14px;
+      position: relative;
+      z-index: 1;
     }
 
     /* Top Bar */
@@ -67,7 +86,7 @@
       display: block;
       font-size: 0.72rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .brand-greet strong {
@@ -84,7 +103,7 @@
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
       color: var(--primary-dark);
     }
@@ -113,7 +132,7 @@
       width: 6px;
       height: 6px;
       border-radius: 999px;
-      background: #cbd5e1;
+      background: rgba(148, 163, 184, 0.65);
       transition: all 0.25s ease;
     }
 
@@ -134,7 +153,7 @@
       width: 300%;
       transition: transform 0.3s cubic-bezier(0.25, 0.85, 0.35, 1);
       will-change: transform;
-      align-items: stretch;
+      align-items: flex-start;
     }
 
     .swipe-track.dragging {
@@ -144,43 +163,41 @@
     .panel-section {
       width: 33.333333%;
       flex-shrink: 0;
-      padding: 12px 8px 16px 8px;
-      min-height: 540px;
+      padding: 12px 8px 24px 8px;
+      min-height: 75vh;
       border-radius: 22px;
-      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      border: 1.5px solid rgba(148, 163, 184, 0.5);
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
       position: relative;
     }
 
-    /* Overlay sangat bening agar gambar tiap panel terlihat jelas & tajam */
     #panel-home {
       background-image:
-        linear-gradient(rgba(15, 23, 42, 0.06), rgba(15, 23, 42, 0.14)),
+        linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.20)),
         var(--panel1-bg-image),
-        linear-gradient(180deg, #e0f2fe 0%, #ccfbf1 100%);
+        linear-gradient(180deg, rgba(224, 242, 254, 0.45) 0%, rgba(204, 251, 241, 0.45) 100%);
     }
 
     #panel-mutasi {
       background-image:
-        linear-gradient(rgba(15, 23, 42, 0.06), rgba(15, 23, 42, 0.14)),
+        linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.20)),
         var(--panel2-bg-image),
-        linear-gradient(180deg, #fef3c7 0%, #e0e7ff 100%);
+        linear-gradient(180deg, rgba(254, 243, 199, 0.45) 0%, rgba(224, 231, 255, 0.45) 100%);
     }
 
     #panel-chart {
       background-image:
-        linear-gradient(rgba(15, 23, 42, 0.06), rgba(15, 23, 42, 0.14)),
+        linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.20)),
         var(--panel3-bg-image),
-        linear-gradient(180deg, #dcfce7 0%, #e0f2fe 100%);
+        linear-gradient(180deg, rgba(220, 252, 231, 0.45) 0%, rgba(224, 242, 254, 0.45) 100%);
     }
 
     /* Kartu Utama */
     .bank-card {
       background-image:
-        linear-gradient(135deg, rgba(15, 23, 42, 0.34) 0%, rgba(15, 118, 110, 0.46) 100%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.32) 0%, rgba(15, 118, 110, 0.44) 100%),
         var(--card-bg-image),
         linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
       background-size: cover;
@@ -388,7 +405,7 @@
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--primary);
       border: 1px solid var(--border);
       padding: 5px 10px;
@@ -401,7 +418,7 @@
 
     /* Daily Pace Banner */
     .daily-banner {
-      background: rgba(240, 253, 250, 0.88);
+      background: rgba(240, 253, 250, 0.86);
       border: 1px solid #99f6e4;
       border-radius: 12px;
       padding: 10px 12px;
@@ -412,7 +429,7 @@
     }
 
     .daily-banner.danger {
-      background: rgba(254, 242, 242, 0.9);
+      background: rgba(254, 242, 242, 0.88);
       border-color: #fecaca;
     }
 
@@ -433,7 +450,7 @@
     }
 
     .days-pill {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       padding: 5px 9px;
       border-radius: 8px;
       font-size: 0.7rem;
@@ -450,7 +467,7 @@
     }
 
     .pos-card {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.84);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 11px 12px;
@@ -530,7 +547,7 @@
 
     .edit-limits-box {
       display: none;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px dashed #94a3b8;
       border-radius: 12px;
       padding: 12px;
@@ -555,7 +572,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text);
       border: 1.5px solid var(--border);
     }
@@ -563,7 +580,7 @@
     .auto-clean-note {
       font-size: 0.7rem;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
@@ -571,7 +588,7 @@
     }
 
     .mutasi-summary-box {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -819,7 +836,7 @@
 
     /* Halaman Grafik 1 Bulan */
     .ref-card {
-      background: rgba(255, 255, 255, 0.82);
+      background: var(--card);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
@@ -947,7 +964,7 @@
       width: 164px;
       height: 164px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1483,6 +1500,19 @@
       panel3Bg: "./bg-panel3.jpg"
     };
 
+    const PANEL_BG_KEYS = [
+      CUSTOM_ASSETS.panel1Bg,
+      CUSTOM_ASSETS.panel2Bg,
+      CUSTOM_ASSETS.panel3Bg
+    ];
+
+    function syncActiveBodyBackground(pageIndex) {
+      const root = document.documentElement;
+      const chosen = PANEL_BG_KEYS[pageIndex] || CUSTOM_ASSETS.panel1Bg || "";
+      const val = chosen && chosen.trim() ? `url("${chosen.trim()}")` : "none";
+      root.style.setProperty("--active-bg-image", val);
+    }
+
     function applyCustomBackgrounds() {
       const root = document.documentElement;
       const toCssUrl = (url) => (url && url.trim() ? `url("${url.trim()}")` : "none");
@@ -1491,9 +1521,10 @@
       root.style.setProperty("--panel1-bg-image", toCssUrl(CUSTOM_ASSETS.panel1Bg));
       root.style.setProperty("--panel2-bg-image", toCssUrl(CUSTOM_ASSETS.panel2Bg));
       root.style.setProperty("--panel3-bg-image", toCssUrl(CUSTOM_ASSETS.panel3Bg));
+      syncActiveBodyBackground(currentPageIndex);
     }
 
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v21';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v22';
     const PANEL_ORDER = ['home', 'mutasi', 'chart'];
 
     const POS_META = {
@@ -1571,9 +1602,9 @@
 
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v21')
         || localStorage.getItem('dompet_nisa_mbanking_v20')
-        || localStorage.getItem('dompet_nisa_mbanking_v19')
-        || localStorage.getItem('dompet_nisa_mbanking_v18');
+        || localStorage.getItem('dompet_nisa_mbanking_v19');
 
       if (saved) {
         try {
@@ -1634,6 +1665,7 @@
     function goToPageIndex(index, shouldScrollTop = true) {
       const clamped = Math.max(0, Math.min(PANEL_ORDER.length - 1, index));
       currentPageIndex = clamped;
+      syncActiveBodyBackground(clamped);
 
       const track = document.getElementById('swipeTrack');
       track.classList.remove('dragging');
