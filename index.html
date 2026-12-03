@@ -12,15 +12,15 @@
   <style>
     :root {
       --bg: #f1f5f9;
-      --card: rgba(255, 255, 255, 0.96);
+      --card: rgba(255, 255, 255, 0.90);
       --primary: #0f766e;
       --primary-dark: #115e59;
       --blue-ref: #2563eb;
       --accent: #f59e0b;
       --danger: #ef4444;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --muted: #475569;
+      --border: #cbd5e1;
       --radius: 18px;
 
       --card-bg-image: none;
@@ -144,38 +144,42 @@
     .panel-section {
       width: 33.333333%;
       flex-shrink: 0;
-      padding: 10px 6px 14px 6px;
+      padding: 12px 8px 16px 8px;
+      min-height: 540px;
       border-radius: 22px;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     }
 
+    /* Background Panel 1 - 3 diperjelas agar gambar tiap halaman terlihat nyata */
     #panel-home {
       background-image:
-        linear-gradient(rgba(241, 245, 249, 0.78), rgba(241, 245, 249, 0.86)),
+        linear-gradient(rgba(255, 255, 255, 0.28), rgba(241, 245, 249, 0.42)),
         var(--panel1-bg-image),
-        linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+        linear-gradient(180deg, #e0f2fe 0%, #ccfbf1 100%);
     }
 
     #panel-mutasi {
       background-image:
-        linear-gradient(rgba(241, 245, 249, 0.82), rgba(241, 245, 249, 0.88)),
+        linear-gradient(rgba(255, 255, 255, 0.32), rgba(241, 245, 249, 0.46)),
         var(--panel2-bg-image),
-        linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+        linear-gradient(180deg, #fef3c7 0%, #e0e7ff 100%);
     }
 
     #panel-chart {
       background-image:
-        linear-gradient(rgba(241, 245, 249, 0.82), rgba(241, 245, 249, 0.88)),
+        linear-gradient(rgba(255, 255, 255, 0.32), rgba(241, 245, 249, 0.46)),
         var(--panel3-bg-image),
-        linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+        linear-gradient(180deg, #dcfce7 0%, #e0f2fe 100%);
     }
 
     /* Kartu Utama */
     .bank-card {
       background-image:
-        linear-gradient(135deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 118, 110, 0.58) 100%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.34) 0%, rgba(15, 118, 110, 0.46) 100%),
         var(--card-bg-image),
         linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
       background-size: cover;
@@ -194,12 +198,12 @@
       align-items: center;
       font-size: 0.78rem;
       font-weight: 600;
-      opacity: 0.94;
+      opacity: 0.96;
       margin-bottom: 4px;
     }
 
     .btn-eye {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       border: none;
       color: #fff;
       padding: 6px 12px;
@@ -215,11 +219,11 @@
       font-weight: 800;
       letter-spacing: -0.5px;
       margin-bottom: 14px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.32);
     }
 
     .tabungan-box {
-      background: rgba(15, 23, 42, 0.36);
+      background: rgba(15, 23, 42, 0.42);
       backdrop-filter: blur(4px);
       border-radius: 14px;
       padding: 12px 14px;
@@ -231,7 +235,7 @@
     .tabungan-info span {
       display: block;
       font-size: 0.72rem;
-      opacity: 0.9;
+      opacity: 0.92;
       font-weight: 600;
     }
 
@@ -264,6 +268,7 @@
 
     .qa-btn {
       background: var(--card);
+      backdrop-filter: blur(6px);
       border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 11px 6px;
@@ -286,7 +291,7 @@
 
     .qa-btn.selected {
       border-color: var(--primary);
-      background: #f0fdfa;
+      background: rgba(240, 253, 250, 0.95);
     }
 
     .qa-icon {
@@ -367,10 +372,11 @@
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(6px);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
     }
 
@@ -398,7 +404,7 @@
 
     /* Daily Pace Banner */
     .daily-banner {
-      background: #f0fdfa;
+      background: rgba(240, 253, 250, 0.92);
       border: 1px solid #99f6e4;
       border-radius: 12px;
       padding: 10px 12px;
@@ -409,7 +415,7 @@
     }
 
     .daily-banner.danger {
-      background: #fef2f2;
+      background: rgba(254, 242, 242, 0.94);
       border-color: #fecaca;
     }
 
@@ -447,7 +453,7 @@
     }
 
     .pos-card {
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.92);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 11px 12px;
@@ -527,7 +533,7 @@
 
     .edit-limits-box {
       display: none;
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.95);
       border: 1px dashed #94a3b8;
       border-radius: 12px;
       padding: 12px;
@@ -538,7 +544,7 @@
       display: block;
     }
 
-    /* Filter Mutasi & Ringkasan Terpisah (Tanpa Menjumlahkan Masuk + Keluar) */
+    /* Filter Mutasi & Ringkasan Terpisah */
     .filter-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -552,7 +558,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       border-radius: 10px;
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.94);
       color: var(--text);
       border: 1.5px solid var(--border);
     }
@@ -560,7 +566,7 @@
     .auto-clean-note {
       font-size: 0.7rem;
       color: var(--muted);
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.92);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
@@ -568,7 +574,7 @@
     }
 
     .mutasi-summary-box {
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.94);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -720,7 +726,7 @@
       touch-action: manipulation;
     }
 
-    /* Daftar Mutasi (Gaya Riwayat Transaksi) */
+    /* Daftar Mutasi */
     .tx-list {
       display: flex;
       flex-direction: column;
@@ -731,9 +737,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 12px 4px;
-      background: transparent;
+      padding: 11px 6px;
+      background: rgba(255, 255, 255, 0.72);
       border-bottom: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 4px;
     }
 
     .tx-item:last-child {
@@ -798,7 +806,7 @@
     .tx-sub-time {
       display: block;
       font-size: 0.68rem;
-      color: #94a3b8;
+      color: #64748b;
       margin-top: 1px;
     }
 
@@ -812,15 +820,14 @@
     .tx-amount.in { color: #16a34a; }
     .tx-amount.save { color: #0284c7; }
 
-    /* ==========================================
-       HALAMAN GRAFIK 1 BULAN (SESUAI GAMBAR REFERENSI)
-       ========================================== */
+    /* Halaman Grafik 1 Bulan */
     .ref-card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(6px);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
     }
 
@@ -921,7 +928,6 @@
       color: #dc2626;
     }
 
-    /* Donut Ring Chart di Tengah */
     .donut-wrap {
       display: flex;
       justify-content: center;
@@ -945,7 +951,7 @@
       width: 164px;
       height: 164px;
       border-radius: 50%;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -968,7 +974,6 @@
       margin-top: 4px;
     }
 
-    /* Switch Bawah: Pemasukan | Pengeluaran */
     .ref-sub-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1199,13 +1204,11 @@
       <div class="page-dot" id="dot-2"></div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- SWIPE CONTAINER (3 HALAMAN GESER SAMPING)  -->
-    <!-- ========================================== -->
+    <!-- SWIPE CONTAINER -->
     <div class="swipe-viewport" id="swipeViewport">
       <div class="swipe-track" id="swipeTrack">
 
-        <!-- HALAMAN 1 (INDEX 0): BERANDA -->
+        <!-- HALAMAN 1: BERANDA -->
         <div id="panel-home" class="panel-section">
           <div class="bank-card">
             <div class="saldo-header">
@@ -1277,7 +1280,7 @@
           </div>
         </div>
 
-        <!-- HALAMAN 2 (INDEX 1): MUTASI REKENING -->
+        <!-- HALAMAN 2: MUTASI REKENING -->
         <div id="panel-mutasi" class="panel-section">
           <div class="card">
             <div class="card-title">
@@ -1310,7 +1313,7 @@
           </div>
         </div>
 
-        <!-- HALAMAN 3 (INDEX 2): GRAFIK BULANAN (SESUAI GAMBAR REFERENSI) -->
+        <!-- HALAMAN 3: GRAFIK BULANAN -->
         <div id="panel-chart" class="panel-section">
           <div class="ref-card">
             <div class="ref-top-tabs">
@@ -1391,7 +1394,6 @@
         <button type="button" class="btn-close-popup" onclick="closeZoomPopup()">Tutup</button>
       </div>
 
-      <!-- Pop-Up 1: Pengeluaran -->
       <div id="popupForm-expense">
         <div class="input-row" style="margin-bottom:10px;">
           <div class="field">
@@ -1414,7 +1416,6 @@
         <button type="button" class="btn-primary" onclick="addExpense()">Simpan Pengeluaran</button>
       </div>
 
-      <!-- Pop-Up 2: Pemasukan -->
       <div id="popupForm-income" style="display:none;">
         <div class="income-box-item">
           <div class="income-box-header">
@@ -1439,7 +1440,6 @@
         </div>
       </div>
 
-      <!-- Pop-Up 3: Tabungan -->
       <div id="popupForm-savings" style="display:none;">
         <div class="field">
           <label>Mau Menabung Berapa (Target: Rp40.000/minggu)?</label>
@@ -1476,27 +1476,28 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
+    /* ============================================================
+       ATUR GAMBAR BACKGROUND TIAP HALAMAN DI SINI
+       Kosongkan "" jika ingin memakai gradien warna bawaan.
+       ============================================================ */
     const CUSTOM_ASSETS = {
       cardBg: "./bg-saldo.jpg",
       panel1Bg: "./bg-panel1.jpg",
-      panel2Bg: "",
-      panel3Bg: ""
+      panel2Bg: "./bg-panel2.jpg",
+      panel3Bg: "./bg-panel3.jpg"
     };
 
     function applyCustomBackgrounds() {
       const root = document.documentElement;
-      const fallbackPanel = CUSTOM_ASSETS.panel1Bg && CUSTOM_ASSETS.panel1Bg.trim()
-        ? CUSTOM_ASSETS.panel1Bg.trim()
-        : "";
       const toCssUrl = (url) => (url && url.trim() ? `url("${url.trim()}")` : "none");
 
       root.style.setProperty("--card-bg-image", toCssUrl(CUSTOM_ASSETS.cardBg));
       root.style.setProperty("--panel1-bg-image", toCssUrl(CUSTOM_ASSETS.panel1Bg));
-      root.style.setProperty("--panel2-bg-image", toCssUrl(CUSTOM_ASSETS.panel2Bg || fallbackPanel));
-      root.style.setProperty("--panel3-bg-image", toCssUrl(CUSTOM_ASSETS.panel3Bg || fallbackPanel));
+      root.style.setProperty("--panel2-bg-image", toCssUrl(CUSTOM_ASSETS.panel2Bg));
+      root.style.setProperty("--panel3-bg-image", toCssUrl(CUSTOM_ASSETS.panel3Bg));
     }
 
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v18';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v19';
     const PANEL_ORDER = ['home', 'mutasi', 'chart'];
 
     const POS_META = {
@@ -1509,8 +1510,8 @@
     let autoPrunedCount = 0;
     let activePopupType = null;
     let currentPageIndex = 0;
-    let chartPeriodMode = 0; // 0 = Bulan Ini, 1 = Bulan Lalu, 3 = 3 Bulan
-    let refSubTab = 'expense'; // 'expense' | 'income'
+    let chartPeriodMode = 0;
+    let refSubTab = 'expense';
 
     let state = {
       vault: 0,
@@ -1574,9 +1575,9 @@
 
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v18')
         || localStorage.getItem('dompet_nisa_mbanking_v17')
-        || localStorage.getItem('dompet_nisa_mbanking_v16')
-        || localStorage.getItem('dompet_nisa_mbanking_v15');
+        || localStorage.getItem('dompet_nisa_mbanking_v16');
 
       if (saved) {
         try {
@@ -2023,7 +2024,6 @@
       document.getElementById('realBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(realBalance);
       document.getElementById('vaultBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(state.vault);
 
-      // 1. HALAMAN BERANDA: Grafik Maksimal Pengeluaran Tiap Kategori (0 -> Jatah Harian * 30 Hari)
       const daysLeft = getRemainingDaysInWeek();
       const posListEl = document.getElementById('posList');
       posListEl.innerHTML = '';
@@ -2072,7 +2072,6 @@
       document.getElementById('dailySafeLimit').textContent = `${formatRp(safeDailyTotal)} / hari`;
       document.getElementById('daysLeftBadge').textContent = `Sisa ${daysLeft} hari`;
 
-      // 2. HALAMAN MUTASI: Pada "Semua Mutasi", Pemasukan & Pengeluaran TIDAK DIJUMLAHKAN
       const selectedType = document.getElementById('mutasiTypeFilter').value;
       const monthOffset = Number(document.getElementById('mutasiTimeFilter').value) || 0;
       const targetMonthKey = getMonthKeyOffset(monthOffset);
@@ -2130,12 +2129,11 @@
 
       const mutasiListEl = document.getElementById('mutasiList');
       if (filteredMutasi.length === 0) {
-        mutasiListEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada mutasi pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
+        mutasiListEl.innerHTML = `<div style="text-align:center; color:#64748b; font-size:0.78rem; padding:18px; background:rgba(255,255,255,0.75); border-radius:12px;">Belum ada mutasi pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
       } else {
         mutasiListEl.innerHTML = filteredMutasi.map(r => renderMutasiItem(r)).join('');
       }
 
-      // 3. HALAMAN GRAFIK BULANAN (SESUAI GAMBAR REFERENSI)
       const validKeys = chartPeriodMode === 3
         ? [getMonthKeyOffset(0), getMonthKeyOffset(1), getMonthKeyOffset(2)]
         : [getMonthKeyOffset(chartPeriodMode)];
@@ -2144,7 +2142,6 @@
 
       const pInc = periodRecords.filter(r => r.type === 'income' && r.category !== 'carryover').reduce((s, r) => s + r.amount, 0);
       const pExp = periodRecords.filter(r => r.type === 'expense').reduce((s, r) => s + r.amount, 0);
-      const pSav = periodRecords.filter(r => r.type === 'savings').reduce((s, r) => s + r.amount, 0);
       const pDiff = pInc - pExp;
 
       document.getElementById('refDiffValue').textContent = formatRp(pDiff);
