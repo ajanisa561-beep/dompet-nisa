@@ -12,9 +12,10 @@
   <style>
     :root {
       --bg: #f1f5f9;
-      --card: rgba(255, 255, 255, 0.94);
+      --card: rgba(255, 255, 255, 0.96);
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --blue-ref: #2563eb;
       --accent: #f59e0b;
       --danger: #ef4444;
       --text: #0f172a;
@@ -22,7 +23,6 @@
       --border: #e2e8f0;
       --radius: 18px;
 
-      /* Variabel Gambar Latar Belakang (diisi otomatis dari CUSTOM_ASSETS) */
       --card-bg-image: none;
       --panel1-bg-image: none;
       --panel2-bg-image: none;
@@ -151,7 +151,6 @@
       background-repeat: no-repeat;
     }
 
-    /* Background Panel 1 - 3 + overlay lembut agar teks & kartu tetap jelas */
     #panel-home {
       background-image:
         linear-gradient(rgba(241, 245, 249, 0.78), rgba(241, 245, 249, 0.86)),
@@ -173,7 +172,7 @@
         linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
     }
 
-    /* Kartu Utama: Sisa Saldo di Atas, Tabungan di Bawahnya */
+    /* Kartu Utama */
     .bank-card {
       background-image:
         linear-gradient(135deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 118, 110, 0.58) 100%),
@@ -255,7 +254,7 @@
       touch-action: manipulation;
     }
 
-    /* Shortcut di Beranda: Pengeluaran, Pemasukan, Tabungan */
+    /* Quick Actions */
     .quick-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -301,7 +300,7 @@
       font-size: 0.95rem;
     }
 
-    /* Pop-Up Overlay dengan Efek Zoom Out di Tengah Layar */
+    /* Pop-Up Overlay */
     .popup-backdrop {
       display: none;
       position: fixed;
@@ -440,7 +439,7 @@
       border: 1px solid var(--border);
     }
 
-    /* Pos Items */
+    /* Pos Items & Grafik 0 -> Max (30 Hari) di Beranda */
     .pos-list {
       display: flex;
       flex-direction: column;
@@ -458,7 +457,8 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      gap: 8px;
     }
 
     .pos-name {
@@ -481,7 +481,7 @@
 
     .pos-remain strong {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
     }
 
@@ -491,7 +491,7 @@
     }
 
     .bar-track {
-      height: 8px;
+      height: 9px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -501,6 +501,21 @@
       height: 100%;
       border-radius: 999px;
       transition: width 0.3s ease;
+    }
+
+    .cap-scale-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .cap-scale-row .cap-max-tag {
+      color: var(--text);
+      font-weight: 800;
     }
 
     .dot {
@@ -523,7 +538,7 @@
       display: block;
     }
 
-    /* Filter Mutasi */
+    /* Filter Mutasi & Ringkasan Terpisah (Tanpa Menjumlahkan Masuk + Keluar) */
     .filter-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -549,30 +564,54 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .summary-strip {
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
+    .mutasi-summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 12px;
+    }
+
+    .mutasi-summary-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 6px;
     }
 
-    .summary-strip span {
+    .mutasi-summary-top span {
       font-size: 0.72rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .summary-strip strong {
-      font-size: 0.95rem;
+    .mutasi-summary-top strong {
+      font-size: 0.92rem;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--text);
+    }
+
+    .mutasi-split-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .mutasi-split-out {
+      color: #dc2626;
+    }
+
+    .mutasi-split-in {
+      color: #059669;
+      text-align: right;
     }
 
     .income-box-item {
@@ -681,113 +720,340 @@
       touch-action: manipulation;
     }
 
-    /* Daftar Mutasi */
+    /* Daftar Mutasi (Gaya Riwayat Transaksi) */
     .tx-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
     }
 
     .tx-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 12px;
-      background: #f8fafc;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      gap: 10px;
+      padding: 12px 4px;
+      background: transparent;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tx-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tx-badge.in {
+      background: #ffedd5;
+      color: #ea580c;
+    }
+
+    .tx-badge.out {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .tx-badge.save {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .tx-info {
+      min-width: 0;
     }
 
     .tx-info strong {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .tx-info span {
+    .tx-sub-kind {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 1px;
+    }
+
+    .tx-sub-time {
+      display: block;
+      font-size: 0.68rem;
+      color: #94a3b8;
+      margin-top: 1px;
     }
 
     .tx-amount {
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       white-space: nowrap;
     }
 
-    .tx-amount.out { color: #dc2626; }
-    .tx-amount.in { color: #059669; }
+    .tx-amount.out { color: #1e293b; }
+    .tx-amount.in { color: #16a34a; }
     .tx-amount.save { color: #0284c7; }
 
-    /* Monthly Chart */
-    .month-grid {
+    /* ==========================================
+       HALAMAN GRAFIK 1 BULAN (SESUAI GAMBAR REFERENSI)
+       ========================================== */
+    .ref-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .ref-top-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .m-stat {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
-    .m-stat span {
-      display: block;
-      font-size: 0.66rem;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .m-stat strong {
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .bar-chart-box {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      height: 165px;
-      padding: 16px 10px 8px 10px;
-      background: #f8fafc;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
     }
 
-    .v-bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 28%;
-      height: 100%;
-      justify-content: flex-end;
+    .ref-top-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
     }
 
-    .v-bar-val {
-      font-size: 0.68rem;
+    .ref-top-tab.active {
+      color: var(--blue-ref);
+      border-bottom-color: var(--blue-ref);
+    }
+
+    .ref-selisih-box {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .ref-selisih-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .ref-selisih-box strong {
+      font-size: 1.35rem;
       font-weight: 800;
-      margin-bottom: 5px;
       color: var(--text);
     }
 
-    .v-bar-fill {
-      width: 38px;
-      border-radius: 8px 8px 4px 4px;
-      min-height: 6px;
-      transition: height 0.35s ease;
+    .ref-io-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 16px;
     }
 
-    .v-bar-label {
+    .ref-io-col {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .ref-io-col:first-child {
+      border-right: 1px solid var(--border);
+    }
+
+    .ref-circle-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #eff6ff;
+      color: var(--blue-ref);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .ref-io-text span {
+      display: block;
       font-size: 0.72rem;
-      font-weight: 700;
       color: var(--muted);
-      margin-top: 7px;
+      font-weight: 600;
+    }
+
+    .ref-io-text strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .ref-io-text strong.in-val {
+      color: #16a34a;
+    }
+
+    .ref-io-text strong.out-val {
+      color: #dc2626;
+    }
+
+    /* Donut Ring Chart di Tengah */
+    .donut-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0 18px 0;
+    }
+
+    .donut-ring {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue-ref) 0deg 252deg, #e2e8f0 252deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.35s ease;
+    }
+
+    .donut-hole {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .donut-pct {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .donut-lbl {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    /* Switch Bawah: Pemasukan | Pengeluaran */
+    .ref-sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .ref-sub-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .ref-sub-tab.active {
+      color: var(--blue-ref);
+      border-bottom-color: var(--blue-ref);
+    }
+
+    .ref-flow-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 2px;
+    }
+
+    .ref-flow-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ref-flow-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .ref-flow-head strong {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ref-flow-head span {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ref-flow-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .ref-flow-fill {
+      height: 100%;
+      background: var(--blue-ref);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .ref-flow-range {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .ref-chevron {
+      color: var(--blue-ref);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .ref-cat-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .h-bar-group {
@@ -802,7 +1068,7 @@
       margin-bottom: 4px;
     }
 
-    /* Bottom Navigation Bar (Area Klik Luas & Responsif) */
+    /* Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -918,7 +1184,7 @@
     <div class="topbar">
       <div class="brand-greet">
         <span id="currentMonthLabel">Desember 2026</span>
-        <strong>Jelajah Uang</strong>
+        <strong>Dompet Nisa</strong>
       </div>
       <div id="connStatus" class="status-badge">
         <span class="status-dot"></span>
@@ -974,29 +1240,29 @@
 
           <div class="card">
             <div class="card-title">
-              <span>Rincian Kebutuhan</span>
-              <button type="button" class="btn-ghost" onclick="toggleEditLimits()">Atur Maks Harian</button>
+              <span>Grafik Maksimal Pengeluaran (30 Hari)</span>
+              <button type="button" class="btn-ghost" onclick="toggleEditLimits()">Atur Jatah/Hr</button>
             </div>
 
             <div class="edit-limits-box" id="editLimitsBox">
               <div style="font-size:0.73rem; font-weight:700; margin-bottom:8px; color:var(--primary-dark);">
-                Sesuaikan Batas Pengeluaran Harian (Rasio pembagian dari Sisa Saldo):
+                Batas Harian × 30 Hari = Maksimal Grafik Kategori (0 ke Max):
               </div>
               <div class="input-row-3">
                 <div class="field">
                   <label>Makan & Minum/Hr</label>
-                  <input type="number" id="dailyCapMakan" value="16429" />
+                  <input type="number" id="dailyCapMakan" value="20000" />
                 </div>
                 <div class="field">
-                  <label>Jajan</label>
-                  <input type="number" id="dailyCapJajan" value="3571" />
+                  <label>Jajan/Hr</label>
+                  <input type="number" id="dailyCapJajan" value="10000" />
                 </div>
                 <div class="field">
                   <label>Lainnya/Hr</label>
-                  <input type="number" id="dailyCapLainnya" value="2857" />
+                  <input type="number" id="dailyCapLainnya" value="10000" />
                 </div>
               </div>
-              <button type="button" class="btn-primary" onclick="saveDailyCaps()">Submit Aturan Harian</button>
+              <button type="button" class="btn-primary" onclick="saveDailyCaps()">Simpan Jatah Harian</button>
             </div>
 
             <div class="daily-banner" id="dailyBanner">
@@ -1008,7 +1274,6 @@
             </div>
 
             <div class="pos-list" id="posList"></div>
-
           </div>
         </div>
 
@@ -1016,7 +1281,7 @@
         <div id="panel-mutasi" class="panel-section">
           <div class="card">
             <div class="card-title">
-              <span>Mutasi</span>
+              <span>Riwayat Transaksi</span>
               <span id="mutasiCountBadge" style="font-size:0.72rem; color:var(--muted);">0 mutasi</span>
             </div>
 
@@ -1039,60 +1304,78 @@
               Mutasi yang usianya lebih dari 2 bulan terhapus otomatis.
             </div>
 
-            <div class="summary-strip">
-              <span id="mutasiSummaryLabel">Total Mutasi</span>
-              <strong id="mutasiSummaryValue">Rp0</strong>
-            </div>
+            <div class="mutasi-summary-box" id="mutasiSummaryBox"></div>
 
             <div class="tx-list" id="mutasiList"></div>
           </div>
         </div>
 
-        <!-- HALAMAN 3 (INDEX 2): GRAFIK BULANAN (1 BULAN) -->
+        <!-- HALAMAN 3 (INDEX 2): GRAFIK BULANAN (SESUAI GAMBAR REFERENSI) -->
         <div id="panel-chart" class="panel-section">
-          <div class="card">
-            <div class="card-title">
-              <span id="chartMonthTitle">Laporan Bulan Desember 2026</span>
-              <span style="font-size:0.68rem; color:var(--primary); font-weight:700;">1 Bulan</span>
+          <div class="ref-card">
+            <div class="ref-top-tabs">
+              <button type="button" class="ref-top-tab active" id="rtab-0" onclick="selectChartPeriod(0)">Bulan Ini</button>
+              <button type="button" class="ref-top-tab" id="rtab-1" onclick="selectChartPeriod(1)">Bulan Lalu</button>
+              <button type="button" class="ref-top-tab" id="rtab-3m" onclick="selectChartPeriod(3)">3 Bulan</button>
             </div>
 
-            <div class="month-grid">
-              <div class="m-stat">
-                <span>Pendapatan</span>
-                <strong style="color:#059669;" id="mIncomeTotal">Rp0</strong>
-              </div>
-              <div class="m-stat">
-                <span>Pengeluaran</span>
-                <strong style="color:#dc2626;" id="mExpenseTotal">Rp0</strong>
-              </div>
-              <div class="m-stat">
-                <span>Ditabung</span>
-                <strong style="color:#0284c7;" id="mSavingsTotal">Rp0</strong>
-              </div>
+            <div class="ref-selisih-box">
+              <span>Selisih</span>
+              <strong id="refDiffValue">Rp0</strong>
             </div>
 
-            <div class="bar-chart-box">
-              <div class="v-bar-col">
-                <div class="v-bar-val" id="barValInc">Rp0</div>
-                <div class="v-bar-fill" id="barFillInc" style="height:10%; background:#10b981;"></div>
-                <div class="v-bar-label">Pendapatan</div>
+            <div class="ref-io-grid">
+              <div class="ref-io-col">
+                <div class="ref-circle-icon">↓</div>
+                <div class="ref-io-text">
+                  <span>Pemasukan</span>
+                  <strong class="in-val" id="refIncomeTotal">Rp0</strong>
+                </div>
               </div>
-              <div class="v-bar-col">
-                <div class="v-bar-val" id="barValExp">Rp0</div>
-                <div class="v-bar-fill" id="barFillExp" style="height:10%; background:#ef4444;"></div>
-                <div class="v-bar-label">Keluar</div>
-              </div>
-              <div class="v-bar-col">
-                <div class="v-bar-val" id="barValSav">Rp0</div>
-                <div class="v-bar-fill" id="barFillSav" style="height:10%; background:#0284c7;"></div>
-                <div class="v-bar-label">Tabungan</div>
+              <div class="ref-io-col">
+                <div class="ref-circle-icon">↑</div>
+                <div class="ref-io-text">
+                  <span>Pengeluaran</span>
+                  <strong class="out-val" id="refExpenseTotal">-Rp0</strong>
+                </div>
               </div>
             </div>
 
-            <div style="font-size:0.8rem; font-weight:800; margin-bottom:10px;">
-              Rincian Pengeluaran 1 Bulan per Kategori
+            <div class="donut-wrap">
+              <div class="donut-ring" id="refDonutRing">
+                <div class="donut-hole">
+                  <div class="donut-pct" id="refDonutPct">0%</div>
+                  <div class="donut-lbl" id="refDonutLbl">Pengeluaran</div>
+                </div>
+              </div>
             </div>
-            <div id="monthlyCategoryBars"></div>
+
+            <div class="ref-sub-tabs">
+              <button type="button" class="ref-sub-tab" id="refSub-income" onclick="selectRefSubTab('income')">Pemasukan</button>
+              <button type="button" class="ref-sub-tab active" id="refSub-expense" onclick="selectRefSubTab('expense')">Pengeluaran</button>
+            </div>
+
+            <div class="ref-flow-row" onclick="switchPanel('mutasi')" style="cursor:pointer;">
+              <div class="ref-circle-icon" id="refFlowIcon">↑</div>
+              <div class="ref-flow-main">
+                <div class="ref-flow-head">
+                  <strong id="refFlowTitle">Uang Keluar</strong>
+                  <span id="refFlowAmount">Rp0</span>
+                </div>
+                <div class="ref-flow-bar">
+                  <div class="ref-flow-fill" id="refFlowBarFill" style="width:0%;"></div>
+                </div>
+                <div class="ref-flow-range" id="refFlowDateRange">1 Des 2026 - 31 Des 2026</div>
+              </div>
+              <div class="ref-chevron">›</div>
+            </div>
+
+            <div class="ref-cat-section" id="refCategorySection">
+              <div style="font-size:0.78rem; font-weight:800; margin-bottom:10px; color:var(--text);">
+                Rincian Kategori (<span id="refPeriodTitle">Desember 2026</span>)
+              </div>
+              <div id="monthlyCategoryBars"></div>
+            </div>
           </div>
         </div>
 
@@ -1171,7 +1454,7 @@
     </div>
   </div>
 
-  <!-- Navigasi Bawah 3 Menu: Beranda, Mutasi, Grafik 1 Bulan -->
+  <!-- Navigasi Bawah 3 Menu -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <div class="nav-indicator" id="navIndicator"></div>
@@ -1184,7 +1467,7 @@
         <span>Mutasi</span>
       </button>
       <button type="button" class="nav-btn" id="nav-chart" onclick="switchPanel('chart')">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/></svg>
         <span>Grafik 1 Bulan</span>
       </button>
     </div>
@@ -1193,10 +1476,6 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    /* ============================================================
-       ATUR GAMBAR BACKGROUND SESUKAMU DI SINI (Kosongkan "" jika pakai bawaan)
-       Jika panel2Bg / panel3Bg dikosongkan "", otomatis ikut panel1Bg.
-       ============================================================ */
     const CUSTOM_ASSETS = {
       cardBg: "./bg-saldo.jpg",
       panel1Bg: "./bg-panel1.jpg",
@@ -1217,26 +1496,28 @@
       root.style.setProperty("--panel3-bg-image", toCssUrl(CUSTOM_ASSETS.panel3Bg || fallbackPanel));
     }
 
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v17';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v18';
     const PANEL_ORDER = ['home', 'mutasi', 'chart'];
 
     const POS_META = {
       makan: { label: 'Makan & Minum', color: '#1a73e8' },
-      Jajan: { label: 'Jajan', color: '#fbbc04' },
-      lainnya: { label: 'Keperluan Lainnya', color: '#34a853' }
+      Jajan: { label: 'Jajan', color: '#f59e0b' },
+      lainnya: { label: 'Keperluan Lainnya', color: '#10b981' }
     };
 
     let hideBalance = false;
     let autoPrunedCount = 0;
     let activePopupType = null;
     let currentPageIndex = 0;
+    let chartPeriodMode = 0; // 0 = Bulan Ini, 1 = Bulan Lalu, 3 = 3 Bulan
+    let refSubTab = 'expense'; // 'expense' | 'income'
 
     let state = {
       vault: 0,
       dailyCaps: {
-        makan: 16429,
-        Jajan: 3571,
-        lainnya: 2857
+        makan: 20000,
+        Jajan: 10000,
+        lainnya: 10000
       },
       records: []
     };
@@ -1293,19 +1574,9 @@
 
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v17')
         || localStorage.getItem('dompet_nisa_mbanking_v16')
-        || localStorage.getItem('dompet_nisa_mbanking_v15')
-        || localStorage.getItem('dompet_nisa_mbanking_v11')
-        || localStorage.getItem('dompet_nisa_mbanking_v10')
-        || localStorage.getItem('dompet_nisa_mbanking_v9')
-        || localStorage.getItem('dompet_nisa_mbanking_v8')
-        || localStorage.getItem('dompet_nisa_mbanking_v7')
-        || localStorage.getItem('dompet_nisa_mbanking_v6')
-        || localStorage.getItem('dompet_nisa_mbanking_v5')
-        || localStorage.getItem('dompet_nisa_mbanking_v4')
-        || localStorage.getItem('dompet_nisa_mbanking_v3')
-        || localStorage.getItem('dompet_nisa_mbanking_v2')
-        || localStorage.getItem('dompet_nisa_mbanking_v1');
+        || localStorage.getItem('dompet_nisa_mbanking_v15');
 
       if (saved) {
         try {
@@ -1323,9 +1594,9 @@
             ...state,
             ...parsed,
             dailyCaps: {
-              makan: 16429,
-              Jajan: 3571,
-              lainnya: 2857,
+              makan: 20000,
+              Jajan: 10000,
+              lainnya: 10000,
               ...(parsed.dailyCaps || {})
             },
             records: kept
@@ -1338,7 +1609,6 @@
       document.getElementById('dailyCapJajan').value = state.dailyCaps.Jajan;
       document.getElementById('dailyCapLainnya').value = state.dailyCaps.lainnya;
       document.getElementById('currentMonthLabel').textContent = getCurrentMonthLabel();
-      document.getElementById('chartMonthTitle').textContent = 'Laporan Bulan ' + getCurrentMonthLabel();
       renderAll();
     }
 
@@ -1349,12 +1619,6 @@
     function formatRp(num) {
       const prefix = num < 0 ? '-Rp' : 'Rp';
       return prefix + Math.abs(Math.round(num)).toLocaleString('id-ID');
-    }
-
-    function formatShortRp(num) {
-      if (num >= 1000000) return 'Rp' + (num / 1000000).toFixed(1) + 'jt';
-      if (num >= 1000) return 'Rp' + Math.round(num / 1000) + 'rb';
-      return 'Rp' + num;
     }
 
     function showToast(msg) {
@@ -1522,24 +1786,23 @@
     }
 
     function saveDailyCaps() {
-      state.dailyCaps.makan = Number(document.getElementById('dailyCapMakan').value) || 0;
-      state.dailyCaps.Jajan = Number(document.getElementById('dailyCapJajan').value) || 0;
-      state.dailyCaps.lainnya = Number(document.getElementById('dailyCapLainnya').value) || 0;
+      state.dailyCaps.makan = Math.max(0, Number(document.getElementById('dailyCapMakan').value) || 0);
+      state.dailyCaps.Jajan = Math.max(0, Number(document.getElementById('dailyCapJajan').value) || 0);
+      state.dailyCaps.lainnya = Math.max(0, Number(document.getElementById('dailyCapLainnya').value) || 0);
       persist();
       renderAll();
       document.getElementById('editLimitsBox').classList.remove('open');
-      showToast('Aturan harian diperbarui');
+      showToast('Jatah harian & batas 30 hari diperbarui');
     }
 
     function getFullDateTimeStr(ts = Date.now()) {
       return new Date(ts).toLocaleDateString('id-ID', {
-        weekday: 'short',
         day: 'numeric',
         month: 'short',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit'
-      });
+      }).replace('pukul ', '');
     }
 
     function submitIncomeBox(boxType) {
@@ -1667,50 +1930,59 @@
       return Math.max(1, 8 - normalizedDay);
     }
 
-    function allocateFromRemainingBalance(realBalance) {
-      const saldo = Math.max(0, realBalance);
-      const capMakan = state.dailyCaps.makan;
-      const capJajan = state.dailyCaps.Jajan;
-      const capLainnya = state.dailyCaps.lainnya;
-      const totalCap = capMakan + capJajan + capLainnya;
+    function selectChartPeriod(mode) {
+      chartPeriodMode = mode;
+      [0, 1, 3].forEach(m => {
+        const btn = document.getElementById('rtab-' + m);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+      renderAll();
+    }
 
-      if (saldo === 0 || totalCap === 0) {
-        return { makan: 0, Jajan: 0, lainnya: 0 };
-      }
+    function selectRefSubTab(tab) {
+      refSubTab = tab;
+      document.getElementById('refSub-income').classList.toggle('active', tab === 'income');
+      document.getElementById('refSub-expense').classList.toggle('active', tab === 'expense');
+      renderAll();
+    }
 
-      const jatahMakan = Math.round(saldo * (capMakan / totalCap));
-      const jatahJajan = Math.round(saldo * (capJajan / totalCap));
-      const jatahLainnya = saldo - jatahMakan - jatahJajan;
-
-      return {
-        makan: jatahMakan,
-        Jajan: jatahJajan,
-        lainnya: jatahLainnya
-      };
+    function getMonthDateRangeText(monthsAgo = 0) {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth() - monthsAgo, 1);
+      const end = new Date(now.getFullYear(), now.getMonth() - monthsAgo + 1, 0);
+      const fmtShort = (d) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      return `${fmtShort(start)} - ${fmtShort(end)}`;
     }
 
     function renderMutasiItem(r) {
       let sign = '-';
       let cls = 'out';
+      let badgeSymbol = '↓';
       let detailTag = POS_META[r.category] ? POS_META[r.category].label : 'Keperluan Lainnya';
 
       if (r.type === 'income') {
         sign = '+';
         cls = 'in';
-        detailTag = r.source === 'ortu' ? 'Mutasi Masuk • Orang Tua' : 'Mutasi Masuk • Lainnya';
+        badgeSymbol = '↑';
+        detailTag = r.source === 'ortu' ? 'Orang Tua • Pemasukan' : 'Lainnya • Pemasukan';
       } else if (r.type === 'savings') {
         sign = '→';
         cls = 'save';
-        detailTag = 'Mutasi Tabungan';
+        badgeSymbol = 'Rp';
+        detailTag = 'Tabungan';
       } else {
-        detailTag = `Mutasi Keluar • ${detailTag}`;
+        detailTag = `Pembayaran • ${detailTag}`;
       }
 
       return `
         <div class="tx-item">
-          <div class="tx-info">
-            <strong>${r.note}</strong>
-            <span>${detailTag} • ${r.time}</span>
+          <div class="tx-left">
+            <div class="tx-badge ${cls}">${badgeSymbol}</div>
+            <div class="tx-info">
+              <strong>${r.note}</strong>
+              <span class="tx-sub-kind">${detailTag}</span>
+              <span class="tx-sub-time">${r.time}</span>
+            </div>
           </div>
           <div class="tx-amount ${cls}">${sign}${formatRp(r.amount)}</div>
         </div>
@@ -1751,19 +2023,18 @@
       document.getElementById('realBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(realBalance);
       document.getElementById('vaultBalanceDisplay').textContent = hideBalance ? 'Rp ••••••' : formatRp(state.vault);
 
+      // 1. HALAMAN BERANDA: Grafik Maksimal Pengeluaran Tiap Kategori (0 -> Jatah Harian * 30 Hari)
       const daysLeft = getRemainingDaysInWeek();
-      const sisaPos = allocateFromRemainingBalance(realBalance);
       const posListEl = document.getElementById('posList');
       posListEl.innerHTML = '';
 
-      const totalCap = state.dailyCaps.makan + state.dailyCaps.Jajan + state.dailyCaps.lainnya;
-
       Object.keys(POS_META).forEach(key => {
         const meta = POS_META[key];
-        const jatahTersedia = sisaPos[key];
-        const sudahDipakai = spentByCat[key];
-        const sharePct = totalCap > 0 ? Math.round((state.dailyCaps[key] / totalCap) * 100) : 0;
-        const dailyAllow = jatahTersedia > 0 ? Math.floor(jatahTersedia / daysLeft) : 0;
+        const dailyCap = state.dailyCaps[key] || 0;
+        const max30 = dailyCap * 30;
+        const dipakai = spentByCat[key] || 0;
+        const sisaMax = Math.max(0, max30 - dipakai);
+        const pctOfMax = max30 > 0 ? Math.min(100, Math.round((dipakai / max30) * 100)) : 0;
 
         const div = document.createElement('div');
         div.className = 'pos-card';
@@ -1775,16 +2046,21 @@
                 <span>${meta.label}</span>
               </div>
               <div class="pos-sub">
-                Batas ${formatRp(state.dailyCaps[key])}/hr • Aman: <strong>${formatRp(dailyAllow)}/hr</strong>
+                Jatah ${formatRp(dailyCap)}/hr × 30 hr = <strong>${formatRp(max30)}</strong>
               </div>
             </div>
             <div class="pos-remain">
-              <strong style="color:#0f172a">Sisa ${formatRp(jatahTersedia)}</strong>
-              <span>terpakai ${formatRp(sudahDipakai)}</span>
+              <strong style="color:#0f172a">Keluar ${formatRp(dipakai)}</strong>
+              <span>Sisa batas ${formatRp(sisaMax)} (${pctOfMax}%)</span>
             </div>
           </div>
           <div class="bar-track">
-            <div class="bar-fill" style="width:${jatahTersedia > 0 ? sharePct : 0}%; background:${meta.color}"></div>
+            <div class="bar-fill" style="width:${pctOfMax}%; background:${pctOfMax >= 100 ? '#dc2626' : meta.color}"></div>
+          </div>
+          <div class="cap-scale-row">
+            <span>Rp0</span>
+            <span>${pctOfMax}% dari batas 30 hari</span>
+            <span class="cap-max-tag">${formatRp(max30)}</span>
           </div>
         `;
         posListEl.appendChild(div);
@@ -1796,65 +2072,120 @@
       document.getElementById('dailySafeLimit').textContent = `${formatRp(safeDailyTotal)} / hari`;
       document.getElementById('daysLeftBadge').textContent = `Sisa ${daysLeft} hari`;
 
+      // 2. HALAMAN MUTASI: Pada "Semua Mutasi", Pemasukan & Pengeluaran TIDAK DIJUMLAHKAN
       const selectedType = document.getElementById('mutasiTypeFilter').value;
       const monthOffset = Number(document.getElementById('mutasiTimeFilter').value) || 0;
       const targetMonthKey = getMonthKeyOffset(monthOffset);
 
-      const filteredMutasi = state.records.filter(r => {
-        const matchMonth = r.monthKey === targetMonthKey;
-        const matchType = selectedType === 'all' ? true : r.type === selectedType;
-        return matchMonth && matchType;
-      });
+      const monthAllRecords = state.records.filter(r => r.monthKey === targetMonthKey);
+      const filteredMutasi = selectedType === 'all'
+        ? monthAllRecords
+        : monthAllRecords.filter(r => r.type === selectedType);
 
       document.getElementById('autoCleanInfo').textContent = autoPrunedCount > 0
         ? `Auto-hapus aktif: ${autoPrunedCount} mutasi berusia lebih dari 2 bulan telah dihapus otomatis.`
         : `Auto-hapus aktif: mutasi yang berusia lebih dari 2 bulan otomatis terhapus.`;
 
-      const typeLabelMap = {
-        all: 'Semua Mutasi',
-        income: 'Pemasukan',
-        expense: 'Pengeluaran',
-        savings: 'Tabungan'
-      };
+      const monthSumIn = monthAllRecords.filter(r => r.type === 'income').reduce((s, r) => s + r.amount, 0);
+      const monthSumOut = monthAllRecords.filter(r => r.type === 'expense').reduce((s, r) => s + r.amount, 0);
+      const monthSumSav = monthAllRecords.filter(r => r.type === 'savings').reduce((s, r) => s + r.amount, 0);
 
-      const totalFilteredAmount = filteredMutasi.reduce((sum, r) => sum + r.amount, 0);
-      document.getElementById('mutasiSummaryLabel').textContent = `${typeLabelMap[selectedType]} • ${formatMonthKeyLabel(targetMonthKey)}`;
-      document.getElementById('mutasiSummaryValue').textContent = formatRp(totalFilteredAmount);
+      const summaryBox = document.getElementById('mutasiSummaryBox');
+      if (selectedType === 'all') {
+        summaryBox.innerHTML = `
+          <div class="mutasi-summary-top">
+            <span>Ringkasan ${formatMonthKeyLabel(targetMonthKey)}</span>
+            <span>Terpisah (Tidak Dijumlah)</span>
+          </div>
+          <div class="mutasi-split-row">
+            <span class="mutasi-split-out">Saldo keluar: ${formatRp(monthSumOut)}</span>
+            <span class="mutasi-split-in">Saldo masuk: ${formatRp(monthSumIn)}</span>
+          </div>
+          ${monthSumSav > 0 ? `<div style="font-size:0.7rem; font-weight:700; color:#0284c7; margin-top:4px;">Tabungan: ${formatRp(monthSumSav)}</div>` : ''}
+        `;
+      } else if (selectedType === 'income') {
+        summaryBox.innerHTML = `
+          <div class="mutasi-summary-top">
+            <span>Total Pemasukan • ${formatMonthKeyLabel(targetMonthKey)}</span>
+            <strong style="color:#16a34a;">+${formatRp(monthSumIn)}</strong>
+          </div>
+        `;
+      } else if (selectedType === 'expense') {
+        summaryBox.innerHTML = `
+          <div class="mutasi-summary-top">
+            <span>Total Pengeluaran • ${formatMonthKeyLabel(targetMonthKey)}</span>
+            <strong style="color:#dc2626;">-${formatRp(monthSumOut)}</strong>
+          </div>
+        `;
+      } else {
+        summaryBox.innerHTML = `
+          <div class="mutasi-summary-top">
+            <span>Total Tabungan • ${formatMonthKeyLabel(targetMonthKey)}</span>
+            <strong style="color:#0284c7;">${formatRp(monthSumSav)}</strong>
+          </div>
+        `;
+      }
+
       document.getElementById('mutasiCountBadge').textContent = `${filteredMutasi.length} mutasi`;
 
       const mutasiListEl = document.getElementById('mutasiList');
       if (filteredMutasi.length === 0) {
-        mutasiListEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada mutasi ${typeLabelMap[selectedType].toLowerCase()} pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
+        mutasiListEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:18px;">Belum ada mutasi pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
       } else {
         mutasiListEl.innerHTML = filteredMutasi.map(r => renderMutasiItem(r)).join('');
       }
 
-      const curMonth = getCurrentMonthKey();
-      const monthRecords = state.records.filter(r => r.monthKey === curMonth);
+      // 3. HALAMAN GRAFIK BULANAN (SESUAI GAMBAR REFERENSI)
+      const validKeys = chartPeriodMode === 3
+        ? [getMonthKeyOffset(0), getMonthKeyOffset(1), getMonthKeyOffset(2)]
+        : [getMonthKeyOffset(chartPeriodMode)];
 
-      const mInc = monthRecords.filter(r => r.type === 'income' && r.category !== 'carryover').reduce((s, r) => s + r.amount, 0);
-      const mExp = monthRecords.filter(r => r.type === 'expense').reduce((s, r) => s + r.amount, 0);
-      const mSav = monthRecords.filter(r => r.type === 'savings').reduce((s, r) => s + r.amount, 0);
+      const periodRecords = state.records.filter(r => validKeys.includes(r.monthKey));
 
-      document.getElementById('mIncomeTotal').textContent = formatRp(mInc);
-      document.getElementById('mExpenseTotal').textContent = formatRp(mExp);
-      document.getElementById('mSavingsTotal').textContent = formatRp(mSav);
+      const pInc = periodRecords.filter(r => r.type === 'income' && r.category !== 'carryover').reduce((s, r) => s + r.amount, 0);
+      const pExp = periodRecords.filter(r => r.type === 'expense').reduce((s, r) => s + r.amount, 0);
+      const pSav = periodRecords.filter(r => r.type === 'savings').reduce((s, r) => s + r.amount, 0);
+      const pDiff = pInc - pExp;
 
-      const maxBar = Math.max(mInc, mExp, mSav, 1);
-      document.getElementById('barValInc').textContent = formatShortRp(mInc);
-      document.getElementById('barValExp').textContent = formatShortRp(mExp);
-      document.getElementById('barValSav').textContent = formatShortRp(mSav);
+      document.getElementById('refDiffValue').textContent = formatRp(pDiff);
+      document.getElementById('refIncomeTotal').textContent = formatRp(pInc);
+      document.getElementById('refExpenseTotal').textContent = `-${formatRp(pExp)}`;
 
-      document.getElementById('barFillInc').style.height = Math.max(8, Math.round((mInc / maxBar) * 105)) + 'px';
-      document.getElementById('barFillExp').style.height = Math.max(8, Math.round((mExp / maxBar) * 105)) + 'px';
-      document.getElementById('barFillSav').style.height = Math.max(8, Math.round((mSav / maxBar) * 105)) + 'px';
+      const denom = pInc + pExp;
+      const expPct = denom > 0 ? Math.min(100, Math.round((pExp / denom) * 100)) : 0;
+      const incPct = denom > 0 ? Math.min(100, Math.round((pInc / denom) * 100)) : 0;
 
-      const mCatSpent = { makan: 0, Jajan: 0, lainnya: 0 };
-      monthRecords.filter(r => r.type === 'expense').forEach(r => {
-        if (mCatSpent[r.category] !== undefined) {
-          mCatSpent[r.category] += r.amount;
+      const activePct = refSubTab === 'expense' ? expPct : incPct;
+      const activeDeg = Math.round((activePct / 100) * 360);
+      const ringColor = refSubTab === 'expense' ? '#2563eb' : '#16a34a';
+
+      document.getElementById('refDonutRing').style.background =
+        `conic-gradient(${ringColor} 0deg ${activeDeg}deg, #e2e8f0 ${activeDeg}deg 360deg)`;
+      document.getElementById('refDonutPct').textContent = `${activePct}%`;
+      document.getElementById('refDonutLbl').textContent = refSubTab === 'expense' ? 'Pengeluaran' : 'Pemasukan';
+
+      const isExpTab = refSubTab === 'expense';
+      document.getElementById('refFlowIcon').textContent = isExpTab ? '↑' : '↓';
+      document.getElementById('refFlowTitle').textContent = isExpTab ? 'Uang Keluar' : 'Uang Masuk';
+      document.getElementById('refFlowAmount').textContent = formatRp(isExpTab ? pExp : pInc);
+      document.getElementById('refFlowBarFill').style.width = `${activePct}%`;
+      document.getElementById('refFlowBarFill').style.background = ringColor;
+
+      if (chartPeriodMode === 3) {
+        document.getElementById('refFlowDateRange').textContent =
+          `${getMonthDateRangeText(2).split(' - ')[0]} - ${getMonthDateRangeText(0).split(' - ')[1]}`;
+        document.getElementById('refPeriodTitle').textContent = '3 Bulan Terakhir';
+      } else {
+        document.getElementById('refFlowDateRange').textContent = getMonthDateRangeText(chartPeriodMode);
+        document.getElementById('refPeriodTitle').textContent = formatMonthKeyLabel(getMonthKeyOffset(chartPeriodMode));
+      }
+
+      const pCatSpent = { makan: 0, Jajan: 0, lainnya: 0 };
+      periodRecords.filter(r => r.type === 'expense').forEach(r => {
+        if (pCatSpent[r.category] !== undefined) {
+          pCatSpent[r.category] += r.amount;
         } else {
-          mCatSpent.lainnya += r.amount;
+          pCatSpent.lainnya += r.amount;
         }
       });
 
@@ -1862,8 +2193,8 @@
       mCatEl.innerHTML = '';
       Object.keys(POS_META).forEach(key => {
         const meta = POS_META[key];
-        const val = mCatSpent[key];
-        const sharePct = mExp > 0 ? Math.round((val / mExp) * 100) : 0;
+        const val = pCatSpent[key];
+        const sharePct = pExp > 0 ? Math.round((val / pExp) * 100) : 0;
 
         const row = document.createElement('div');
         row.className = 'h-bar-group';
