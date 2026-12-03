@@ -12,15 +12,15 @@
   <style>
     :root {
       --bg: #f1f5f9;
-      --card: rgba(255, 255, 255, 0.86);
+      --card: rgba(255, 255, 255, 0.84);
       --primary: #0f766e;
       --primary-dark: #115e59;
       --blue-ref: #2563eb;
       --accent: #f59e0b;
       --danger: #ef4444;
       --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
+      --muted: #334155;
+      --border: rgba(148, 163, 184, 0.55);
       --radius: 18px;
 
       --card-bg-image: none;
@@ -141,7 +141,7 @@
       transition: none;
     }
 
-    /* Kotak tiap panel saja */
+    /* Kotak tiap panel memakai background panel 1 yang lebih strong */
     .panel-section {
       width: 33.333333%;
       flex-shrink: 0;
@@ -158,23 +158,23 @@
 
     #panel-home {
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.20)),
+        linear-gradient(rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0.10)),
         var(--panel1-bg-image),
         linear-gradient(180deg, #e0f2fe 0%, #ccfbf1 100%);
     }
 
     #panel-mutasi {
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.20)),
+        linear-gradient(rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0.10)),
         var(--panel2-bg-image),
-        linear-gradient(180deg, #fef3c7 0%, #e0e7ff 100%);
+        linear-gradient(180deg, #e0f2fe 0%, #ccfbf1 100%);
     }
 
     #panel-chart {
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.20)),
+        linear-gradient(rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0.10)),
         var(--panel3-bg-image),
-        linear-gradient(180deg, #dcfce7 0%, #e0f2fe 100%);
+        linear-gradient(180deg, #e0f2fe 0%, #ccfbf1 100%);
     }
 
     /* Kartu Utama */
@@ -373,7 +373,7 @@
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
       border: 1px solid var(--border);
     }
 
@@ -803,7 +803,7 @@
     .tx-sub-time {
       display: block;
       font-size: 0.68rem;
-      color: #64748b;
+      color: #475569;
       margin-top: 1px;
     }
 
@@ -823,7 +823,7 @@
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
       border: 1px solid var(--border);
     }
 
@@ -947,7 +947,7 @@
       width: 164px;
       height: 164px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.94);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -984,7 +984,7 @@
       padding: 10px 6px;
       font-size: 0.85rem;
       font-weight: 700;
-      color: #94a3b8;
+      color: #64748b;
       cursor: pointer;
     }
 
@@ -1474,13 +1474,13 @@
   <script>
     /* ============================================================
        ATUR GAMBAR BACKGROUND TIAP KOTAK PANEL DI SINI
-       Kosongkan "" jika ingin memakai gradien warna bawaan.
+       Panel 2 dan Panel 3 diarahkan ke ./bg-panel1.jpg agar konsisten & strong.
        ============================================================ */
     const CUSTOM_ASSETS = {
       cardBg: "./bg-saldo.jpg",
       panel1Bg: "./bg-panel1.jpg",
-      panel2Bg: "./bg-panel2.jpg",
-      panel3Bg: "./bg-panel3.jpg"
+      panel2Bg: "./bg-panel1.jpg",
+      panel3Bg: "./bg-panel1.jpg"
     };
 
     function applyCustomBackgrounds() {
@@ -1493,7 +1493,7 @@
       root.style.setProperty("--panel3-bg-image", toCssUrl(CUSTOM_ASSETS.panel3Bg));
     }
 
-    const STORAGE_KEY = 'dompet_nisa_mbanking_v23';
+    const STORAGE_KEY = 'dompet_nisa_mbanking_v24';
     const PANEL_ORDER = ['home', 'mutasi', 'chart'];
 
     const POS_META = {
@@ -1571,9 +1571,9 @@
 
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY)
+        || localStorage.getItem('dompet_nisa_mbanking_v23')
         || localStorage.getItem('dompet_nisa_mbanking_v22')
-        || localStorage.getItem('dompet_nisa_mbanking_v21')
-        || localStorage.getItem('dompet_nisa_mbanking_v20');
+        || localStorage.getItem('dompet_nisa_mbanking_v21');
 
       if (saved) {
         try {
@@ -2125,7 +2125,7 @@
 
       const mutasiListEl = document.getElementById('mutasiList');
       if (filteredMutasi.length === 0) {
-        mutasiListEl.innerHTML = `<div style="text-align:center; color:#64748b; font-size:0.78rem; padding:18px; background:rgba(255,255,255,0.84); border-radius:12px;">Belum ada mutasi pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
+        mutasiListEl.innerHTML = `<div style="text-align:center; color:#475569; font-size:0.78rem; padding:18px; background:rgba(255,255,255,0.84); border-radius:12px;">Belum ada mutasi pada ${formatMonthKeyLabel(targetMonthKey)}.</div>`;
       } else {
         mutasiListEl.innerHTML = filteredMutasi.map(r => renderMutasiItem(r)).join('');
       }
