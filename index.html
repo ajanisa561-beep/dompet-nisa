@@ -642,17 +642,17 @@
       color: var(--primary-dark);
     }
 
-    .submit-inline-row {
+    .simpan-inline-row {
       display: flex;
       gap: 8px;
       align-items: center;
     }
 
-    .submit-inline-row input {
+    .simpan-inline-row input {
       flex: 1;
     }
 
-    .btn-submit-small {
+    .btn-simpan-small {
       background: var(--primary);
       color: #ffffff;
       border: none;
@@ -1239,8 +1239,8 @@
 
           <div class="card">
             <div class="card-title">
-              <span>Grafik Maksimal Pengeluaran (30 Hari)</span>
-              <button type="button" class="btn-ghost" onclick="toggleEditLimits()">Atur Jatah/Hr</button>
+              <span>Grafik Pengeluaran Bulanan</span>
+              <button type="button" class="btn-ghost" onclick="toggleEditLimits()">setting</button>
             </div>
 
             <div class="edit-limits-box" id="editLimitsBox">
@@ -1415,12 +1415,12 @@
       <div id="popupForm-income" style="display:none;">
         <div class="income-box-item">
           <div class="income-box-header">
-            <strong>Kiriman Mingguan dari Orang Tua</strong>
+            <strong>Kiriman dari Orang Tua</strong>
             <span id="totalOrtuLabel">Masuk: Rp0</span>
           </div>
-          <div class="submit-inline-row">
-            <input type="number" id="incOrtuAmount" placeholder="Masukkan nominal (Rp200.000)" />
-            <button type="button" class="btn-submit-small" onclick="submitIncomeBox('ortu')">Submit</button>
+          <div class="simpan-inline-row">
+            <input type="number" id="incOrtuAmount" placeholder="Masukkan nominal" />
+            <button type="button" class="btn-simpan-small" onclick="simpanIncomeBox('ortu')">simpan</button>
           </div>
         </div>
 
@@ -1429,16 +1429,16 @@
             <strong>Pemasukan Lainnya</strong>
             <span id="totalLainnyaLabel">Masuk: Rp0</span>
           </div>
-          <div class="submit-inline-row">
+          <div class="simpan-inline-row">
             <input type="number" id="incLainnyaAmount" placeholder="Nominal pemasukan lain (Rp)" />
-            <button type="button" class="btn-submit-small" onclick="submitIncomeBox('lainnya')">Submit</button>
+            <button type="button" class="btn-simpan-small" onclick="simpanIncomeBox('lainnya')">simpan</button>
           </div>
         </div>
       </div>
 
       <div id="popupForm-savings" style="display:none;">
         <div class="field">
-          <label>Mau Menabung Berapa (Target: Rp40.000/minggu)?</label>
+          <label>Mau Menabung Berapa?</label>
           <input type="number" id="savAmount" placeholder="Contoh: 40000" />
         </div>
         <div class="field">
@@ -1802,7 +1802,7 @@
       }).replace('pukul ', '');
     }
 
-    function submitIncomeBox(boxType) {
+    function simpanIncomeBox(boxType) {
       const inputEl = document.getElementById(boxType === 'ortu' ? 'incOrtuAmount' : 'incLainnyaAmount');
       const amt = Number(inputEl.value) || 0;
       if (amt <= 0) {
